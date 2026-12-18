@@ -1,5 +1,5 @@
 // Guarda el juego para que abra sin internet. Cambiá VERSION en cada actualización.
-const VERSION = 'imperio-v0.4';
+const VERSION = 'imperio-v0.5';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

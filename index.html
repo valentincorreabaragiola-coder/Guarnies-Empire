@@ -34,9 +34,10 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .terr i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f6cf7e;text-shadow:0 1px 3px #000}
 #toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);padding:10px 18px;background:#20140c;border:1px solid #8a6234;border-radius:8px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.on{opacity:1}
+.smoke{animation:smk 3s ease-in-out infinite}@keyframes smk{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.7;transform:translateY(-3px)}}
 #rotate{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#120c08;text-align:center;padding:24px;z-index:20}
 @media (orientation:portrait){#rotate{display:flex}}
-@media (prefers-reduced-motion:reduce){.btn,#toast{transition:none}}
+@media (prefers-reduced-motion:reduce){.btn,#toast{transition:none}.smoke{animation:none}}
 </style>
 </head>
 <body>
@@ -76,7 +77,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.4 · demo</span><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.5 · demo</span><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -129,6 +130,36 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button id="bTurn" class="btn-red" style="position:absolute;right:8px;bottom:8px;height:44px;padding:0 18px;border-radius:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Terminar turno</button>
 </section>
 
+<!-- ===== VISTA DE LA CIUDAD ===== -->
+<section id="town" class="screen" style="background:#3d4a26">
+<svg id="townSvg" role="img" aria-label="Vista de la aldea" viewBox="0 0 844 390" style="position:absolute;inset:0;width:100%;height:100%">
+<rect width="844" height="390" fill="#55612f"/>
+<path d="M0 60 C120 40 260 70 420 52 C600 34 720 64 844 48 V0 H0Z" fill="#1f3014"/>
+<g fill="#2b4219"><circle cx="-10" cy="50" r="16"/><circle cx="16" cy="55" r="24"/><circle cx="42" cy="33" r="15"/><circle cx="68" cy="36" r="19"/><circle cx="94" cy="33" r="22"/><circle cx="120" cy="43" r="14"/><circle cx="146" cy="35" r="20"/><circle cx="172" cy="56" r="15"/><circle cx="198" cy="45" r="15"/><circle cx="224" cy="57" r="14"/><circle cx="250" cy="37" r="17"/><circle cx="276" cy="33" r="23"/><circle cx="302" cy="55" r="14"/><circle cx="328" cy="44" r="14"/><circle cx="354" cy="38" r="18"/><circle cx="380" cy="56" r="16"/><circle cx="406" cy="37" r="23"/><circle cx="432" cy="49" r="22"/><circle cx="458" cy="41" r="15"/><circle cx="484" cy="42" r="19"/><circle cx="510" cy="36" r="22"/><circle cx="536" cy="34" r="23"/><circle cx="562" cy="33" r="23"/><circle cx="588" cy="43" r="21"/><circle cx="614" cy="57" r="19"/><circle cx="640" cy="59" r="23"/><circle cx="666" cy="59" r="19"/><circle cx="692" cy="49" r="17"/><circle cx="718" cy="41" r="17"/><circle cx="744" cy="35" r="23"/><circle cx="770" cy="49" r="22"/><circle cx="796" cy="61" r="19"/><circle cx="822" cy="58" r="18"/><circle cx="848" cy="34" r="15"/></g>
+<path d="M520 390 C600 330 700 300 844 262 V390Z" fill="#3f6f86"/>
+<path d="M560 390 C630 345 720 318 844 290" stroke="#6f9db3" stroke-width="2" fill="none" opacity=".6"/>
+<g fill="#6a7438" opacity=".55"><ellipse cx="120" cy="320" rx="70" ry="22"/><ellipse cx="330" cy="350" rx="90" ry="20"/><ellipse cx="760" cy="120" rx="60" ry="18"/></g>
+<ellipse cx="420" cy="250" rx="96" ry="40" fill="#9a7a4c"/>
+<ellipse cx="420" cy="250" rx="96" ry="40" fill="none" stroke="#7d6038" stroke-width="2"/>
+<g id="tWall"></g>
+<g id="tBuild"></g>
+<g id="tPeople"></g>
+</svg>
+<div id="tHits"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:44px;padding:0 8px 0 4px;background:#20140c;border-bottom:2px solid #6e4a26;display:flex;align-items:center;gap:12px">
+<button id="bToMap" class="small" style="height:40px;padding:0 10px;border:0;background:transparent;color:#e8c77a;display:flex;align-items:center;gap:6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Mapa</button>
+<div id="townName" style="font-family:'Marcellus SC',serif;font-size:18px;color:#fbf1dc"></div>
+<div id="resBar2" style="margin-left:auto;display:flex;gap:14px"></div>
+</div>
+<div id="tHint" style="position:absolute;left:50%;top:54px;transform:translateX(-50%);padding:4px 12px;background:rgba(32,20,12,.85);border-radius:12px;font-size:12px;font-weight:700;color:#e8c77a">Tocá un edificio para mejorarlo</div>
+<div id="tPanel" class="panel" style="position:absolute;left:8px;bottom:8px;width:250px;padding:10px;display:none;flex-direction:column;gap:5px">
+<div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1"><div id="tpName" style="font-family:'Marcellus SC',serif;font-size:17px;line-height:1.1;color:#fbf1dc"></div><div id="tpLvl" style="font-size:12px;font-weight:800;color:#f6cf7e"></div></div>
+<button id="tpClose" aria-label="Cerrar" style="width:32px;height:32px;border:1px solid #7a5530;border-radius:6px;background:#20140c;color:#e8c77a;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="tpEff" style="font-size:12px;color:#c9ab7c"></div>
+<button id="tpUp" class="small btn-red" style="height:44px;border-radius:6px"></button>
+</div>
+</section>
+
 <div id="toast"></div>
 </div></div>
 
@@ -161,10 +192,10 @@ TERR.forEach((t,i)=>{
 });
 function pick(i){S.sel=i;save();renderSel();}
 function renderSel(){const t=TERR[S.sel];$('selOutline').setAttribute('d',t.d);$('selName').textContent=t.n;$('selNote').textContent=OWN[t.o][1]+' · '+t.note;$('selAct').textContent=t.act;}
-$('selAct').addEventListener('click',()=>toast(TERR[S.sel].act+': próximamente'));
+$('selAct').addEventListener('click',()=>{const t=TERR[S.sel];if(t.o==='g')openTown(t.n);else toast(t.act+': próximamente');});
 
 function renderTop(){
-  $('resBar').innerHTML=RES.map(r=>'<div title="'+r[1]+'" style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800"><span style="width:10px;height:10px;border-radius:2px;background:'+r[2]+';border:1px solid #f3e6c8"></span>'+S.stock[r[0]]+'<span style="font-size:11px;color:#9fc27a">+'+r[3]+'</span></div>').join('');
+  const rh=RES.map(r=>'<div title="'+r[1]+'" style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800"><span style="width:10px;height:10px;border-radius:2px;background:'+r[2]+';border:1px solid #f3e6c8"></span>'+S.stock[r[0]]+'<span style="font-size:11px;color:#9fc27a">+'+r[3]+'</span></div>').join('');$('resBar').innerHTML=rh;$('resBar2').innerHTML=rh;
   $('tensBar').style.width=S.tension+'%';$('tensTxt').textContent=S.tension+'%';
   $('turnTxt').textContent='Turno '+S.turn+' · '+(1516+Math.floor((S.turn-1)/4));
 }
@@ -179,8 +210,10 @@ function renderDrawer(){
     body.innerHTML=RES.map(r=>'<div style="padding:8px;background:#2a1a10;border:1px solid #5a3c20;border-radius:6px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800"><span>'+r[1]+'</span><span>'+S.stock[r[0]]+' <span style="color:#9fc27a;font-size:12px">+'+r[3]+'/turno</span></span></div><div style="height:6px;background:#20140c;border-radius:3px;overflow:hidden"><div style="width:'+Math.min(100,Math.round(S.stock[r[0]]/2))+'%;height:100%;background:'+r[2]+'"></div></div><div style="font-size:11px;color:#c9ab7c">'+r[4]+'</div></div>').join('');
   }
 }
-$('drawerBody').addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(!b||b.disabled)return;const i=+b.dataset.up,n=S.lv[i]+1,m=BLD[i][2]*n,p=BLD[i][3]*n;
-  S.stock.madera-=m;S.stock.piedra-=p;S.lv[i]++;save();renderAll();toast(BLD[i][0]+' sube a nivel '+S.lv[i]);});
+function cost(i){const n=S.lv[i]+1;return [BLD[i][2]*n,BLD[i][3]*n];}
+function canUp(i){const c=cost(i);return S.stock.madera>=c[0]&&S.stock.piedra>=c[1];}
+function upgrade(i){if(!canUp(i))return;const c=cost(i);S.stock.madera-=c[0];S.stock.piedra-=c[1];S.lv[i]++;save();renderAll();if(townOn)renderTown();toast(S.lv[i]===1?'Construiste: '+BLD[i][0]:BLD[i][0]+' sube a nivel '+S.lv[i]);}
+$('drawerBody').addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(!b||b.disabled)return;upgrade(+b.dataset.up);});
 $('tabEdif').addEventListener('click',()=>{S.tab='edif';save();renderDrawer();});
 $('tabRec').addEventListener('click',()=>{S.tab='rec';save();renderDrawer();});
 $('bFold').addEventListener('click',()=>{S.open=false;save();renderDrawer();});
@@ -188,6 +221,72 @@ $('bOpen').addEventListener('click',()=>{S.open=true;save();renderDrawer();});
 $('bTurn').addEventListener('click',()=>{RES.forEach(r=>S.stock[r[0]]+=r[3]);S.turn++;save();renderAll();toast('Turno '+S.turn+' · '+(1516+Math.floor((S.turn-1)/4)));});
 $('bBack').addEventListener('click',()=>show('menu'));
 function renderAll(){renderTop();renderDrawer();renderSel();}
+
+// ===== vista de la ciudad =====
+const tB=$('tBuild'),tW=$('tWall'),tP=$('tPeople'),tH=$('tHits');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let townOn=false,tSel=-1,people=[],raf=0,last=0;
+// x,y = base del edificio; w,h = zona tocable; door = punto donde llega la gente
+const SPOT=[
+ {x:420,y:196,w:150,h:90,door:[420,206]},
+ {x:140,y:150,w:70,h:100,door:[150,160]},
+ null,
+ {x:225,y:270,w:130,h:70,door:[240,278]},
+ {x:255,y:175,w:110,h:60,door:[250,190]},
+ {x:600,y:170,w:90,h:80,door:[596,180]},
+ {x:700,y:318,w:130,h:70,door:[650,300]},
+ {x:575,y:268,w:110,h:80,door:[560,276]}];
+const WALL={cx:420,cy:225,rx:350,ry:150};
+function badge(x,y,l){return '<g><circle cx="'+x+'" cy="'+y+'" r="9" fill="#20140c" stroke="#e8c77a" stroke-width="1.5"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#f6cf7e" font-family="Alegreya Sans,sans-serif">'+l+'</text></g>';}
+function empty(sp){return '<rect x="'+(sp.x-sp.w/2+8)+'" y="'+(sp.y-sp.h/2)+'" width="'+(sp.w-16)+'" height="'+(sp.h-10)+'" rx="8" fill="rgba(32,20,12,.25)" stroke="#e8c77a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+sp.x+'" y="'+(sp.y)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#f6cf7e" font-family="Alegreya Sans,sans-serif" letter-spacing="1">CONSTRUIR</text>';}
+function oga(x,y,w,h){ // casa larga con techo de paja
+  let s='<ellipse cx="'+x+'" cy="'+(y+2)+'" rx="'+(w/2+6)+'" ry="7" fill="rgba(0,0,0,.25)"/>';
+  s+='<path d="M'+(x-w/2)+' '+y+' Q'+x+' '+(y-h*1.15)+' '+(x+w/2)+' '+y+'Z" fill="#b8924e" stroke="#7a5a2c" stroke-width="1.5"/>';
+  for(let k=1;k<6;k++){const xx=x-w/2+k*w/6;s+='<path d="M'+xx+' '+(y-1)+' L'+(x+(xx-x)*.35)+' '+(y-h*.55)+'" stroke="#8a6a36" stroke-width="1"/>';}
+  s+='<rect x="'+(x-6)+'" y="'+(y-14)+'" width="12" height="14" rx="5" fill="#2a1a10"/>';
+  return s;}
+function draw(i,l,sp){
+  if(l<1)return empty(sp);
+  const x=sp.x,y=sp.y+sp.h/2-12,g=Math.min(1+0.08*(l-1),1.35);let s='';
+  if(i===0){s+=oga(x-30*g,y-18,70*g,46*g)+oga(x+34*g,y-14,74*g,50*g)+oga(x,y,96*g,60*g);if(l>=3)s+=oga(x-62*g,y+4,50*g,34*g);s+=badge(x+48*g,y-58*g,l);}
+  if(i===1){const H=64+8*l;s+='<ellipse cx="'+x+'" cy="'+y+'" rx="16" ry="5" fill="rgba(0,0,0,.25)"/><path d="M'+(x-12)+' '+y+' L'+(x-7)+' '+(y-H)+' M'+(x+12)+' '+y+' L'+(x+7)+' '+(y-H)+' M'+(x-11)+' '+(y-H*.4)+' L'+(x+11)+' '+(y-H*.7)+' M'+(x+11)+' '+(y-H*.4)+' L'+(x-11)+' '+(y-H*.7)+'" stroke="#6a4424" stroke-width="3"/><rect x="'+(x-15)+'" y="'+(y-H-4)+'" width="30" height="6" fill="#7a5230"/><path d="M'+(x-18)+' '+(y-H-4)+' L'+x+' '+(y-H-22)+' L'+(x+18)+' '+(y-H-4)+'Z" fill="#b8924e" stroke="#7a5a2c"/>'+badge(x+20,y-H-18,l);}
+  if(i===3){s+=oga(x,y,110*g,46*g)+'<path d="M'+(x+62*g)+' '+y+' V'+(y-50)+'" stroke="#5a3a20" stroke-width="2.5"/><path d="M'+(x+62*g)+' '+(y-50)+' h18 l-4 7 l4 7 h-18z" fill="#a8321e"/>';for(let k=0;k<3;k++)s+='<path d="M'+(x-70*g+k*6)+' '+y+' L'+(x-74*g+k*6)+' '+(y-34)+'" stroke="#4a2e18" stroke-width="1.6"/>';s+=badge(x+46*g,y-48*g,l);}
+  if(i===4){s+='<rect x="'+(x-50)+'" y="'+(y-30)+'" width="100" height="34" rx="4" fill="#6f7a3c" opacity=".6"/>';const n=Math.min(1+l,4);for(let k=0;k<n;k++){const tx=x-36+k*24;s+='<path d="M'+tx+' '+(y-4)+' V'+(y-14)+'" stroke="#4a2e18" stroke-width="2"/><circle cx="'+tx+'" cy="'+(y-22)+'" r="9" fill="#e8dcc0" stroke="#4a2e18"/><circle cx="'+tx+'" cy="'+(y-22)+'" r="5" fill="#a8321e"/><circle cx="'+tx+'" cy="'+(y-22)+'" r="1.6" fill="#20140c"/>';}s+=badge(x+52,y-38,l);}
+  if(i===5){const r=26*g;s+='<ellipse cx="'+x+'" cy="'+(y+2)+'" rx="'+(r+5)+'" ry="7" fill="rgba(0,0,0,.25)"/><path d="M'+(x-r)+' '+y+' Q'+x+' '+(y-r*2.2)+' '+(x+r)+' '+y+'Z" fill="#c2a060" stroke="#7a5a2c" stroke-width="1.5"/><rect x="'+(x-5)+'" y="'+(y-12)+'" width="10" height="12" rx="4" fill="#2a1a10"/><path class="smoke" d="M'+x+' '+(y-r*1.9)+' c-6 -8 6 -12 0 -20 c-6 -8 6 -12 0 -18" stroke="#ddd6c6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>';for(let k=0;k<5;k++)s+='<circle cx="'+(x+r+8+(k%3)*7)+'" cy="'+(y-4-Math.floor(k/3)*7)+'" r="3" fill="#7ea84a"/>';s+=badge(x+r,y-r*1.8,l);}
+  if(i===6){s+='<path d="M'+(x-60)+' '+(y-6)+' L'+(x+10)+' '+(y+18)+'" stroke="#6a4424" stroke-width="9" stroke-linecap="round"/><path d="M'+(x-60)+' '+(y-6)+' L'+(x+10)+' '+(y+18)+'" stroke="#8a6234" stroke-width="5" stroke-dasharray="3 3"/>';const n=Math.min(l+1,4);for(let k=0;k<n;k++){const cx=x+20+k*26,cy=y+30-k*12;s+='<path d="M'+(cx-16)+' '+cy+' Q'+cx+' '+(cy+8)+' '+(cx+16)+' '+cy+' Q'+cx+' '+(cy+3)+' '+(cx-16)+' '+cy+'Z" fill="#3a2414" transform="rotate(-20 '+cx+' '+cy+')"/>';}s+=badge(x+6,y-10,l);}
+  if(i===7){const r=44*g;s+='<ellipse cx="'+x+'" cy="'+(y+2)+'" rx="'+(r+6)+'" ry="9" fill="rgba(0,0,0,.25)"/><path d="M'+(x-r)+' '+y+' Q'+x+' '+(y-r*1.9)+' '+(x+r)+' '+y+'Z" fill="#a8864a" stroke="#6a4a22" stroke-width="2"/><path d="M'+(x-r*.6)+' '+(y-r*.5)+' Q'+x+' '+(y-r*1.2)+' '+(x+r*.6)+' '+(y-r*.5)+'" stroke="#7a5a2c" stroke-width="1.5" fill="none"/><rect x="'+(x-8)+'" y="'+(y-18)+'" width="16" height="18" rx="6" fill="#2a1a10"/><path d="M'+(x+r*.2)+' '+(y-r*.95)+' V'+(y-r*1.25)+'" stroke="#5a3a20" stroke-width="2"/><path d="M'+(x+r*.2)+' '+(y-r*1.25)+' h14 l-3 5 l3 5 h-14z" fill="#e8c77a"/>'+badge(x+r*.8,y-r*1.05,l);}
+  return s;}
+function renderWall(){const l=S.lv[2];if(l<1){tW.innerHTML='';return;}let s='';const n=90,gap=[[2.9,3.4],[6.0,0.25]];
+  for(let k=0;k<n;k++){const a=k/n*Math.PI*2;if(gap.some(g=>g[0]<g[1]?(a>g[0]&&a<g[1]):(a>g[0]||a<g[1])))continue;const x=WALL.cx+Math.cos(a)*WALL.rx,y=WALL.cy+Math.sin(a)*WALL.ry,h=10+3*Math.min(l,4);
+    s+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+' V'+(y-h).toFixed(1)+'" stroke="#5a3a1c" stroke-width="5" stroke-linecap="round"/>';}
+  tW.innerHTML=s+badge(WALL.cx-WALL.rx+40,WALL.cy-60,l);}
+function renderTown(){
+  let s='';SPOT.forEach((sp,i)=>{if(sp)s+=draw(i,S.lv[i],sp);});tB.innerHTML=s;renderWall();
+  tH.innerHTML=SPOT.map((sp,i)=>sp?'<button data-b="'+i+'" aria-label="'+BLD[i][0]+', nivel '+S.lv[i]+'" style="position:absolute;left:'+(sp.x-sp.w/2)+'px;top:'+(sp.y-sp.h/2)+'px;width:'+sp.w+'px;height:'+sp.h+'px;background:transparent;border:'+(tSel===i?'2px dashed #f6cf7e':'0')+';border-radius:10px"></button>':'').join('')+
+    '<button data-b="2" aria-label="Muralla con puertas, nivel '+S.lv[2]+'" style="position:absolute;left:24px;top:'+(WALL.cy-30)+'px;width:60px;height:60px;background:transparent;border:'+(tSel===2?'2px dashed #f6cf7e':'0')+';border-radius:10px"></button>';
+  if(tSel>=0){const c=cost(tSel);$('tPanel').style.display='flex';$('tpName').textContent=BLD[tSel][0];$('tpLvl').textContent=S.lv[tSel]?'Nivel '+S.lv[tSel]:'Sin construir';
+    $('tpEff').textContent=BLD[tSel][1]+' · '+c[0]+' madera, '+c[1]+' piedra';const u=$('tpUp');u.textContent=S.lv[tSel]?'Mejorar a nivel '+(S.lv[tSel]+1):'Construir';u.disabled=!canUp(tSel);}
+  else $('tPanel').style.display='none';
+  spawn();}
+tH.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;tSel=+b.dataset.b;$('tHint').style.display='none';renderTown();});
+$('tpClose').addEventListener('click',()=>{tSel=-1;renderTown();});
+$('tpUp').addEventListener('click',()=>{if(tSel>=0)upgrade(tSel);});
+$('bToMap').addEventListener('click',()=>{townOn=false;cancelAnimationFrame(raf);show('city');});
+function points(){const p=[[420,250],[380,240],[460,258],[400,262]];SPOT.forEach((sp,i)=>{if(sp&&S.lv[i]>0)p.push(sp.door);});return p;}
+function spawn(){const want=6+3*S.lv[0],P=points();
+  while(people.length<want){const a=P[Math.floor(Math.random()*P.length)];people.push({x:a[0]+Math.random()*20-10,y:a[1]+Math.random()*10,t:null,wait:Math.random()*2,sp:14+Math.random()*14,c:['#e8dcc0','#a8321e','#d9b24a','#e8dcc0'][people.length%4]});}
+  people.length=Math.min(people.length,want);
+  tP.innerHTML=people.map(()=>'<g><ellipse cx="0" cy="1" rx="4" ry="1.6" fill="rgba(0,0,0,.3)"/><rect x="-2.6" y="-9" width="5.2" height="9" rx="2" class="body"/><circle cx="0" cy="-11.5" r="2.8" fill="#8a5a3a"/></g>').join('');
+  [...tP.children].forEach((g,k)=>g.querySelector('.body').setAttribute('fill',people[k].c));place();}
+function place(){[...tP.children].forEach((g,k)=>{const p=people[k];g.setAttribute('transform','translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')');});}
+function step(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;const P=points();
+  people.forEach(p=>{if(p.wait>0){p.wait-=dt;return;}if(!p.t){const a=P[Math.floor(Math.random()*P.length)];p.t=[a[0]+Math.random()*16-8,a[1]+Math.random()*8];}
+    const dx=p.t[0]-p.x,dy=p.t[1]-p.y,d=Math.hypot(dx,dy);if(d<2){p.t=null;p.wait=1+Math.random()*3;return;}p.x+=dx/d*p.sp*dt;p.y+=dy/d*p.sp*dt;});
+  place();if(townOn&&!reduce.matches)raf=requestAnimationFrame(step);}
+function startMotion(){cancelAnimationFrame(raf);last=0;if(townOn&&!reduce.matches)raf=requestAnimationFrame(step);}
+reduce.addEventListener&&reduce.addEventListener('change',startMotion);
+function openTown(name){townOn=true;tSel=-1;$('townName').textContent=name+(name==='Paraná'?' · capital':'');$('tHint').style.display='block';people=[];renderTop();renderTown();show('town');startMotion();}
+
 
 $('bNueva').addEventListener('click',()=>{const prev=load();if(prev&&prev.turn>1&&!confirmNew())return;S=fresh();save();renderAll();show('city');});
 let armed=false;function confirmNew(){if(armed){armed=false;return true;}armed=true;toast('Tocá de nuevo para empezar de cero');setTimeout(()=>armed=false,2500);return false;}
