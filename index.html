@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#20140c">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Imperio Guaraní</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Alegreya+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#120c08;overflow:hidden;font-family:'Alegreya Sans',sans-serif;color:#f3e6c8;user-select:none;-webkit-user-select:none}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:844px;height:390px;position:relative;overflow:hidden;transform-origin:center center;flex:none}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:block}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed;opacity:.45}
+.btn{font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;height:44px;width:100%;border-radius:6px;display:flex;align-items:center;gap:12px;padding:0 16px;transition:transform .08s}
+.btn:active{transform:translateY(1px)}
+.btn-red{background:#a8321e;color:#fbf1dc;border:1px solid #d9643f;box-shadow:inset 0 -3px 0 #6e1d10}
+.btn-wood{background:#3b2616;color:#f3e6c8;border:1px solid #7a5530;box-shadow:inset 0 -3px 0 #1c110a}
+.round{width:44px;height:44px;border-radius:50%;background:#2a1a10;border:2px solid #8a6234;color:#e8c77a;display:flex;align-items:center;justify-content:center}
+.panel{background:#2a1a10;border:2px solid #6e4a26;border-radius:8px;box-shadow:inset 0 0 0 3px #20140c,0 10px 24px rgba(0,0,0,.5)}
+.small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{width:6px}.scroll::-webkit-scrollbar-thumb{background:#6e4a26;border-radius:3px}
+.terr{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:4px 10px;background:transparent;border:0;display:flex;flex-direction:column;align-items:center;gap:1px}
+.terr b{font-family:'Marcellus SC',serif;font-weight:400;font-size:13px;color:#fbf1dc;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 8px #000}
+.terr i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f6cf7e;text-shadow:0 1px 3px #000}
+#toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);padding:10px 18px;background:#20140c;border:1px solid #8a6234;border-radius:8px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+#rotate{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#120c08;text-align:center;padding:24px;z-index:20}
+@media (orientation:portrait){#rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){.btn,#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="rotate">
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#e8c77a" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M20 8a8 8 0 01-3 9M18 18l-1-1 1-1"/></svg>
+<div style="font-family:'Marcellus SC',serif;font-size:24px;color:#fbf1dc">Girá el celular</div>
+<div style="font-size:15px;color:#c9ab7c">Imperio Guaraní se juega en horizontal.</div>
+</div>
+<div id="viewport"><div id="stage">
+
+<!-- ===== MENÚ PRINCIPAL ===== -->
+<section id="menu" class="screen on" style="background:#1c120b">
+<svg aria-hidden="true" viewBox="0 0 844 390" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a3e"/><stop offset=".55" stop-color="#b8643a"/><stop offset=".72" stop-color="#e8a35a"/></linearGradient>
+<linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98e4f"/><stop offset="1" stop-color="#4a2c1e"/></linearGradient>
+</defs>
+<rect width="844" height="390" fill="url(#sky)"/>
+<circle cx="300" cy="238" r="34" fill="#f6cf7e" opacity=".9"/>
+<path d="M0 230 C120 214 210 226 320 218 C430 210 520 224 640 216 L844 222 L844 250 L0 250Z" fill="#6b4a4a" opacity=".55"/>
+<rect y="244" width="844" height="146" fill="url(#river)"/>
+<path d="M240 262 H360 M262 274 H340 M280 286 H322" stroke="#f6cf7e" stroke-width="2" opacity=".45"/>
+<g fill="#2a1a14" opacity=".8"><path d="M426 234 h48 l-6 9 h-36z"/><path d="M446 234 V204 M462 234 V214" stroke="#2a1a14" stroke-width="1.5"/><path d="M438 208 Q446 216 438 228 H454 Q446 216 454 208Z M456 216 Q462 222 456 230 H468 Q462 222 468 216Z"/></g>
+<path d="M0 390 V250 C20 230 40 236 52 214 C62 196 84 204 92 186 C104 162 126 176 132 200 C140 222 160 214 170 236 C182 256 206 250 214 268 C226 292 250 286 262 310 L290 390Z" fill="#14200f"/>
+<path d="M60 390 V212 M60 214 C40 200 22 204 8 212 M60 214 C72 192 92 188 112 194 M60 214 C50 190 54 172 66 160 M60 214 C82 206 100 214 114 226" stroke="#0e170a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M0 330 C140 318 260 340 420 332 C560 326 700 344 844 330 V390 H0Z" fill="#0f1609"/>
+<rect width="844" height="390" fill="#120c08" opacity=".18"/>
+</svg>
+<div style="position:absolute;left:32px;top:28px;display:flex;flex-direction:column;gap:6px;max-width:440px">
+<div style="font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#f6cf7e">Natives Empire · Parte I</div>
+<h1 style="margin:0;font-family:'Marcellus SC',serif;font-weight:400;font-size:54px;line-height:1;color:#fbf1dc;text-shadow:0 2px 0 #3a1e12,0 6px 18px rgba(0,0,0,.55)">Imperio Guaraní</h1>
+<div style="display:flex;align-items:center;gap:10px;margin-top:4px"><span style="width:28px;height:2px;background:#e8c77a"></span><span style="font-size:15px;font-weight:700;color:#fbf1dc;text-shadow:0 1px 6px rgba(0,0,0,.7)">1516 · La llegada de Solís al Río de la Plata</span></div>
+</div>
+<div class="panel" style="position:absolute;right:24px;top:22px;bottom:22px;width:268px;padding:16px 16px 12px;border-radius:10px;display:flex;flex-direction:column;gap:8px">
+<button class="btn btn-red" id="bNueva"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 4l12 8-12 8z"/></svg>Nueva campaña</button>
+<button class="btn btn-wood" id="bCont"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg>Continuar</button>
+<button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
+<button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
+<button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.4 · demo</span><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+</div>
+<div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
+<button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button class="round" aria-label="Cuenta de jugador" data-soon="Cuentas de jugador"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+</div>
+</section>
+
+<!-- ===== CIUDAD Y TERRITORIOS ===== -->
+<section id="city" class="screen" style="background:#1d3040">
+<svg role="img" aria-label="Mapa de la cuenca del Plata hacia 1516" viewBox="0 0 844 390" style="position:absolute;inset:0;width:100%;height:100%">
+<rect width="844" height="390" fill="#1d3040"/>
+<path d="M-193.4 -97 L940.6 -97 L877.6 8 L846.1 81.5 L814.6 134 L789.4 134 L762.1 140.3 L724.3 155 L690.7 176 L678.1 188.6 L678.1 230.6 L671.8 249.5 L652.9 266.3 L631.9 291.5 L602.5 325.1 L575.2 358.7 L543.7 383.9 L516.4 383.9 L482.8 375.5 L472.3 362.9 L468.1 377.6 L495.4 392.3 L491.2 417.5 L478.6 491 L-193.4 491Z" fill="#4a4230" stroke="#8a7a58" stroke-width="1.5"/>
+<g id="provs" stroke="#20140c" stroke-width="1.5" stroke-linejoin="round" opacity=".92"></g>
+<path d="M621.4 285.2 L634.0 297.8 L606.7 320.9 L602.5 310.4Z" fill="#1d3040"/>
+<path d="M619.3 71.0 Q592.0 121.4 574.15 139.25 Q556.3 157.1 553.15 172.85 Q550.0 188.6 536.35 206.45 Q522.7 224.3 508.0 225.35000000000002 Q493.3 226.4 479.65 225.35000000000002 Q466.0 224.3 455.5 247.4 Q445.0 270.5 434.5 306.2 Q424.0 341.9 445.0 354.5 L466.0 367.1" stroke="#6f9db3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M484.9 29.0 Q487.0 81.5 489.1 111.95 Q491.2 142.4 489.1 162.35000000000002 Q487.0 182.3 476.5 203.3 L466.0 224.3" stroke="#6f9db3" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M636.1 234.8 Q573.1 222.2 546.85 235.85 Q520.6 249.5 504.85 267.35 Q489.1 285.2 484.9 297.79999999999995 Q480.7 310.4 475.45 337.7 L470.2 365.0" stroke="#6f9db3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M659.2 186.5 Q604.6 192.8 579.4000000000001 190.7 L554.2 188.6" stroke="#6f9db3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M718.0 144.5 Q678.1 125.6 648.7 104.6 L619.3 83.6" stroke="#6f9db3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M678.1 144.5 Q636.1 127.7 614.05 124.55000000000001 L592.0 121.4" stroke="#6f9db3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M566.8 270.5 Q604.6 278.9 613.0 281.0 L621.4 283.1" stroke="#6f9db3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="selOutline" d="M0 0" fill="none" stroke="#f6cf7e" stroke-width="3" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="426.1" y="134" text-anchor="middle" fill="#bfae86" font-family="Marcellus SC, serif" font-size="13" opacity=".8">Gran Chaco</text>
+<text x="426.1" y="149" text-anchor="middle" fill="#bfae86" font-size="10" font-style="italic" opacity=".8">guaycurúes</text>
+<text x="772.6" y="239" text-anchor="middle" fill="#7fa3b8" font-family="Marcellus SC, serif" font-size="14" letter-spacing="3">Océano</text>
+<text x="772.6" y="256" text-anchor="middle" fill="#7fa3b8" font-family="Marcellus SC, serif" font-size="14" letter-spacing="3">Atlántico</text>
+</svg>
+<div id="labels"></div>
+
+<div style="position:absolute;left:0;right:0;top:0;height:44px;padding:0 8px 0 4px;background:#20140c;border-bottom:2px solid #6e4a26;display:flex;align-items:center;gap:12px">
+<button aria-label="Volver al menú" id="bBack" style="width:40px;height:40px;border:0;background:transparent;color:#e8c77a;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></button>
+<div id="resBar" style="display:flex;gap:14px"></div>
+<div style="margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700">
+<span style="color:#c9ab7c">Tensión</span>
+<div style="width:90px;height:8px;background:#3b2616;border:1px solid #7a5530;border-radius:4px;overflow:hidden"><div id="tensBar" style="width:50%;height:100%;background:#c4553a"></div></div>
+<span id="tensTxt">50%</span>
+<span id="turnTxt" style="color:#c9ab7c;margin-left:8px">Turno 1 · 1516</span>
+</div>
+</div>
+
+<div id="drawer" class="panel" style="position:absolute;left:8px;top:52px;bottom:8px;width:296px;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:4px;padding:6px 6px 0">
+<button id="tabEdif" class="small" style="flex:1;height:40px;border:0;border-radius:6px 6px 0 0;font-size:13px">Edificios</button>
+<button id="tabRec" class="small" style="flex:1;height:40px;border:0;border-radius:6px 6px 0 0;font-size:13px">Recursos</button>
+<button id="bFold" aria-label="Plegar menú" style="width:40px;height:40px;border:1px solid #7a5530;border-radius:6px;background:#20140c;color:#e8c77a;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+</div>
+<div id="drawerBody" class="scroll" style="flex:1;background:#3b2616;margin:0 6px 6px;border-radius:0 0 6px 6px;padding:6px;display:flex;flex-direction:column;gap:6px"></div>
+</div>
+<button id="bOpen" class="small panel" style="position:absolute;left:8px;top:52px;height:44px;padding:0 14px;font-size:13px;display:none;align-items:center;gap:8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menú</button>
+
+<div class="panel" style="position:absolute;right:8px;top:52px;width:190px;padding:8px;display:flex;flex-direction:column;gap:5px">
+<div id="selName" style="font-family:'Marcellus SC',serif;font-size:16px;line-height:1.1;color:#fbf1dc"></div>
+<div id="selNote" style="font-size:11px;line-height:1.25;color:#c9ab7c"></div>
+<button id="selAct" class="small btn-wood" style="height:44px;border-radius:6px"></button>
+</div>
+<button id="bTurn" class="btn-red" style="position:absolute;right:8px;bottom:8px;height:44px;padding:0 18px;border-radius:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Terminar turno</button>
+</section>
+
+<div id="toast"></div>
+</div></div>
+
+<script>
+(function(){
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/844,innerHeight/390);stage.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+const TERR=[{"n": "Itatín", "o": "a", "x": 511, "y": 106, "d": "M478.6 60.5 L531.1 60.5 L550.0 113 L535.3 150.8 L491.2 146.6 L480.7 102.5Z", "note": "Paga tributo cada 3 turnos", "act": "Pedir tributo"}, {"n": "Guairá", "o": "g", "x": 593, "y": 158, "d": "M550.0 113 L615.1 117.2 L650.8 138.2 L657.1 186.5 L629.8 201.2 L554.2 188.6 L554.2 165.5 L535.3 150.8Z", "note": "Selvas del alto Paraná, mucha madera", "act": "Administrar"}, {"n": "Mbiazá", "o": "l", "x": 653, "y": 218, "d": "M629.8 201.2 L657.1 186.5 L678.1 188.6 L678.1 230.6 L671.8 249.5 L652.9 266.3 L640.3 272.6 L638.2 243.2 L604.6 234.8 L573.1 222.2 L579.4 199.1 L554.2 188.6Z", "note": "Costa de los carijós, sin explorar", "act": "Explorar"}, {"n": "Carios", "o": "g", "x": 512, "y": 172, "d": "M491.2 146.6 L535.3 150.8 L554.2 165.5 L554.2 188.6 L550.0 213.8 L520.6 224.3 L470.2 222.2 L487.0 182.3Z", "note": "Tierras de maíz junto al río Paraguay", "act": "Administrar"}, {"n": "Paraná", "o": "g", "x": 530, "y": 214, "d": "M520.6 224.3 L550.0 213.8 L554.2 188.6 L579.4 199.1 L573.1 222.2 L537.4 245.3 L503.8 251.6Z", "note": "Corazón del imperio", "act": "Entrar a la ciudad"}, {"n": "Tapé", "o": "l", "x": 618, "y": 304, "d": "M604.6 234.8 L638.2 243.2 L640.3 272.6 L621.4 287.3 L600.4 318.8 L571.0 333.5 L552.1 293.6 L594.1 270.5Z", "note": "Tribus sin alianza", "act": "Enviar emisarios"}, {"n": "Uruguay", "o": "l", "x": 560, "y": 278, "d": "M537.4 245.3 L573.1 222.2 L604.6 234.8 L594.1 270.5 L552.1 293.6 L503.8 297.8 L480.7 291.5 L503.8 251.6Z", "note": "Selvas y campos del río Uruguay", "act": "Explorar"}, {"n": "Río de la Plata", "o": "e", "x": 453, "y": 354, "d": "M421.9 335.6 L453.4 327.2 L474.4 344 L470.2 367.1 L472.3 377.6 L453.4 373.4 L426.1 352.4Z", "note": "Islas del Delta, desembarco de Solís", "act": "Ver fuerzas"}];
+const OWN={g:['#4f7a3a','Guaraní'],e:['#9c3a2a','Española'],a:['#a8823a','Tribu aliada'],l:['#5c5040','Libre']};
+const RES=[['maiz','Maíz','#d9b24a',18,'Chacras de Carios y Paraná'],['madera','Madera','#8a5a32',12,'Selvas de Guairá'],['piedra','Piedra','#9a958a',6,'Canteras del Paraná'],['pieles','Pieles','#b07a4a',4,'Caza: tatú, carpincho, yacaré'],['oro','Oro','#e8c25a',1,'Tributo de Itatín']];
+const BLD=[['Casa comunal','+2 población',20,10],['Torre de vigía','+1 visión',15,15],['Muralla con puertas','+20% defensa',25,30],['Barracas','Guerreros',30,10],['Campo de arqueros','Arqueros',25,5],['Casa de curación','Cura tropas',20,10],['Puerto de pesca','+4 maíz',25,5],['Universidad','Médicos e ingenieros',40,30]];
+const KEY='imperio-guarani-partida';
+function fresh(){return{turn:1,tension:50,sel:4,open:true,tab:'edif',stock:{maiz:120,madera:80,piedra:40,pieles:25,oro:10},lv:[2,1,1,1,1,0,1,0]};}
+let S=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.stock)return v}catch(e){}return null}
+
+const $=id=>document.getElementById(id);
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800);}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));}
+
+// map
+const NS='http://www.w3.org/2000/svg',provs=$('provs'),labels=$('labels');
+TERR.forEach((t,i)=>{
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',t.d);p.setAttribute('fill',OWN[t.o][0]);p.style.cursor='pointer';p.addEventListener('click',()=>pick(i));provs.appendChild(p);
+  const b=document.createElement('button');b.className='terr';b.style.left=t.x+'px';b.style.top=t.y+'px';
+  b.setAttribute('aria-label',t.n+', '+OWN[t.o][1]);b.innerHTML='<b>'+t.n+'</b><i>'+OWN[t.o][1]+'</i>';b.addEventListener('click',()=>pick(i));labels.appendChild(b);
+});
+function pick(i){S.sel=i;save();renderSel();}
+function renderSel(){const t=TERR[S.sel];$('selOutline').setAttribute('d',t.d);$('selName').textContent=t.n;$('selNote').textContent=OWN[t.o][1]+' · '+t.note;$('selAct').textContent=t.act;}
+$('selAct').addEventListener('click',()=>toast(TERR[S.sel].act+': próximamente'));
+
+function renderTop(){
+  $('resBar').innerHTML=RES.map(r=>'<div title="'+r[1]+'" style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800"><span style="width:10px;height:10px;border-radius:2px;background:'+r[2]+';border:1px solid #f3e6c8"></span>'+S.stock[r[0]]+'<span style="font-size:11px;color:#9fc27a">+'+r[3]+'</span></div>').join('');
+  $('tensBar').style.width=S.tension+'%';$('tensTxt').textContent=S.tension+'%';
+  $('turnTxt').textContent='Turno '+S.turn+' · '+(1516+Math.floor((S.turn-1)/4));
+}
+function renderDrawer(){
+  $('drawer').style.display=S.open?'flex':'none';$('bOpen').style.display=S.open?'none':'flex';
+  $('tabEdif').style.background=S.tab==='edif'?'#3b2616':'#20140c';$('tabRec').style.background=S.tab==='rec'?'#3b2616':'#20140c';
+  const body=$('drawerBody');
+  if(S.tab==='edif'){
+    body.innerHTML=BLD.map((b,i)=>{const n=S.lv[i]+1,m=b[2]*n,p=b[3]*n,cant=S.stock.madera<m||S.stock.piedra<p;
+      return '<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;background:#2a1a10;border:1px solid #5a3c20;border-radius:6px"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:800">'+b[0]+' <span style="font-size:11px;color:#f6cf7e">Nv '+S.lv[i]+'</span></div><div style="font-size:11px;color:#c9ab7c">'+b[1]+' · '+m+' madera, '+p+' piedra</div></div><button class="small btn-red" data-up="'+i+'" '+(cant?'disabled':'')+' style="height:44px;padding:0 10px;border-radius:6px">Mejorar</button></div>';}).join('');
+  }else{
+    body.innerHTML=RES.map(r=>'<div style="padding:8px;background:#2a1a10;border:1px solid #5a3c20;border-radius:6px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800"><span>'+r[1]+'</span><span>'+S.stock[r[0]]+' <span style="color:#9fc27a;font-size:12px">+'+r[3]+'/turno</span></span></div><div style="height:6px;background:#20140c;border-radius:3px;overflow:hidden"><div style="width:'+Math.min(100,Math.round(S.stock[r[0]]/2))+'%;height:100%;background:'+r[2]+'"></div></div><div style="font-size:11px;color:#c9ab7c">'+r[4]+'</div></div>').join('');
+  }
+}
+$('drawerBody').addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(!b||b.disabled)return;const i=+b.dataset.up,n=S.lv[i]+1,m=BLD[i][2]*n,p=BLD[i][3]*n;
+  S.stock.madera-=m;S.stock.piedra-=p;S.lv[i]++;save();renderAll();toast(BLD[i][0]+' sube a nivel '+S.lv[i]);});
+$('tabEdif').addEventListener('click',()=>{S.tab='edif';save();renderDrawer();});
+$('tabRec').addEventListener('click',()=>{S.tab='rec';save();renderDrawer();});
+$('bFold').addEventListener('click',()=>{S.open=false;save();renderDrawer();});
+$('bOpen').addEventListener('click',()=>{S.open=true;save();renderDrawer();});
+$('bTurn').addEventListener('click',()=>{RES.forEach(r=>S.stock[r[0]]+=r[3]);S.turn++;save();renderAll();toast('Turno '+S.turn+' · '+(1516+Math.floor((S.turn-1)/4)));});
+$('bBack').addEventListener('click',()=>show('menu'));
+function renderAll(){renderTop();renderDrawer();renderSel();}
+
+$('bNueva').addEventListener('click',()=>{const prev=load();if(prev&&prev.turn>1&&!confirmNew())return;S=fresh();save();renderAll();show('city');});
+let armed=false;function confirmNew(){if(armed){armed=false;return true;}armed=true;toast('Tocá de nuevo para empezar de cero');setTimeout(()=>armed=false,2500);return false;}
+$('bCont').addEventListener('click',()=>{const v=load();if(!v){toast('No hay partida guardada todavía');return;}S=v;renderAll();show('city');});
+document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.soon+': próximamente')));
+$('bFull').addEventListener('click',()=>{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen){d.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});}else if(document.exitFullscreen){document.exitFullscreen();}});
+renderAll();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+})();
+</script>
+</body>
+</html>
