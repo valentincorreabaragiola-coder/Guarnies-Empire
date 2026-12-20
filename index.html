@@ -99,7 +99,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.7 · demo</span><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.8 · demo</span><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -212,6 +212,12 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button id="aClose" aria-label="Cerrar cuartel" style="margin-left:auto;width:36px;height:36px;border:1px solid #7a5530;border-radius:6px;background:#20140c;color:#e8c77a;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="aBody" style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 6px 6px"></div>
 </div>
+<!-- Cabildo: ciudadanos con experiencia, soldados veteranos, nobles y héroes aspiran a cacique o cabildante -->
+<div id="tCab" class="panel" role="dialog" aria-label="Cabildo" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;width:640px;height:330px;display:none;flex-direction:column">
+<div style="display:flex;align-items:center;gap:8px;padding:6px 8px 4px 12px"><div style="font-family:'Marcellus SC',serif;font-size:18px;color:#fbf1dc">Cabildo</div><div id="cSum" style="font-size:12px;color:#c9ab7c"></div>
+<button id="cClose" aria-label="Cerrar cabildo" style="margin-left:auto;width:36px;height:36px;border:1px solid #7a5530;border-radius:6px;background:#20140c;color:#e8c77a;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="cBody" style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 6px 6px"></div>
+</div>
 <div id="tHint" style="position:absolute;left:50%;top:72px;transform:translateX(-50%);z-index:3;padding:4px 12px;background:rgba(32,20,12,.85);border-radius:12px;font-size:12px;font-weight:700;color:#e8c77a;white-space:nowrap;pointer-events:none">Arrastrá para recorrer · tocá un edificio para mejorarlo</div>
 <div id="tPanel" class="panel" style="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:4;width:250px;padding:10px;display:none;flex-direction:column;gap:5px">
 <div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1"><div id="tpName" style="font-family:'Marcellus SC',serif;font-size:17px;line-height:1.1;color:#fbf1dc"></div><div id="tpLvl" style="font-size:12px;font-weight:800;color:#f6cf7e"></div></div>
@@ -219,6 +225,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <div id="tpEff" style="font-size:12px;color:#c9ab7c"></div>
 <button id="tpUp" class="small btn-red" style="height:44px;border-radius:6px"></button>
 <button id="tpArmy" class="small btn-wood" style="height:40px;border-radius:6px;display:none">Abrir cuartel</button>
+<button id="tpCab" class="small btn-wood" style="height:40px;border-radius:6px;display:none">Abrir cabildo</button>
 </div>
 </section>
 
@@ -236,10 +243,10 @@ const OWN={g:['#4f7a3a','Guaraní'],e:['#9c3a2a','Española'],a:['#a8823a','Trib
 const RES=[['maiz','Maíz','#d9b24a',18,'Chacras de Carios y Paraná'],['madera','Madera','#8a5a32',12,'Selvas de Guairá'],['piedra','Piedra','#9a958a',6,'Canteras del Paraná'],['pieles','Pieles','#b07a4a',4,'Caza: tatú, carpincho, yacaré'],['oro','Oro','#e8c25a',1,'Tributo de Itatín']];
 const BLD=[['Casa comunal','+2 población',20,10],['Torre de vigía','+1 visión',15,15],['Muralla con puertas','+20% defensa',25,30],['Barracas','Guerreros',30,10],['Campo de arqueros','Arqueros',25,5],['Casa de curación','Cura tropas',20,10],['Puerto de pesca','+4 maíz',25,5],['Universidad','Médicos e ingenieros',40,30]];
 const KEY='imperio-guarani-partida';
-function fresh(){return{turn:1,tension:50,sel:4,open:true,tab:'edif',stock:{maiz:120,madera:80,piedra:40,pieles:25,oro:10},lv:[2,1,1,1,1,0,1,0],ui:{res:1,bld:0,uni:0,mini:1},army:[],heroes:[],nid:1};}
+function fresh(){return{turn:1,tension:50,sel:4,open:true,tab:'edif',stock:{maiz:120,madera:80,piedra:40,pieles:25,oro:10},lv:[2,1,1,1,1,0,1,0],ui:{res:1,bld:0,uni:0,mini:1},army:[],heroes:[],nid:1,cit:null,cab:{cac:null,seats:[]}};}
 let S=fresh();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.stock){v.army=v.army||[];v.heroes=v.heroes||[];v.nid=v.nid||1;v.ui=Object.assign({res:1,bld:1,uni:1,mini:1},v.ui||{});return v}}catch(e){}return null}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.stock){v.army=v.army||[];v.heroes=v.heroes||[];v.nid=v.nid||1;v.cab=v.cab||{cac:null,seats:[]};v.ui=Object.assign({res:1,bld:1,uni:1,mini:1},v.ui||{});return v}}catch(e){}return null}
 
 const $=id=>document.getElementById(id);
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800);}
@@ -280,7 +287,7 @@ $('tabEdif').addEventListener('click',()=>{S.tab='edif';save();renderDrawer();})
 $('tabRec').addEventListener('click',()=>{S.tab='rec';save();renderDrawer();});
 $('bFold').addEventListener('click',()=>{S.open=false;save();renderDrawer();});
 $('bOpen').addEventListener('click',()=>{S.open=true;save();renderDrawer();});
-$('bTurn').addEventListener('click',()=>{RES.forEach(r=>S.stock[r[0]]+=r[3]);S.turn++;save();renderAll();toast('Turno '+S.turn+' · '+(1516+Math.floor((S.turn-1)/4)));});
+$('bTurn').addEventListener('click',()=>{RES.forEach(r=>S.stock[r[0]]+=r[3]);S.turn++;cabTurn();save();renderAll();toast('Turno '+S.turn+' · '+(1516+Math.floor((S.turn-1)/4)));});
 $('bBack').addEventListener('click',()=>show('menu'));
 function renderAll(){renderTop();renderDrawer();renderSel();}
 
@@ -327,13 +334,13 @@ function renderTown(){
   tH.innerHTML=SPOT.map((sp,i)=>sp?'<button data-b="'+i+'" aria-label="'+BLD[i][0]+', nivel '+S.lv[i]+'" style="position:absolute;left:'+(sp.x-sp.w/2)+'px;top:'+(sp.y-sp.h/2)+'px;width:'+sp.w+'px;height:'+sp.h+'px;background:transparent;border:'+(tSel===i?'2px dashed #f6cf7e':'0')+';border-radius:10px"></button>':'').join('')+
     '<button data-b="2" aria-label="Muralla con puertas, nivel '+S.lv[2]+'" style="position:absolute;left:24px;top:'+(WALL.cy-30)+'px;width:60px;height:60px;background:transparent;border:'+(tSel===2?'2px dashed #f6cf7e':'0')+';border-radius:10px"></button>';
   if(tSel>=0){const c=cost(tSel);$('tPanel').style.display='flex';$('tpName').textContent=BLD[tSel][0];$('tpLvl').textContent=S.lv[tSel]?'Nivel '+S.lv[tSel]:'Sin construir';
-    $('tpEff').textContent=BLD[tSel][1]+' · '+c[0]+' madera, '+c[1]+' piedra';const u=$('tpUp');u.textContent=S.lv[tSel]?'Mejorar a nivel '+(S.lv[tSel]+1):'Construir';u.disabled=!canUp(tSel);$('tpArmy').style.display=[3,4,5].includes(tSel)?'block':'none';}
+    $('tpEff').textContent=BLD[tSel][1]+' · '+c[0]+' madera, '+c[1]+' piedra';const u=$('tpUp');u.textContent=S.lv[tSel]?'Mejorar a nivel '+(S.lv[tSel]+1):'Construir';u.disabled=!canUp(tSel);$('tpArmy').style.display=[3,4,5].includes(tSel)?'block':'none';$('tpCab').style.display=tSel===0?'block':'none';}
   else $('tPanel').style.display='none';
   renderPanels();renderMini();spawn();}
 tH.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;tSel=+b.dataset.b;$('tHint').style.display='none';renderTown();});
 $('tpClose').addEventListener('click',()=>{tSel=-1;renderTown();});
 $('tpUp').addEventListener('click',()=>{if(tSel>=0)upgrade(tSel);});
-$('bToMap').addEventListener('click',()=>{townOn=false;$('tArmy').style.display='none';cancelAnimationFrame(raf);show('city');});
+$('bToMap').addEventListener('click',()=>{townOn=false;$('tArmy').style.display='none';$('tCab').style.display='none';cancelAnimationFrame(raf);show('city');});
 function points(){const p=[[420,250],[380,240],[460,258],[400,262]];SPOT.forEach((sp,i)=>{if(sp&&S.lv[i]>0)p.push(sp.door);});return p;}
 function spawn(){const want=6+3*S.lv[0],P=points();
   while(people.length<want){const a=P[Math.floor(Math.random()*P.length)];people.push({x:a[0]+Math.random()*20-10,y:a[1]+Math.random()*10,t:null,wait:Math.random()*2,sp:14+Math.random()*14,c:['#e8dcc0','#a8321e','#d9b24a','#e8dcc0'][people.length%4]});}
@@ -352,22 +359,40 @@ const TROOP={g:{n:'Guerrero',pl:'Guerreros',b:3,c:{maiz:10,pieles:4},col:'#a8321
 const RANKT=[180,300];            // segundos: rango 0→1 tres minutos, 1→2 cinco minutos
 const VET=3;                      // batallas sobrevividas para poder ser instructor
 // héroes: de 1 a 3 por subcivilización guaraní; se suman cuando su territorio es guaraní o aliado
+// héroes de los pueblos originarios de Argentina, Paraguay, sur de Brasil y Uruguay.
+// t = territorio del mapa que los habilita (guaraní o aliado). Sin t: llegan con alianzas lejanas (próximamente).
+// f:1 = personaje de ficción (las parcialidades Itatín y Mbiazá no tienen caciques conocidos en las fuentes).
 const HEROES=[
- {id:'lam',n:'Lambaré',sc:'Carios'},{id:'moq',n:'Moquiracé',sc:'Carios'},{id:'arc',n:'Aracaré',sc:'Carios'},
- {id:'tay',n:'Tayaoba',sc:'Guairá'},{id:'gui',n:'Guiraverá',sc:'Guairá'},{id:'ati',n:'Atiguayé',sc:'Guairá'},
- {id:'ara',n:'Arapizandú',sc:'Paraná'},{id:'yag',n:'Yaguarón',sc:'Paraná'},
- {id:'guy',n:'Guyrá Pytã',sc:'Itatín'},
- {id:'nee',n:'Ñeenguirú',sc:'Tapé'},{id:'sep',n:'Sepé',sc:'Tapé'},
- {id:'nez',n:'Ñezú',sc:'Uruguay'},{id:'pot',n:'Potirava',sc:'Uruguay'},
- {id:'yas',n:'Jasy',sc:'Mbiazá'}];
+ {id:'lam',n:'Lambaré',c:'Guaraní carío',t:'Carios',y:'1537',d:'Cacique de la tradición asuncena; su existencia se discute'},
+ {id:'moq',n:'Moquiracé',c:'Guaraní carío',t:'Carios',y:'s. XVI',d:'Cacique de las tierras de Tapuá'},
+ {id:'arc',n:'Aracaré',c:'Guaraní carío',t:'Carios',y:'1542',d:'Se opuso a la expedición de Irala'},
+ {id:'art',n:'Artiguaye',c:'Guaraní del Guairá',t:'Guairá',y:'s. XVII',d:'Miguel Artiguaye, cacique citado por Ruiz de Montoya'},
+ {id:'tay',n:'Tayaoba',c:'Guaraní del Guairá',t:'Guairá',y:'s. XVII',d:'Cacique guerrero del Guairá'},
+ {id:'ara',n:'Arapizandú',c:'Guaraní del Paraná',t:'Paraná',y:'s. XVII',d:'Cacique del Paraná'},
+ {id:'guy',n:'Guyrá Pytã',c:'Guaraní itatín',t:'Itatín',y:'',d:'Personaje de ficción',f:1},
+ {id:'yas',n:'Jasy',c:'Guaraní mbiazá',t:'Mbiazá',y:'',d:'Personaje de ficción',f:1},
+ {id:'nez',n:'Ñezú',c:'Guaraní del Uruguay',t:'Uruguay',y:'1628',d:'Cacique y pajé del Ijuí'},
+ {id:'and',n:'Andresito Guazurary',c:'Guaraní misionero',t:'Uruguay',y:'1811–1821',d:'Comandante de las Misiones, ahijado de Artigas'},
+ {id:'sep',n:'Sepé Tiaraju',c:'Guaraní tapé',t:'Tapé',y:'1756',d:'Líder de la guerra guaranítica'},
+ {id:'nee',n:'Nicolás Ñeenguirú',c:'Guaraní tapé',t:'Tapé',y:'1750s',d:'Corregidor de Concepción en la guerra guaranítica'},
+ {id:'vai',n:'Vaimaca Perú',c:'Charrúa',t:'Uruguay',y:'1833',d:'Cacique charrúa llevado a París'},
+ {id:'sen',n:'Senaqué',c:'Charrúa',t:'Uruguay',y:'1833',d:'Charrúa llevado a París'},
+ {id:'guyu',n:'Guyunusa',c:'Charrúa',t:'Uruguay',y:'1833',d:'Mujer charrúa llevada a París'},
+ {id:'tac',n:'Tacuabé',c:'Charrúa',t:'Uruguay',y:'1833',d:'Charrúa llevado a París'},
+ {id:'con',n:'Vitorino Condá',c:'Kaingang',t:'Guairá',y:'1805–1870',d:'Defendió las tierras kaingang en Palmas y Chapecó'},
+ {id:'dob',n:'Cacique Doble',c:'Kaingang',t:'Guairá',y:'s. XIX',d:'Líder kaingang en Río Grande del Sur'},
+ {id:'jca',n:'Juan Calchaquí',c:'Diaguita calchaquí',y:'1560s',d:'Encabezó el gran alzamiento calchaquí'},
+ {id:'jch',n:'Juan Chelemín',c:'Diaguita calchaquí',y:'1630s',d:'Cacique de Hualfín en el segundo alzamiento'},
+ {id:'cal',n:'Calfucurá',c:'Mapuche de la pampa',y:'1835–1873',d:'Gran cacique de Salinas Grandes'},
+ {id:'ina',n:'Inacayal',c:'Tehuelche',y:'1880s',d:'Cacique tehuelche de la Patagonia'}];
 const now=()=>Date.now();
-function heroOk(h){const t=TERR.find(x=>x.n===h.sc);return t&&(t.o==='g'||t.o==='a');}
+function heroOk(h){if(!h.t)return false;const t=TERR.find(x=>x.n===h.t);return !!t&&(t.o==='g'||t.o==='a');}
 function cap(t){return 4*S.lv[TROOP[t].b];}
 function slots(t){return Math.max(1,S.lv[TROOP[t].b]);}
 function afford(c){return Object.keys(c).every(k=>S.stock[k]>=c[k]);}
 function costTxt(c){return Object.keys(c).map(k=>c[k]+' '+RES.find(r=>r[0]===k)[1].toLowerCase()).join(', ');}
 function nInst(){return S.army.filter(u=>u.st==='inst').length;}
-function speed(){return Math.max(.4,1-.1*Math.min(3,nInst())-.15*Math.min(3,S.heroes.length));}
+function speed(){return Math.max(.4,1-.1*Math.min(3,nInst())-.15*Math.min(3,S.heroes.length)-cabTrain());}
 function fmt(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
 function healT(){return S.lv[5]>0?Math.round(120/S.lv[5]):240;}   // la casa de curación acelera el hospital
 function stars(r){return r?'<span class="star">'+'★'.repeat(r)+'</span>':'<small>básico</small>';}
@@ -412,12 +437,12 @@ function renderArmy(){const A=S.army,t=now();
   const vets=A.filter(u=>u.bt>=VET&&(u.st==='idle'||u.st==='inst'));
   R+='<h4>Instructores <small style="text-transform:none;letter-spacing:0">(veteranos de '+VET+' o más batallas, −10% cada uno, hasta 3)</small></h4>'+(vets.length?vets.map(u=>'<div class="arow">'+TROOP[u.t].n+' '+stars(u.rk)+' <small>'+u.bt+' batallas</small><span class="r"><button class="abtn '+(u.st==='inst'?'btn-red':'btn-wood')+'" data-in="'+u.id+'">'+(u.st==='inst'?'Instructor':'Asignar')+'</button></span></div>').join(''):'<div style="font-size:12px;color:#c9ab7c;padding:2px 4px">Todavía no hay veteranos</div>');
   R+='<h4>Héroes <small style="text-transform:none;letter-spacing:0">(−15% cada uno, hasta 3)</small></h4>';
-  const scs=[...new Set(HEROES.map(h=>h.sc))];
-  R+=scs.map(sc=>{const hs=HEROES.filter(h=>h.sc===sc),ok=heroOk(hs[0]);return '<div class="arow" style="flex-wrap:wrap;'+(ok?'':'opacity:.5')+'"><span style="min-width:62px">'+sc+'</span><span class="r" style="flex-wrap:wrap">'+(ok?hs.map(h=>'<button class="abtn '+(S.heroes.includes(h.id)?'btn-red':'btn-wood')+'" data-hero="'+h.id+'">'+h.n+'</button>').join(''):'<small>aliate o conquistá '+sc+'</small>')+'</span></div>';}).join('');
+  const cvs=[...new Set(HEROES.map(h=>h.c))];
+  R+=cvs.map(cv=>{const hs=HEROES.filter(h=>h.c===cv),ok=hs.some(heroOk),t0=hs[0].t;return '<div class="arow" style="flex-wrap:wrap;'+(ok?'':'opacity:.5')+'"><span style="min-width:86px">'+cv+'</span><span class="r" style="flex-wrap:wrap">'+(ok?hs.map(h=>'<button class="abtn '+(S.heroes.includes(h.id)?'btn-red':'btn-wood')+'" data-hero="'+h.id+'" title="'+h.d+(h.y?' ('+h.y+')':'')+'">'+h.n+'</button>').join(''):'<small>'+(t0?'aliate o conquistá '+t0:'llegan con alianzas lejanas')+'</small>')+'</span></div>';}).join('');
   R+='</div>';
   $('aBody').innerHTML=L+R;}
 function armyUi(){if($('tArmy').style.display==='flex')renderArmy();if(townOn)renderPanels();}
-function openArmy(){armyTick();$('tArmy').style.display='flex';renderArmy();}
+function openArmy(){$('tCab').style.display='none';armyTick();$('tArmy').style.display='flex';renderArmy();}
 $('aClose').addEventListener('click',()=>{$('tArmy').style.display='none';});
 $('tpArmy').addEventListener('click',openArmy);
 $('aBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -426,6 +451,56 @@ $('aBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   else if(b.dataset.hero)setHero(b.dataset.hero);else if(b.id==='aFight')skirmish();});
 function tickTimers(){const t=now();document.querySelectorAll('#aBody [data-end]').forEach(el=>{const e=+el.dataset.end;if(el.dataset.dur)el.style.width=Math.min(100,100*(1-(e-t)/1000/ +el.dataset.dur)).toFixed(0)+'%';else el.textContent=fmt((e-t)/1000);});}
 setInterval(()=>{const ch=armyTick();const open=$('tArmy').style.display==='flex';if(ch){if(open)renderArmy();if(townOn)renderPanels();}else if(open)tickTimers();},1000);
+// ===== cabildo y cacique: quién puede aspirar =====
+// Aspiran ciudadanos con experiencia (artesanos, pajés, comerciantes), nobles, soldados veteranos y héroes.
+// Prestigio: 50 para entrar al cabildo, 100 para ser cacique.
+const CAB_IN=50,CAB_CAC=100;
+const KIND={art:['Artesano','+3 madera y +2 piedra por turno'],paj:['Pajé','−2 tensión por turno'],com:['Comerciante','+2 oro por turno'],nob:['Noble','+2 oro y −1 tensión por turno'],sol:['Soldado veterano','entrenamiento 5% más rápido'],her:['Héroe','−1 tensión y entrenamiento 5% más rápido']};
+const CNAMES=['Arasy','Karaí','Yvoty','Kuarahy','Panambí','Tatá','Ñandutí','Aguará','Ysapy','Jaguatí','Mbaraka','Yryvu','Pirayú','Tupãsy'];
+function citInit(){if(S.cit)return;S.cit=[{id:'c1',n:'Arasy',k:'art',xp:30},{id:'c2',n:'Karaí',k:'paj',xp:42},{id:'c3',n:'Yvoty',k:'nob',xp:48}];S.citN=4;}
+function candId(c){return c.kind+':'+c.id;}
+function cands(){citInit();const L=[];
+  S.cit.forEach(c=>L.push({kind:'cit',id:c.id,n:c.n,k:c.k,pr:Math.round(c.xp)}));
+  S.army.forEach(u=>{if(u.bt>0||u.rk>0)L.push({kind:'sol',id:u.id,n:TROOP[u.t].n+' '+(u.rk?'★'.repeat(u.rk):'básico')+' #'+u.id,k:'sol',pr:u.bt*15+u.rk*25,u});});
+  HEROES.filter(heroOk).forEach(h=>L.push({kind:'her',id:h.id,n:h.n,k:'her',pr:Math.min(100,80+Math.floor(S.turn/2)+(S.heroes.includes(h.id)?20:0)),h}));
+  return L;}
+function inCab(key){return S.cab.cac===key||S.cab.seats.includes(key);}
+function seats(){return 3+Math.floor(S.lv[0]/2);}
+function members(){const all=cands(),M=[];[S.cab.cac,...S.cab.seats].forEach((key,i)=>{const c=all.find(x=>candId(x)===key);if(c)M.push(Object.assign({cac:i===0&&key===S.cab.cac},c));});return M;}
+function cabClean(){const keys=new Set(cands().map(candId));if(S.cab.cac&&!keys.has(S.cab.cac))S.cab.cac=null;S.cab.seats=S.cab.seats.filter(k=>keys.has(k));}
+function cabTrain(){if(!S.cab)return 0;let b=0;members().forEach(m=>{if(m.k==='sol'||m.k==='her')b+=m.cac?.1:.05;});return Math.min(.2,b);}
+function solLock(c,on){if(c.kind==='sol'&&c.u){if(on&&c.u.st==='idle')c.u.st='cab';if(!on&&c.u.st==='cab')c.u.st='idle';}}
+function cabSet(key,role){cabClean();const c=cands().find(x=>candId(x)===key);if(!c)return;
+  if(role==='out'){if(S.cab.cac===key)S.cab.cac=null;S.cab.seats=S.cab.seats.filter(k=>k!==key);solLock(c,false);}
+  else if(role==='cac'){if(c.pr<CAB_CAC)return;if(c.kind==='sol'&&c.u.st!=='idle'&&c.u.st!=='cab'){toast('Ese soldado está ocupado');return;}
+    S.cab.seats=S.cab.seats.filter(k=>k!==key);if(S.cab.cac&&S.cab.cac!==key){S.tension=Math.min(100,S.tension+3);}S.cab.cac=key;solLock(c,true);toast(c.n+' es el nuevo cacique');}
+  else{if(c.pr<CAB_IN)return;if(S.cab.seats.length>=seats()){toast('No hay más bancas: mejorá la casa comunal');return;}
+    if(c.kind==='sol'&&c.u.st!=='idle'&&c.u.st!=='cab'){toast('Ese soldado está ocupado');return;}
+    if(S.cab.cac===key)S.cab.cac=null;S.cab.seats.push(key);solLock(c,true);toast(c.n+' entra al cabildo');}
+  save();renderTop();renderCab();if(townOn)renderPanels();}
+function cabTurn(){citInit();cabClean();
+  S.cit.forEach(c=>c.xp+=c.k==='nob'?5:4);
+  if(S.turn%4===0&&S.cit.length<10){const k=['art','paj','com','nob'][S.turn/4%4|0],n=CNAMES[(S.citN||4)%CNAMES.length];S.cit.push({id:'c'+(S.citN||4),n,k,xp:10});S.citN=(S.citN||4)+1;}
+  members().forEach(m=>{const x=m.cac?2:1;
+    if(m.k==='art'){S.stock.madera+=3*x;S.stock.piedra+=2*x;}
+    if(m.k==='paj')S.tension-=2*x;
+    if(m.k==='com')S.stock.oro+=2*x;
+    if(m.k==='nob'){S.stock.oro+=2*x;S.tension-=x;}
+    if(m.k==='her')S.tension-=x;});
+  S.tension=Math.max(0,Math.min(100,Math.round(S.tension)));}
+function renderCab(){cabClean();const M=members(),cac=M.find(m=>m.cac),A=cands().sort((a,b)=>b.pr-a.pr);
+  $('cSum').textContent='Bancas '+S.cab.seats.length+' de '+seats()+' · cabildo con prestigio '+CAB_IN+', cacique con '+CAB_CAC;
+  const row=(c,btns)=>'<div class="arow"><span>'+c.n+' <small>'+KIND[c.k][0].toLowerCase()+'</small></span><span class="r">'+btns+'</span></div>';
+  let L='<div class="acol"><h4>Cacique</h4>'+(cac?row(cac,'<small>'+KIND[cac.k][1]+' ×2</small><button class="abtn btn-wood" data-cab="'+candId(cac)+'" data-role="out">Quitar</button>'):'<div style="font-size:12px;color:#c9ab7c;padding:2px 4px">Sin cacique. Hace falta prestigio '+CAB_CAC+'.</div>');
+  L+='<h4>Cabildantes</h4>'+(S.cab.seats.length?M.filter(m=>!m.cac).map(m=>row(m,'<small>'+KIND[m.k][1]+'</small><button class="abtn btn-wood" data-cab="'+candId(m)+'" data-role="out">Quitar</button>')).join(''):'<div style="font-size:12px;color:#c9ab7c;padding:2px 4px">Bancas vacías</div>');
+  L+='<div style="font-size:11px;color:#c9ab7c;line-height:1.3">Cualquiera puede aspirar: ciudadanos con experiencia, nobles, soldados veteranos y héroes. El prestigio sube con los turnos, las batallas y los rangos. Cambiar de cacique sube la tensión. Las bancas aumentan con la casa comunal.</div></div>';
+  let R='<div class="acol"><h4>Aspirantes</h4>'+A.filter(c=>!inCab(candId(c))).map(c=>{const p=Math.min(100,c.pr);
+    return '<div class="arow"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+c.n+' <small>'+KIND[c.k][0].toLowerCase()+'</small></span><span class="r"><span class="bar" style="min-width:34px"><u style="width:'+p+'%;background:'+(c.pr>=CAB_CAC?'#f6cf7e':c.pr>=CAB_IN?'#9fc27a':'#7a5530')+'"></u></span><small>'+c.pr+'</small><button class="abtn btn-wood" data-cab="'+candId(c)+'" data-role="in"'+(c.pr<CAB_IN?' disabled':'')+'>Banca</button><button class="abtn btn-red" data-cab="'+candId(c)+'" data-role="cac"'+(c.pr<CAB_CAC?' disabled':'')+'>Cacique</button></span></div>';}).join('')+'</div>';
+  $('cBody').innerHTML=L+R;}
+function openCab(){$('tArmy').style.display='none';$('tCab').style.display='flex';renderCab();}
+$('cClose').addEventListener('click',()=>{$('tCab').style.display='none';});
+$('tpCab').addEventListener('click',openCab);
+$('cBody').addEventListener('click',e=>{const b=e.target.closest('[data-cab]');if(!b||b.disabled)return;cabSet(b.dataset.cab,b.dataset.role);});
 // ===== cámara, alrededores, paneles y minimapa =====
 const WW=1400,WH=720,OX=278,OY=165,VW=844,VH=390;
 const cam={x:OX,y:OY};
@@ -483,11 +558,11 @@ function renderPanels(){const u=S.ui;
     $(a[0]+'Fold').setAttribute('aria-label',(open?'Minimizar ':'Mostrar ')+a[3]);$(a[0]+'Fold').setAttribute('aria-expanded',open);});
   $('tBldBody').innerHTML=BLD.map((b,i)=>'<button class="brow'+(tSel===i?' sel':'')+'" data-go="'+i+'"><span>'+b[0]+'</span><small>'+(S.lv[i]?'Nv '+S.lv[i]:'Construir')+'</small></button>').join('');
   const vill=6+3*S.lv[0],A=S.army,cnt=(f)=>A.filter(f).length;
-  const U=[['Aldeanos',vill,'#e8dcc0'],['Guerreros',cnt(u=>u.t==='g'&&u.st!=='inst'),'#a8321e'],['Arqueros',cnt(u=>u.t==='a'&&u.st!=='inst'),'#d9b24a'],['Entrenando',cnt(u=>u.st==='train'),'#f6cf7e'],['En el hospital',cnt(u=>u.st==='hosp'),'#7fb07a'],['Instructores',nInst(),'#6f9db3']];
-  $('tUniBody').innerHTML=U.map(x=>'<div class="urow"><span style="width:10px;height:10px;border-radius:50%;background:'+x[2]+';border:1px solid #20140c"></span>'+x[0]+'<b>'+x[1]+'</b></div>').join('')+'<button id="tUniArmy" class="small btn-red" style="height:36px;border-radius:6px;margin:4px 0 2px">Cuartel</button>';}
+  const U=[['Aldeanos',vill,'#e8dcc0'],['Guerreros',cnt(u=>u.t==='g'&&u.st!=='inst'),'#a8321e'],['Arqueros',cnt(u=>u.t==='a'&&u.st!=='inst'),'#d9b24a'],['Entrenando',cnt(u=>u.st==='train'),'#f6cf7e'],['En el hospital',cnt(u=>u.st==='hosp'),'#7fb07a'],['Instructores',nInst(),'#6f9db3'],['En el cabildo',cnt(u=>u.st==='cab'),'#c9ab7c']];
+  $('tUniBody').innerHTML=U.map(x=>'<div class="urow"><span style="width:10px;height:10px;border-radius:50%;background:'+x[2]+';border:1px solid #20140c"></span>'+x[0]+'<b>'+x[1]+'</b></div>').join('')+'<div style="display:flex;gap:4px;margin:4px 0 2px"><button id="tUniArmy" class="small btn-red" style="flex:1;height:36px;border-radius:6px">Cuartel</button><button id="tUniCab" class="small btn-wood" style="flex:1;height:36px;border-radius:6px">Cabildo</button></div>';}
 function toggleUi(k){S.ui[k]=S.ui[k]?0:1;save();renderPanels();}
 $('tResFold').addEventListener('click',()=>toggleUi('res'));$('tResIcon').addEventListener('click',()=>toggleUi('res'));
-$('tBldFold').addEventListener('click',()=>toggleUi('bld'));$('tUniBody').addEventListener('click',e=>{if(e.target.closest('#tUniArmy'))openArmy();});$('tUniFold').addEventListener('click',()=>toggleUi('uni'));$('tMiniFold').addEventListener('click',()=>toggleUi('mini'));
+$('tBldFold').addEventListener('click',()=>toggleUi('bld'));$('tUniBody').addEventListener('click',e=>{if(e.target.closest('#tUniArmy'))openArmy();if(e.target.closest('#tUniCab'))openCab();});$('tUniFold').addEventListener('click',()=>toggleUi('uni'));$('tMiniFold').addEventListener('click',()=>toggleUi('mini'));
 $('tBldBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const i=+b.dataset.go;tSel=i;$('tHint').style.display='none';
   const sp=i===2?{x:WALL.cx-WALL.rx+54,y:WALL.cy}:SPOT[i];if(sp)centerOn(OX+sp.x,OY+sp.y);renderTown();});
 function openTown(name){townOn=true;tSel=-1;$('townName').textContent=name+(name==='Paraná'?' · capital':'');$('tHint').style.display='block';people=[];renderTop();renderSurround();renderTown();show('town');cam.x=OX;cam.y=OY;applyCam();startMotion();}
