@@ -60,6 +60,16 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .abig{height:40px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;width:100%}
 .star{color:#f6cf7e;letter-spacing:-1px}
 .bar{height:5px;background:#20140c;border-radius:3px;overflow:hidden;flex:1;min-width:40px}.bar u{display:block;height:100%;background:#d9b24a}
+.lcard{background:#2a1a10;border:2px solid #6e4a26;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;min-height:0}
+.lbar{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.lbar i{height:8px;background:#3b2616;border:1px solid #6e4a26;border-radius:4px;overflow:hidden}.lbar i u{display:block;height:100%}
+.lbar b{text-align:right;color:#f6cf7e}
+.lact{min-height:52px;border-radius:6px;border:1px solid #7a5530;background:#3b2616;color:#f3e6c8;padding:4px 8px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.lact b{font-size:13px}.lact small{font-size:10.5px;color:#c9ab7c;font-weight:700}
+.lact.own{border-color:#c98a3a;background:#4a2e18}
+.lchar{min-height:96px;border-radius:8px;border:2px solid #6e4a26;background:#2a1a10;color:#f3e6c8;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.lchar b{font-family:'Marcellus SC',serif;font-weight:400;font-size:15px}.lchar small{font-size:10.5px;color:#c9ab7c;line-height:1.2}
+#lLog div{font-size:12px;line-height:1.3;padding:3px 0;border-bottom:1px solid #3b2616}
 </style>
 </head>
 <body>
@@ -93,13 +103,14 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <h1 style="margin:0;font-family:'Marcellus SC',serif;font-weight:400;font-size:54px;line-height:1;color:#fbf1dc;text-shadow:0 2px 0 #3a1e12,0 6px 18px rgba(0,0,0,.55)">Imperio Guaraní</h1>
 <div style="display:flex;align-items:center;gap:10px;margin-top:4px"><span style="width:28px;height:2px;background:#e8c77a"></span><span style="font-size:15px;font-weight:700;color:#fbf1dc;text-shadow:0 1px 6px rgba(0,0,0,.7)">1516 · La llegada de Solís al Río de la Plata</span></div>
 </div>
-<div class="panel" style="position:absolute;right:24px;top:22px;bottom:22px;width:268px;padding:16px 16px 12px;border-radius:10px;display:flex;flex-direction:column;gap:8px">
+<div class="panel" style="position:absolute;right:24px;top:22px;bottom:22px;width:268px;padding:14px 16px 10px;border-radius:10px;display:flex;flex-direction:column;gap:6px">
 <button class="btn btn-red" id="bNueva"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 4l12 8-12 8z"/></svg>Nueva campaña</button>
 <button class="btn btn-wood" id="bCont"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg>Continuar</button>
+<button class="btn btn-red" id="bLife" style="background:#6e3a1a;border-color:#c98a3a;box-shadow:inset 0 -3px 0 #3a1e0c"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c1-5 4-7 7-7s6 2 7 7"/></svg>One Life</button>
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.10 · demo</span><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.11 · demo</span><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -240,6 +251,16 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button id="tpArmy" class="small btn-wood" style="height:40px;border-radius:6px;display:none">Abrir cuartel</button>
 <button id="tpCab" class="small btn-wood" style="height:40px;border-radius:6px;display:none">Abrir cabildo</button>
 </div>
+</section>
+
+<!-- ===== ONE LIFE: una sola vida de un personaje de la aldea, entre media hora y una hora de juego ===== -->
+<section id="life" class="screen" style="background:#1c120b">
+<div style="position:absolute;left:0;right:0;top:0;height:44px;padding:0 10px 0 4px;background:#20140c;border-bottom:2px solid #6e4a26;display:flex;align-items:center;gap:10px">
+<button id="lBack" class="small" aria-label="Volver al menú (la vida queda en pausa)" style="height:40px;padding:0 10px;border:0;background:transparent;color:#e8c77a;display:flex;align-items:center;gap:6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Menú</button>
+<div style="font-family:'Marcellus SC',serif;font-size:19px;color:#fbf1dc">One Life</div>
+<div id="lTop" style="margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px;font-weight:800"></div>
+</div>
+<div id="lBody" style="position:absolute;left:0;right:0;top:46px;bottom:0;padding:8px;display:flex;gap:8px"></div>
 </section>
 
 <div id="toast"></div>
@@ -717,6 +738,107 @@ $('tBldBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]')
   const sp=i===2?{x:WALL.cx-WALL.rx+54,y:WALL.cy}:SPOT[i];if(sp)centerOn(OX+sp.x,OY+sp.y);renderTown();});
 function openTown(name){townOn=true;tSel=-1;$('townName').textContent=name+(name==='Paraná'?' · capital':'');$('tHint').style.display='block';if(festToday())$('tHint').textContent='¡Jornada de fiesta en la plaza! · '+S.fest.n;else $('tHint').textContent='Arrastrá para recorrer · tocá un edificio para mejorarlo';people=[];renderTop();renderSurround();renderTown();show('town');cam.x=OX;cam.y=OY;applyCam();startMotion();}
 
+
+
+// ===================== ONE LIFE =====================
+// Elegís un personaje de la aldea y vivís una sola vida. Dura entre 30 y 60 minutos de juego según cómo lo cuides
+// (hambre, cansancio y heridas acortan la vida; comer bien, descansar y el curandero la cuidan). Solo cuenta el tiempo jugado.
+(function(){
+const LK='imperio-onelife',CK='imperio-onelife-cronicas';
+const CH=[
+ {id:'gue',n:'Guerrero',d:'Fuerte y valiente; vive del riesgo',col:'#a8321e',fue:3,des:1,acts:['entrenar','patrullar','lucha']},
+ {id:'arq',n:'Arquera',d:'Certera en la caza y en la defensa',col:'#d9b24a',fue:1,des:3,acts:['cazar','arco','patrullar']},
+ {id:'paj',n:'Pajé',d:'Cura, guía los ritos y resiste la enfermedad',col:'#7fb07a',fue:0,des:1,acts:['curar','ritual']},
+ {id:'art',n:'Artesano',d:'Talla herramientas y levanta casas',col:'#8a5a32',fue:2,des:2,acts:['tallar','construir']},
+ {id:'cza',n:'Cazador',d:'Tatú, carpincho, yacaré y pesca',col:'#6a7438',fue:2,des:2,acts:['cazar','pescar']},
+ {id:'com',n:'Comerciante',d:'Viaja a las aldeas y hace oro',col:'#6f9db3',fue:0,des:1,acts:['comerciar','viajar']},
+ {id:'agr',n:'Agricultora',d:'Siembra y cosecha el avatí',col:'#b49a4a',fue:1,des:1,acts:['sembrar','cosechar']},
+ {id:'nob',n:'Noble',d:'Habla en el cabildo y ofrece banquetes',col:'#9c6ab0',fue:1,des:1,acts:['cabildo','banquete']}];
+const rnd=Math.random;
+const ACT={
+ comer:{n:'Comer',t:4,e:0,need:L=>L.inv.com>=1,nd:'1 comida',d:'+35 saciedad',run:L=>{L.inv.com--;L.ham=Math.min(100,L.ham+35);return 'Comés con tu familia.';}},
+ descansar:{n:'Descansar',t:15,e:0,d:'+45 energía',run:L=>{L.en=Math.min(100,L.en+45);return 'Dormís en la hamaca.';}},
+ curandero:{n:'Ir al curandero',t:8,e:0,need:L=>L.inv.oro>=2,nd:'2 oro',d:'+25 salud y alarga la vida',run:L=>{L.inv.oro-=2;L.sal=Math.min(100,L.sal+25);L.loss=Math.max(0,L.loss-2);return 'El curandero te cuida con hierbas.';}},
+ casarse:{n:'Casarse',t:10,e:10,need:L=>!L.mar&&L.pr>=30,nd:'prestigio 30',d:'+10 prestigio; más adelante, hijos',run:L=>{L.mar=1;L.pr+=10;L.sal=Math.min(100,L.sal+10);return 'Te casás en una fiesta de toda la aldea.';}},
+ entrenar:{n:'Entrenar',t:8,e:15,d:'+1 fuerza, +2 prestigio',run:L=>{L.fue++;L.pr+=2;return 'Entrenás con la macana.';}},
+ patrullar:{n:'Patrullar el monte',t:10,e:20,d:'+5 prestigio; riesgo de herida',run:L=>{if(rnd()<.25-L.fue*.02){hurt(L,15,4);return 'Una emboscada: volvés herido.';}L.pr+=5;L.inv.com+=1;return 'La patrulla vuelve sin novedad.';}},
+ lucha:{n:'Competir en lucha',t:10,e:20,d:'ganar da +10 prestigio',run:L=>{if(rnd()<.3+L.fue*.08){L.pr+=10;L.fit=1;return 'Ganás la lucha: la aldea te aclama.';}if(rnd()<.1)hurt(L,10,2);L.pr+=3;return 'Perdés con honor.';}},
+ cazar:{n:'Cazar',t:12,e:20,d:'comida y pieles; riesgo',run:L=>{if(rnd()<.15){hurt(L,20,3);return 'Un yacaré te muerde en el estero.';}if(rnd()<.55+L.des*.07){const a=['un tatú','un carpincho','un ñandú','un jabalí'][Math.floor(rnd()*4)];L.inv.com+=4;L.inv.pie+=2;L.pr+=1;return 'Cazás '+a+'.';}return 'Volvés con las manos vacías.';}},
+ arco:{n:'Tiro con arco',t:8,e:10,d:'+1 destreza, +2 prestigio',run:L=>{L.des++;L.pr+=2;if(rnd()<.2+L.des*.05){L.pr+=6;L.fit=1;return 'Ganás la competencia de tiro.';}return 'Practicás tiro al blanco.';}},
+ pescar:{n:'Pescar',t:10,e:12,d:'+3 comida',run:L=>{L.inv.com+=3;return 'Pescás un surubí en el río.';}},
+ curar:{n:'Curar enfermos',t:10,e:15,d:'+5 prestigio, +1 oro',run:L=>{L.pr+=5;L.inv.oro+=1;return 'Curás a una niña con fiebre.';}},
+ ritual:{n:'Guiar un rito',t:12,e:10,d:'+4 prestigio, +10 salud',run:L=>{L.pr+=4;L.sal=Math.min(100,L.sal+10);return 'Cantos y danza bajo la luna.';}},
+ tallar:{n:'Tallar herramientas',t:10,e:15,d:'+1 herramienta',run:L=>{L.inv.her++;return 'Tallás un hacha de piedra.';}},
+ construir:{n:'Construir una casa',t:14,e:25,need:L=>L.inv.her>=1,nd:'1 herramienta',d:'+6 prestigio, +2 oro',run:L=>{L.inv.her--;L.pr+=6;L.inv.oro+=2;return 'Levantás una casa para una familia nueva.';}},
+ comerciar:{n:'Comerciar',t:10,e:10,need:L=>L.inv.pie>=2||L.inv.com>=3,nd:'2 pieles o 3 comida',d:'cambiás bienes por oro',run:L=>{if(L.inv.pie>=2){L.inv.pie-=2;L.inv.oro+=3;}else{L.inv.com-=3;L.inv.oro+=1;}L.pr+=1;return 'Hacés un buen trato en el mercado.';}},
+ viajar:{n:'Viajar a otra aldea',t:16,e:25,d:'+3 oro, +3 prestigio; riesgo',run:L=>{if(rnd()<.12){hurt(L,15,2);return 'Te asaltan en el camino.';}L.inv.oro+=3;L.pr+=3;return 'Volvés de '+['Itá','Ypané','Areguá'][Math.floor(rnd()*3)]+' con regalos.';}},
+ sembrar:{n:'Sembrar avatí',t:10,e:15,d:'en un minuto se cosecha',run:L=>{L.seed.push(L.play+60);return 'Sembrás maíz en la chacra.';}},
+ cosechar:{n:'Cosechar',t:10,e:15,need:L=>L.seed.some(x=>x<=L.play),nd:'maíz maduro',d:'+5 comida por surco',run:L=>{const n=L.seed.filter(x=>x<=L.play).length;L.seed=L.seed.filter(x=>x>L.play);L.inv.com+=5*n;L.pr+=n;return 'Cosechás '+n+(n>1?' surcos':' surco')+' de avatí.';}},
+ cabildo:{n:'Hablar en el cabildo',t:10,e:10,d:'+6 prestigio',run:L=>{L.pr+=6;return 'Tu palabra convence al cabildo.';}},
+ banquete:{n:'Ofrecer un banquete',t:12,e:10,need:L=>L.inv.com>=4,nd:'4 comida',d:'+8 prestigio',run:L=>{L.inv.com-=4;L.pr+=8;return 'Tu banquete reúne a todas las familias.';}}};
+const TITLES=[[100,'Cacique'],[50,'Cabildante'],[20,'Voluntario'],[0,'Aldeano']];
+function title(pr){return TITLES.find(t=>pr>=t[0])[1];}
+function hurt(L,s,m){L.sal=Math.max(0,L.sal-s);L.loss+=m;}
+let L=null,busy=null,tm=0,on=false;
+function lsave(){try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}}
+function lload(){try{return JSON.parse(localStorage.getItem(LK))}catch(e){return null}}
+function cron(){try{return JSON.parse(localStorage.getItem(CK))||[]}catch(e){return []}}
+function span(L){return Math.max(30,Math.min(60,60-L.loss));}          // minutos de vida
+function mmss(x){x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');}
+function age(L){return 16+Math.floor(L.play/60);}                       // un año por minuto
+function log(t){L.log.unshift(mmss(L.play)+' · '+t);L.log.length=Math.min(L.log.length,30);}
+function born(c){const ch=CH.find(x=>x.id===c);L={c,n:['Arasy','Karaí','Yvoty','Kuarahy','Panambí','Tatá','Ñandutí','Aguará'][Math.floor(rnd()*8)],play:0,loss:0,sal:90,ham:80,en:90,pr:0,fue:ch.fue,des:ch.des,inv:{com:4,pie:0,oro:2,her:0},seed:[],mar:0,kids:0,fit:0,ti:'Aldeano',nextEv:90,log:[]};log('Nace '+L.n+', '+ch.n.toLowerCase()+' de la aldea, a los 16 años.');lsave();}
+function event(){const r=rnd(),ch=L.c;
+  if(r<.25){if(ch==='paj'){log('Llega una peste; como pajé la resistís y curás a otros (+5 prestigio).');L.pr+=5;}else{L.sal=Math.max(0,L.sal-20);L.loss+=2;log('Te enfermás de fiebre: −20 salud.');}}
+  else if(r<.45){if(['gue','arq'].includes(ch)||L.fit){L.pr+=8;log('Una aldea enemiga ataca y ayudás a rechazarla (+8 prestigio).');}else if(L.pr>=20&&rnd()<.6){L.pr+=6;hurt(L,10,1);log('Hay guerra: decidís luchar como voluntario (+6 prestigio, herida leve).');}else{L.inv.com=Math.max(0,L.inv.com-2);log('Un ataque a la aldea: te roban comida.');}}
+  else if(r<.65){L.ham=Math.min(100,L.ham+30);L.pr+=2;log('Jornada de fiesta: comés y bailás toda la noche.');}
+  else if(r<.8&&L.mar){L.kids++;L.pr+=5;log('Nace tu '+(L.kids===1?'primer':'nuevo')+' hijo (+5 prestigio).');}
+  else{L.inv.oro+=1;log('Un viajero europeo te regala una cuenta de vidrio y una moneda.');}
+  L.nextEv=L.play+60+Math.floor(rnd()*60);}
+function die(){const ch=CH.find(x=>x.id===L.c),C=cron();
+  const e={n:L.n,c:ch.n,age:age(L),pr:L.pr,ti:title(L.pr),kids:L.kids,min:Math.round(L.play/60),when:new Date().toLocaleDateString('es')};
+  C.unshift(e);C.length=Math.min(C.length,20);try{localStorage.setItem(CK,JSON.stringify(C))}catch(_){}
+  const last=L;L=null;localStorage.removeItem(LK);stop();
+  $('lTop').innerHTML='';
+  $('lBody').innerHTML='<div class="lcard" style="flex:1;align-items:center;justify-content:center;text-align:center;gap:8px"><div style="font-family:Marcellus SC,serif;font-size:28px;color:#fbf1dc">'+last.n+' descansa en paz</div>'+
+   '<div style="font-size:15px">'+ch.n+' · vivió '+e.age+' años ('+e.min+' minutos de juego) · '+e.ti.toLowerCase()+' con prestigio '+e.pr+(e.kids?' · '+e.kids+(e.kids>1?' hijos':' hijo'):'')+'</div>'+
+   '<div style="font-size:13px;color:#c9ab7c;max-width:520px">Su vida quedó escrita en las crónicas de la aldea. Esta vida no se puede volver a jugar: podés empezar otra con otro personaje.</div>'+
+   '<button class="btn btn-red" id="lAgain" style="width:260px;justify-content:center">Vivir otra vida</button></div>';
+  $('lAgain').addEventListener('click',pick);}
+function tick(){if(!L||!on)return;L.play++;
+  L.ham=Math.max(0,L.ham-.1);L.en=Math.max(0,L.en-(busy?.08:.05));
+  if(L.ham<20)L.loss+=1.5/60;if(L.en<15)L.loss+=1/60;if(L.sal<40)L.loss+=1/60;
+  if(L.ham>50&&L.en>30)L.sal=Math.min(100,L.sal+.05);
+  if(busy&&L.play>=busy.end){const a=ACT[busy.k];log(a.run(L));busy=null;}
+  if(L.play>=L.nextEv&&!busy)event();
+  const t=title(L.pr);if(t!==L.ti){log({Voluntario:'Con prestigio 20 ya podés decidir luchar como voluntario.',Cabildante:'Con prestigio 50 entrás al cabildo.',Cacique:'¡Con prestigio 100 la aldea te elige cacique!'}[t]||'');L.ti=t;}
+  if(L.play>=span(L)*60){die();return;}
+  if(L.play%5===0)lsave();draw();}
+function start(){on=true;clearInterval(tm);tm=setInterval(tick,1000);}
+function stop(){on=false;clearInterval(tm);}
+function bar(l,v,c){return '<div class="lbar"><span>'+l+'</span><i><u style="width:'+Math.max(0,Math.min(100,v))+'%;background:'+c+'"></u></i><b>'+Math.round(v)+'</b></div>';}
+function draw(){if(!L)return;const ch=CH.find(x=>x.id===L.c),left=span(L)*60-L.play;
+  $('lTop').innerHTML='<span style="color:#c9ab7c">Edad <b style="color:#fbf1dc">'+age(L)+'</b></span><span style="color:#c9ab7c">Le queda <b style="color:'+(left<300?'#e8776f':'#fbf1dc')+'">'+mmss(left)+'</b></span><span style="color:#c9ab7c">Vida total <b style="color:#fbf1dc">'+span(L).toFixed(0)+' min</b></span>';
+  const acts=['comer','descansar','curandero',...ch.acts,'casarse'];
+  let h='<div class="lcard" style="width:230px"><div style="display:flex;align-items:center;gap:8px"><svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><ellipse cx="22" cy="53" rx="14" ry="3" fill="rgba(0,0,0,.35)"/><rect x="13" y="22" width="18" height="30" rx="6" fill="'+ch.col+'"/><circle cx="22" cy="14" r="9" fill="#a8744a"/><path d="M13 12q9-10 18 0" fill="#1a1209"/></svg><div><div style="font-family:Marcellus SC,serif;font-size:18px;color:#fbf1dc">'+L.n+'</div><div style="font-size:12px;font-weight:800;color:#f6cf7e">'+ch.n+' · '+title(L.pr)+'</div><div style="font-size:11px;color:#c9ab7c">'+(L.mar?'Casado/a':'Soltero/a')+(L.kids?' · '+L.kids+(L.kids>1?' hijos':' hijo'):'')+'</div></div></div>'+
+   bar('Salud',L.sal,'#c4553a')+bar('Saciedad',L.ham,'#d9b24a')+bar('Energía',L.en,'#6f9db3')+bar('Prestigio',Math.min(100,L.pr),'#f6cf7e')+
+   '<div style="font-size:12px;font-weight:700;color:#c9ab7c">Fuerza '+L.fue+' · Destreza '+L.des+'</div><div style="font-size:12px;font-weight:700">Comida '+L.inv.com+' · Pieles '+L.inv.pie+' · Oro '+L.inv.oro+' · Herram. '+L.inv.her+'</div>'+
+   '<div style="font-size:10.5px;color:#c9ab7c;line-height:1.25">El hambre, el cansancio y las heridas acortan la vida (mínimo 30 min). Comer, descansar y el curandero la cuidan (máximo 60).</div></div>';
+  h+='<div class="lcard" style="flex:1"><div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#f6cf7e;text-transform:uppercase;letter-spacing:.08em">Qué hacés'+(busy?'<span style="margin-left:auto;text-transform:none;letter-spacing:0;color:#fbf1dc">'+ACT[busy.k].n+'… '+(busy.end-L.play)+' s</span>':'')+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;overflow-y:auto">'+
+   acts.filter(k=>k!=='casarse'||!L.mar).map(k=>{const a=ACT[k],ok=!busy&&L.en>=a.e&&(!a.need||a.need(L));return '<button class="lact'+(ch.acts.includes(k)?' own':'')+'" data-la="'+k+'"'+(ok?'':' disabled')+'><b>'+a.n+'</b><small>'+a.d+(a.e?' · −'+a.e+' energía':'')+(a.need&&!a.need(L)?' · pide '+a.nd:'')+'</small></button>';}).join('')+'</div></div>';
+  h+='<div class="lcard" style="width:230px"><div style="font-size:12px;font-weight:800;color:#f6cf7e;text-transform:uppercase;letter-spacing:.08em">Tu vida</div><div id="lLog" class="scroll" style="flex:1">'+L.log.map(t=>'<div>'+t+'</div>').join('')+'</div></div>';
+  $('lBody').innerHTML=h;}
+function pick(){stop();const C=cron();$('lTop').innerHTML='';
+  $('lBody').innerHTML='<div class="lcard" style="flex:1"><div style="font-size:13px;color:#c9ab7c">Elegí quién vas a ser. Tenés <b style="color:#fbf1dc">una sola vida</b>: dura entre 30 y 60 minutos de juego según cómo la cuides, y cuando termina no se puede repetir.</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'+
+   CH.map(c=>'<button class="lchar" data-lc="'+c.id+'"><svg width="30" height="38" viewBox="0 0 44 56" aria-hidden="true"><rect x="13" y="22" width="18" height="30" rx="6" fill="'+c.col+'"/><circle cx="22" cy="14" r="9" fill="#a8744a"/></svg><b>'+c.n+'</b><small>'+c.d+'</small></button>').join('')+'</div></div>'+
+   '<div class="lcard" style="width:230px"><div style="font-size:12px;font-weight:800;color:#f6cf7e;text-transform:uppercase;letter-spacing:.08em">Crónicas de vidas</div><div class="scroll" style="flex:1">'+(C.length?C.map(e=>'<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #3b2616"><b>'+e.n+'</b>, '+e.c.toLowerCase()+'<br><span style="color:#c9ab7c">'+e.age+' años · '+e.ti.toLowerCase()+' · prestigio '+e.pr+'</span></div>').join(''):'<div style="font-size:12px;color:#c9ab7c">Todavía no hay vidas contadas.</div>')+'</div></div>';}
+$('lBody').addEventListener('click',e=>{const c=e.target.closest('[data-lc]');if(c){born(c.dataset.lc);busy=null;draw();start();return;}
+  const b=e.target.closest('[data-la]');if(!b||b.disabled||!L||busy)return;const a=ACT[b.dataset.la];if(L.en<a.e||(a.need&&!a.need(L)))return;L.en-=a.e;busy={k:b.dataset.la,end:L.play+a.t};draw();});
+function openLife(){show('life');L=lload();busy=null;if(L){draw();start();toast('Continúa la vida de '+L.n);}else pick();}
+$('bLife').addEventListener('click',openLife);
+$('lBack').addEventListener('click',()=>{if(L)lsave();stop();show('menu');});
+document.addEventListener('visibilitychange',()=>{if(!L)return;if(document.hidden){lsave();stop();}else if(document.getElementById('life').classList.contains('on'))start();});
+})();
 
 $('bNueva').addEventListener('click',()=>{const prev=load();if(prev&&prev.turn>1&&!confirmNew())return;S=fresh();save();renderAll();show('city');});
 let armed=false;function confirmNew(){if(armed){armed=false;return true;}armed=true;toast('Tocá de nuevo para empezar de cero');setTimeout(()=>armed=false,2500);return false;}
