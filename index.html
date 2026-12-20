@@ -38,6 +38,18 @@ button:disabled{cursor:not-allowed;opacity:.45}
 #rotate{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#120c08;text-align:center;padding:24px;z-index:20}
 @media (orientation:portrait){#rotate{display:flex}}
 @media (prefers-reduced-motion:reduce){.btn,#toast{transition:none}.smoke{animation:none}}
+.ui{border-radius:8px}
+.uihead{height:32px;min-height:32px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:transparent;border:0;color:#e8c77a;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.uihead i{display:flex;width:26px;height:26px;align-items:center;justify-content:center;border:1px solid #7a5530;border-radius:5px;background:#20140c;font-style:normal}
+.fold{width:32px;height:36px;flex:none;border:1px solid #7a5530;border-radius:6px;background:#20140c;color:#e8c77a;display:flex;align-items:center;justify-content:center}
+.ui.min .uihead{height:28px;min-height:28px}
+.ui.min .uihead i svg{transform:rotate(180deg)!important}
+.brow{display:flex;align-items:center;gap:6px;padding:4px 6px;min-height:36px;background:#3b2616;border:1px solid #5a3c20;border-radius:6px;text-align:left;font-size:12px;font-weight:700;color:#f3e6c8;width:100%}
+.brow small{margin-left:auto;font-size:11px;color:#f6cf7e;white-space:nowrap}
+.brow.sel{border-color:#f6cf7e}
+.urow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;padding:1px 4px}
+.urow b{margin-left:auto;font-size:13px;color:#f6cf7e}
+#tCam.drag{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -77,7 +89,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.5 · demo</span><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.6 · demo</span><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -131,9 +143,13 @@ button:disabled{cursor:not-allowed;opacity:.45}
 </section>
 
 <!-- ===== VISTA DE LA CIUDAD ===== -->
+<!-- ===== VISTA DE LA CIUDAD ===== -->
+<!-- La aldea está en el centro de un terreno más grande (1400 x 720). Se recorre arrastrando, como en Empires. -->
 <section id="town" class="screen" style="background:#3d4a26">
-<svg id="townSvg" role="img" aria-label="Vista de la aldea" viewBox="0 0 844 390" style="position:absolute;inset:0;width:100%;height:100%">
-<rect width="844" height="390" fill="#55612f"/>
+<div id="tCam" style="position:absolute;left:0;top:0;width:1400px;height:720px;touch-action:none;will-change:transform">
+<svg id="townSvg" role="img" aria-label="Vista de la aldea y sus alrededores" viewBox="0 0 1400 720" width="1400" height="720" style="position:absolute;left:0;top:0">
+<g id="tSurround"></g>
+<g transform="translate(278 165)">
 <path d="M0 60 C120 40 260 70 420 52 C600 34 720 64 844 48 V0 H0Z" fill="#1f3014"/>
 <g fill="#2b4219"><circle cx="-10" cy="50" r="16"/><circle cx="16" cy="55" r="24"/><circle cx="42" cy="33" r="15"/><circle cx="68" cy="36" r="19"/><circle cx="94" cy="33" r="22"/><circle cx="120" cy="43" r="14"/><circle cx="146" cy="35" r="20"/><circle cx="172" cy="56" r="15"/><circle cx="198" cy="45" r="15"/><circle cx="224" cy="57" r="14"/><circle cx="250" cy="37" r="17"/><circle cx="276" cy="33" r="23"/><circle cx="302" cy="55" r="14"/><circle cx="328" cy="44" r="14"/><circle cx="354" cy="38" r="18"/><circle cx="380" cy="56" r="16"/><circle cx="406" cy="37" r="23"/><circle cx="432" cy="49" r="22"/><circle cx="458" cy="41" r="15"/><circle cx="484" cy="42" r="19"/><circle cx="510" cy="36" r="22"/><circle cx="536" cy="34" r="23"/><circle cx="562" cy="33" r="23"/><circle cx="588" cy="43" r="21"/><circle cx="614" cy="57" r="19"/><circle cx="640" cy="59" r="23"/><circle cx="666" cy="59" r="19"/><circle cx="692" cy="49" r="17"/><circle cx="718" cy="41" r="17"/><circle cx="744" cy="35" r="23"/><circle cx="770" cy="49" r="22"/><circle cx="796" cy="61" r="19"/><circle cx="822" cy="58" r="18"/><circle cx="848" cy="34" r="15"/></g>
 <path d="M520 390 C600 330 700 300 844 262 V390Z" fill="#3f6f86"/>
@@ -144,15 +160,44 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <g id="tWall"></g>
 <g id="tBuild"></g>
 <g id="tPeople"></g>
+</g>
 </svg>
-<div id="tHits"></div>
-<div style="position:absolute;left:0;right:0;top:0;height:44px;padding:0 8px 0 4px;background:#20140c;border-bottom:2px solid #6e4a26;display:flex;align-items:center;gap:12px">
-<button id="bToMap" class="small" style="height:40px;padding:0 10px;border:0;background:transparent;color:#e8c77a;display:flex;align-items:center;gap:6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Mapa</button>
-<div id="townName" style="font-family:'Marcellus SC',serif;font-size:18px;color:#fbf1dc"></div>
-<div id="resBar2" style="margin-left:auto;display:flex;gap:14px"></div>
+<div id="tHits" style="position:absolute;left:278px;top:165px"></div>
 </div>
-<div id="tHint" style="position:absolute;left:50%;top:54px;transform:translateX(-50%);padding:4px 12px;background:rgba(32,20,12,.85);border-radius:12px;font-size:12px;font-weight:700;color:#e8c77a">Tocá un edificio para mejorarlo</div>
-<div id="tPanel" class="panel" style="position:absolute;left:8px;bottom:8px;width:250px;padding:10px;display:none;flex-direction:column;gap:5px">
+
+<!-- Salir: cabildo chiquito fijo arriba al centro -->
+<button id="bToMap" aria-label="Salir de la ciudad al mapa" style="position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:5;height:44px;padding:0 12px 0 8px;display:flex;align-items:center;gap:6px;background:#20140c;border:2px solid #8a6234;border-radius:8px;color:#e8c77a;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.45)">
+<svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26"><rect x="3" y="12" width="24" height="12" fill="#f3ead6"/><rect x="3" y="11" width="24" height="2" fill="#b9472c"/><rect x="12.5" y="3" width="5" height="9" fill="#f3ead6"/><path d="M11.8 3.4L15 0.6 18.2 3.4Z" fill="#b9472c"/><g fill="#4a3220"><path d="M5.5 24v-5a1.5 1.5 0 013 0v5z"/><path d="M10.5 24v-5a1.5 1.5 0 013 0v5z"/><path d="M16.5 24v-5a1.5 1.5 0 013 0v5z"/><path d="M21.5 24v-5a1.5 1.5 0 013 0v5z"/></g></svg>Salir</button>
+<div id="townName" style="position:absolute;left:50%;top:52px;transform:translateX(-50%);z-index:5;font-family:'Marcellus SC',serif;font-size:13px;color:#fbf1dc;text-shadow:0 1px 3px #000,0 0 8px #000;white-space:nowrap;pointer-events:none"></div>
+
+<!-- Recursos: arriba a la izquierda; se retrae y queda como un pedazo de madera con hacha -->
+<div id="tRes" class="panel ui" style="position:absolute;left:6px;top:6px;z-index:4;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;max-width:300px">
+<div id="resBar2" style="display:flex;flex-wrap:wrap;gap:4px 12px;padding:4px 0"></div>
+<button id="tResFold" aria-label="Ocultar recursos" class="fold"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg)"><path d="M6 15l6-6 6 6"/></svg></button>
+</div>
+<button id="tResIcon" class="panel ui" aria-label="Mostrar recursos" style="position:absolute;left:6px;top:6px;z-index:4;width:48px;height:44px;padding:0;display:none;align-items:center;justify-content:center">
+<svg aria-hidden="true" width="34" height="30" viewBox="0 0 34 30"><ellipse cx="15" cy="21" rx="12" ry="5.5" fill="#8a5a32" stroke="#4a2e18" stroke-width="1.2"/><ellipse cx="25" cy="21" rx="3" ry="5.5" fill="#d9b07a" stroke="#4a2e18" stroke-width="1.2"/><ellipse cx="25" cy="21" rx="1.4" ry="2.6" fill="none" stroke="#a8784a" stroke-width=".8"/><path d="M6 19h14M8 23h12" stroke="#6a4424" stroke-width=".9"/><path d="M9 3l12 15" stroke="#7a5530" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 1.5l5.5 1-2.6 6.2c-2.4-.6-3.8-3.6-2.9-7.2z" fill="#c9ccd1" stroke="#5a5f66" stroke-width=".9"/></svg></button>
+
+<!-- Edificios: arriba a la derecha; se minimiza hacia arriba -->
+<div id="tBld" class="panel ui" style="position:absolute;right:6px;top:6px;z-index:4;width:206px;display:flex;flex-direction:column">
+<button id="tBldFold" class="uihead" aria-label="Minimizar edificios"><span>Edificios</span><i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(0deg)"><path d="M6 15l6-6 6 6"/></svg></i></button>
+<div id="tBldBody" class="scroll" style="max-height:124px;padding:0 6px 6px;display:flex;flex-direction:column;gap:4px"></div>
+</div>
+
+<!-- Unidades: abajo a la izquierda; se despliega y se repliega con la flechita -->
+<div id="tUni" class="panel ui" style="position:absolute;left:6px;bottom:6px;z-index:4;width:196px;display:flex;flex-direction:column-reverse">
+<button id="tUniFold" class="uihead" aria-label="Replegar unidades"><span>Unidades</span><i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M6 15l6-6 6 6"/></svg></i></button>
+<div id="tUniBody" style="padding:6px 6px 0;display:flex;flex-direction:column;gap:0"></div>
+</div>
+
+<!-- Minimapa: abajo a la derecha; se minimiza hacia abajo y queda como barrita -->
+<div id="tMini" class="panel ui" style="position:absolute;right:6px;bottom:6px;z-index:4;width:188px;display:flex;flex-direction:column-reverse">
+<button id="tMiniFold" class="uihead" aria-label="Minimizar minimapa"><span>Mapa</span><i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M6 15l6-6 6 6"/></svg></i></button>
+<svg id="tMiniSvg" role="img" aria-label="Minimapa: tocá para mover la vista" viewBox="0 0 1400 720" style="display:block;width:176px;height:90px;margin:6px 6px 0;border-radius:4px;border:1px solid #6e4a26;touch-action:none;cursor:pointer"></svg>
+</div>
+
+<div id="tHint" style="position:absolute;left:50%;top:72px;transform:translateX(-50%);z-index:3;padding:4px 12px;background:rgba(32,20,12,.85);border-radius:12px;font-size:12px;font-weight:700;color:#e8c77a;white-space:nowrap;pointer-events:none">Arrastrá para recorrer · tocá un edificio para mejorarlo</div>
+<div id="tPanel" class="panel" style="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:4;width:250px;padding:10px;display:none;flex-direction:column;gap:5px">
 <div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1"><div id="tpName" style="font-family:'Marcellus SC',serif;font-size:17px;line-height:1.1;color:#fbf1dc"></div><div id="tpLvl" style="font-size:12px;font-weight:800;color:#f6cf7e"></div></div>
 <button id="tpClose" aria-label="Cerrar" style="width:32px;height:32px;border:1px solid #7a5530;border-radius:6px;background:#20140c;color:#e8c77a;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="tpEff" style="font-size:12px;color:#c9ab7c"></div>
@@ -166,7 +211,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <script>
 (function(){
 const stage=document.getElementById('stage');
-function fit(){const s=Math.min(innerWidth/844,innerHeight/390);stage.style.transform='scale('+s+')';}
+let SC=1;function fit(){const s=Math.min(innerWidth/844,innerHeight/390);SC=s;stage.style.transform='scale('+s+')';}
 addEventListener('resize',fit);fit();
 
 const TERR=[{"n": "Itatín", "o": "a", "x": 511, "y": 106, "d": "M478.6 60.5 L531.1 60.5 L550.0 113 L535.3 150.8 L491.2 146.6 L480.7 102.5Z", "note": "Paga tributo cada 3 turnos", "act": "Pedir tributo"}, {"n": "Guairá", "o": "g", "x": 593, "y": 158, "d": "M550.0 113 L615.1 117.2 L650.8 138.2 L657.1 186.5 L629.8 201.2 L554.2 188.6 L554.2 165.5 L535.3 150.8Z", "note": "Selvas del alto Paraná, mucha madera", "act": "Administrar"}, {"n": "Mbiazá", "o": "l", "x": 653, "y": 218, "d": "M629.8 201.2 L657.1 186.5 L678.1 188.6 L678.1 230.6 L671.8 249.5 L652.9 266.3 L640.3 272.6 L638.2 243.2 L604.6 234.8 L573.1 222.2 L579.4 199.1 L554.2 188.6Z", "note": "Costa de los carijós, sin explorar", "act": "Explorar"}, {"n": "Carios", "o": "g", "x": 512, "y": 172, "d": "M491.2 146.6 L535.3 150.8 L554.2 165.5 L554.2 188.6 L550.0 213.8 L520.6 224.3 L470.2 222.2 L487.0 182.3Z", "note": "Tierras de maíz junto al río Paraguay", "act": "Administrar"}, {"n": "Paraná", "o": "g", "x": 530, "y": 214, "d": "M520.6 224.3 L550.0 213.8 L554.2 188.6 L579.4 199.1 L573.1 222.2 L537.4 245.3 L503.8 251.6Z", "note": "Corazón del imperio", "act": "Entrar a la ciudad"}, {"n": "Tapé", "o": "l", "x": 618, "y": 304, "d": "M604.6 234.8 L638.2 243.2 L640.3 272.6 L621.4 287.3 L600.4 318.8 L571.0 333.5 L552.1 293.6 L594.1 270.5Z", "note": "Tribus sin alianza", "act": "Enviar emisarios"}, {"n": "Uruguay", "o": "l", "x": 560, "y": 278, "d": "M537.4 245.3 L573.1 222.2 L604.6 234.8 L594.1 270.5 L552.1 293.6 L503.8 297.8 L480.7 291.5 L503.8 251.6Z", "note": "Selvas y campos del río Uruguay", "act": "Explorar"}, {"n": "Río de la Plata", "o": "e", "x": 453, "y": 354, "d": "M421.9 335.6 L453.4 327.2 L474.4 344 L470.2 367.1 L472.3 377.6 L453.4 373.4 L426.1 352.4Z", "note": "Islas del Delta, desembarco de Solís", "act": "Ver fuerzas"}];
@@ -174,10 +219,10 @@ const OWN={g:['#4f7a3a','Guaraní'],e:['#9c3a2a','Española'],a:['#a8823a','Trib
 const RES=[['maiz','Maíz','#d9b24a',18,'Chacras de Carios y Paraná'],['madera','Madera','#8a5a32',12,'Selvas de Guairá'],['piedra','Piedra','#9a958a',6,'Canteras del Paraná'],['pieles','Pieles','#b07a4a',4,'Caza: tatú, carpincho, yacaré'],['oro','Oro','#e8c25a',1,'Tributo de Itatín']];
 const BLD=[['Casa comunal','+2 población',20,10],['Torre de vigía','+1 visión',15,15],['Muralla con puertas','+20% defensa',25,30],['Barracas','Guerreros',30,10],['Campo de arqueros','Arqueros',25,5],['Casa de curación','Cura tropas',20,10],['Puerto de pesca','+4 maíz',25,5],['Universidad','Médicos e ingenieros',40,30]];
 const KEY='imperio-guarani-partida';
-function fresh(){return{turn:1,tension:50,sel:4,open:true,tab:'edif',stock:{maiz:120,madera:80,piedra:40,pieles:25,oro:10},lv:[2,1,1,1,1,0,1,0]};}
+function fresh(){return{turn:1,tension:50,sel:4,open:true,tab:'edif',stock:{maiz:120,madera:80,piedra:40,pieles:25,oro:10},lv:[2,1,1,1,1,0,1,0],ui:{res:1,bld:0,uni:0,mini:1}};}
 let S=fresh();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.stock)return v}catch(e){}return null}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.stock){v.ui=Object.assign({res:1,bld:1,uni:1,mini:1},v.ui||{});return v}}catch(e){}return null}
 
 const $=id=>document.getElementById(id);
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800);}
@@ -267,7 +312,7 @@ function renderTown(){
   if(tSel>=0){const c=cost(tSel);$('tPanel').style.display='flex';$('tpName').textContent=BLD[tSel][0];$('tpLvl').textContent=S.lv[tSel]?'Nivel '+S.lv[tSel]:'Sin construir';
     $('tpEff').textContent=BLD[tSel][1]+' · '+c[0]+' madera, '+c[1]+' piedra';const u=$('tpUp');u.textContent=S.lv[tSel]?'Mejorar a nivel '+(S.lv[tSel]+1):'Construir';u.disabled=!canUp(tSel);}
   else $('tPanel').style.display='none';
-  spawn();}
+  renderPanels();renderMini();spawn();}
 tH.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;tSel=+b.dataset.b;$('tHint').style.display='none';renderTown();});
 $('tpClose').addEventListener('click',()=>{tSel=-1;renderTown();});
 $('tpUp').addEventListener('click',()=>{if(tSel>=0)upgrade(tSel);});
@@ -285,7 +330,71 @@ function step(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;const P=po
   place();if(townOn&&!reduce.matches)raf=requestAnimationFrame(step);}
 function startMotion(){cancelAnimationFrame(raf);last=0;if(townOn&&!reduce.matches)raf=requestAnimationFrame(step);}
 reduce.addEventListener&&reduce.addEventListener('change',startMotion);
-function openTown(name){townOn=true;tSel=-1;$('townName').textContent=name+(name==='Paraná'?' · capital':'');$('tHint').style.display='block';people=[];renderTop();renderTown();show('town');startMotion();}
+// ===== cámara, alrededores, paneles y minimapa =====
+const WW=1400,WH=720,OX=278,OY=165,VW=844,VH=390;
+const cam={x:OX,y:OY};
+function clampCam(){cam.x=Math.max(0,Math.min(WW-VW,cam.x));cam.y=Math.max(0,Math.min(WH-VH,cam.y));}
+function applyCam(){clampCam();$('tCam').style.transform='translate('+(-cam.x)+'px,'+(-cam.y)+'px)';miniView();}
+function centerOn(wx,wy){cam.x=wx-VW/2;cam.y=wy-VH/2;applyCam();}
+// zonas aledañas (coordenadas del terreno completo)
+const ZONES=[
+ {n:'Selva',r:'madera',x:700,y:70,tip:'De la selva sale la madera'},
+ {n:'Cantera',r:'piedra',x:150,y:360,tip:'La cantera da piedra'},
+ {n:'Chacras',r:'maiz',x:250,y:640,tip:'Las chacras dan maíz'},
+ {n:'Coto de caza',r:'pieles',x:1270,y:230,tip:'Tatú, carpincho y yacaré: pieles'},
+ {n:'Río Paraná',r:null,x:1230,y:560,tip:'El río lleva al puerto de pesca'}];
+function trees(x0,y0,x1,y1,n,seed){let s='',k=seed;const r=()=>{k=(k*9301+49297)%233280;return k/233280;};
+  for(let i=0;i<n;i++){const x=x0+r()*(x1-x0),y=y0+r()*(y1-y0),q=10+r()*14;s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+q.toFixed(0)+'" fill="'+(r()<.5?'#2b4219':'#33501e')+'"/>';}return s;}
+function renderSurround(){let s='<rect width="'+WW+'" height="'+WH+'" fill="#55612f"/>';
+  s+='<path d="M0 0H1400V200C1200 230 1000 190 800 215C600 240 420 200 0 225Z" fill="#1f3014"/>'+trees(0,0,1400,205,160,7);
+  s+=trees(1150,140,1400,330,40,3)+'<g fill="#6a5a3a" opacity=".7"><ellipse cx="1240" cy="270" rx="6" ry="3"/><ellipse cx="1300" cy="250" rx="5" ry="3"/></g>';
+  s+=trees(0,200,90,520,26,11)+trees(1310,330,1400,520,16,5);
+  s+='<path d="M600 720C690 600 880 490 1122 420L1400 372V720Z" fill="#3f6f86"/><path d="M700 720C790 620 960 520 1140 458L1400 404" stroke="#6f9db3" stroke-width="2" fill="none" opacity=".6"/>';
+  s+='<g fill="#8f8a7c" stroke="#5a564c" stroke-width="1.5"><path d="M90 400l30-46 34 10 22 40z"/><path d="M150 410l24-34 30 6 14 30z"/><path d="M110 330l18-22 22 8 6 18z"/></g>';
+  s+='<g>'+[0,1,2,3].map(i=>'<rect x="'+(120+i*70)+'" y="'+(590+(i%2)*14)+'" width="62" height="70" rx="4" fill="'+(i%2?'#b49a4a':'#8f9a3e')+'" opacity=".85"/>').join('')+'</g>';
+  s+='<g stroke="#caa86f" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"><path d="M560 470C420 520 320 560 260 600"/><path d="M500 420C360 400 240 390 180 380"/><path d="M700 330C700 280 700 250 700 215"/><path d="M1000 420C1100 360 1180 300 1240 270"/></g>';
+  ZONES.forEach(z=>{s+='<text x="'+z.x+'" y="'+z.y+'" text-anchor="middle" font-family="Marcellus SC, serif" font-size="16" fill="#fbf1dc" stroke="#1a1209" stroke-width="3" paint-order="stroke">'+z.n+'</text>';
+    const R=z.r&&RES.find(q=>q[0]===z.r);if(R)s+='<text x="'+z.x+'" y="'+(z.y+16)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#f6cf7e" stroke="#1a1209" stroke-width="3" paint-order="stroke">+'+R[3]+' '+R[1].toLowerCase()+' por turno</text>';});
+  $('tSurround').innerHTML=s;}
+// minimapa
+function renderMini(){let s='<rect width="'+WW+'" height="'+WH+'" fill="#55612f"/><path d="M0 0H1400V200C1200 230 1000 190 800 215C600 240 420 200 0 225Z" fill="#1f3014"/><path d="M600 720C690 600 880 490 1122 420L1400 372V720Z" fill="#3f6f86"/>';
+  s+='<rect x="100" y="330" width="110" height="90" rx="20" fill="#8f8a7c"/><rect x="120" y="585" width="270" height="90" rx="10" fill="#a8a048"/><circle cx="1270" cy="240" r="70" fill="#2b4219"/>';
+  s+='<ellipse cx="'+(OX+420)+'" cy="'+(OY+250)+'" rx="96" ry="40" fill="#9a7a4c"/>';
+  if(S.lv[2]>0)s+='<ellipse cx="'+(OX+WALL.cx)+'" cy="'+(OY+WALL.cy)+'" rx="'+WALL.rx+'" ry="'+WALL.ry+'" fill="none" stroke="#5a3a1c" stroke-width="14"/>';
+  SPOT.forEach((sp,i)=>{if(sp)s+='<circle cx="'+(OX+sp.x)+'" cy="'+(OY+sp.y)+'" r="'+(S.lv[i]>0?30:20)+'" fill="'+(S.lv[i]>0?'#f6cf7e':'none')+'" stroke="#f6cf7e" stroke-width="8"'+(S.lv[i]>0?'':' stroke-dasharray="14 10"')+'/>';});
+  s+='<rect id="miniView" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="12" rx="10"/>';
+  $('tMiniSvg').innerHTML=s;miniView();}
+function miniView(){const r=document.getElementById('miniView');if(!r)return;r.setAttribute('x',cam.x);r.setAttribute('y',cam.y);r.setAttribute('width',VW);r.setAttribute('height',VH);}
+(function(){const m=$('tMiniSvg');let down=false;
+  function go(e){const b=m.getBoundingClientRect();centerOn((e.clientX-b.left)/b.width*WW,(e.clientY-b.top)/b.height*WH);}
+  m.addEventListener('pointerdown',e=>{down=true;m.setPointerCapture(e.pointerId);go(e);});
+  m.addEventListener('pointermove',e=>{if(down)go(e);});
+  m.addEventListener('pointerup',()=>down=false);m.addEventListener('pointercancel',()=>down=false);})();
+// arrastre libre de la cámara
+(function(){const c=$('tCam');let p=null,moved=false;
+  c.addEventListener('pointerdown',e=>{if(e.button>0)return;p={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,id:e.pointerId};moved=false;});
+  c.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;const dx=(e.clientX-p.x)/SC,dy=(e.clientY-p.y)/SC;
+    if(!moved&&Math.hypot(dx,dy)>6){moved=true;c.classList.add('drag');try{c.setPointerCapture(p.id)}catch(_){};$('tHint').style.display='none';}
+    if(moved){cam.x=p.cx-dx;cam.y=p.cy-dy;applyCam();}});
+  const end=()=>{p=null;c.classList.remove('drag');};
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+  c.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);})();
+// paneles plegables
+function renderPanels(){const u=S.ui;
+  $('tRes').style.display=u.res?'flex':'none';$('tResIcon').style.display=u.res?'none':'flex';
+  [['tBld','bld','tBldBody','edificios'],['tUni','uni','tUniBody','unidades'],['tMini','mini','tMiniSvg','minimapa']].forEach(a=>{const el=$(a[0]),open=!!u[a[1]];
+    el.classList.toggle('min',!open);$(a[2]).style.display=open?(a[1]==='mini'?'block':'flex'):'none';
+    $(a[0]+'Fold').setAttribute('aria-label',(open?'Minimizar ':'Mostrar ')+a[3]);$(a[0]+'Fold').setAttribute('aria-expanded',open);});
+  $('tBldBody').innerHTML=BLD.map((b,i)=>'<button class="brow'+(tSel===i?' sel':'')+'" data-go="'+i+'"><span>'+b[0]+'</span><small>'+(S.lv[i]?'Nv '+S.lv[i]:'Construir')+'</small></button>').join('');
+  const vill=6+3*S.lv[0];
+  const U=[['Aldeanos',vill,'#e8dcc0'],['Guerreros',S.lv[3]*3,'#a8321e'],['Arqueros',S.lv[4]*3,'#d9b24a'],['Curanderos',S.lv[5]*2,'#7fb07a'],['Pescadores',S.lv[6]*2,'#6f9db3']];
+  $('tUniBody').innerHTML=U.map(x=>'<div class="urow"><span style="width:10px;height:10px;border-radius:50%;background:'+x[2]+';border:1px solid #20140c"></span>'+x[0]+'<b>'+x[1]+'</b></div>').join('');}
+function toggleUi(k){S.ui[k]=S.ui[k]?0:1;save();renderPanels();}
+$('tResFold').addEventListener('click',()=>toggleUi('res'));$('tResIcon').addEventListener('click',()=>toggleUi('res'));
+$('tBldFold').addEventListener('click',()=>toggleUi('bld'));$('tUniFold').addEventListener('click',()=>toggleUi('uni'));$('tMiniFold').addEventListener('click',()=>toggleUi('mini'));
+$('tBldBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const i=+b.dataset.go;tSel=i;$('tHint').style.display='none';
+  const sp=i===2?{x:WALL.cx-WALL.rx+54,y:WALL.cy}:SPOT[i];if(sp)centerOn(OX+sp.x,OY+sp.y);renderTown();});
+function openTown(name){townOn=true;tSel=-1;$('townName').textContent=name+(name==='Paraná'?' · capital':'');$('tHint').style.display='block';people=[];renderTop();renderSurround();renderTown();show('town');cam.x=OX;cam.y=OY;applyCam();startMotion();}
 
 
 $('bNueva').addEventListener('click',()=>{const prev=load();if(prev&&prev.turn>1&&!confirmNew())return;S=fresh();save();renderAll();show('city');});
