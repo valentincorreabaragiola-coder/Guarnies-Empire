@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20140c">
+<title>Imperio Guaraní · Galería gráfica</title>
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#120c08;color:#f3e6c8;font:15px/1.4 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#20140c;border-bottom:2px solid #6e4a26;padding:8px 12px calc(8px) 12px;padding-top:max(8px,env(safe-area-inset-top))}
+.top{display:flex;align-items:center;gap:10px}
+h1{margin:0;font:400 20px Georgia,serif;color:#fbf1dc}
+a{color:#e8c77a}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #7a5530;background:#2a1a10;color:#e8c77a;font:700 13px system-ui}
+.tabs button.on{background:#e8c77a;color:#20140c}
+.sub{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 0}
+.sub button{min-height:36px;padding:0 12px;border-radius:6px;border:1px solid #5a3c20;background:#2a1a10;color:#f3e6c8;font:600 12px system-ui}
+.sub button.on{border-color:#e8c77a;color:#e8c77a}
+input{width:100%;min-height:40px;margin-top:8px;border-radius:8px;border:1px solid #7a5530;background:#120c08;color:#f3e6c8;padding:0 12px;font:15px system-ui}
+main{padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.it{background:#2a1a10;border:1px solid #5a3c20;border-radius:8px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:100px;color:inherit;font:inherit;cursor:pointer}
+.it img{width:52px;height:52px;object-fit:contain;image-rendering:auto}
+.it span{font-size:10.5px;color:#c9ab7c;text-align:center;word-break:break-word;line-height:1.2}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.maps figure{margin:0;background:#2a1a10;border:1px solid #5a3c20;border-radius:8px;overflow:hidden}
+.maps img{display:block;width:100%;height:auto;background:#1d3040}
+.maps figcaption{padding:8px 10px;font-size:13px}
+.note{font-size:13px;color:#c9ab7c;margin:0 0 10px}
+#info{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#20140c;border:1px solid #8a6234;border-radius:8px;padding:10px 14px;font-size:13px;max-width:92vw;display:none;z-index:9}
+#info code{color:#e8c77a;word-break:break-all}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><a href="index.html" aria-label="Volver al juego">← Juego</a><h1>Galería gráfica</h1><span id="count" style="margin-left:auto;font-size:12px;color:#c9ab7c"></span></div>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<input id="q" type="search" placeholder="Buscar en inglés: bow, hut, jaguar, canoe…" aria-label="Buscar ícono">
+</header>
+<main id="main"><p class="note">Cargando…</p></main>
+<div id="info" role="status"></div>
+<script>
+const CAT={edificios:'Edificios',armas:'Armas',personas:'Personas',animales:'Animales',recursos:'Recursos',naturaleza:'Naturaleza',transporte:'Transporte',cultura:'Cultura y ritos'};
+const KEN={structure:'Edificios',unit:'Unidades',environment:'Entorno',tile:'Terreno'};
+const MAPS=[['cuenca-del-plata-relieve','Cuenca del Plata: tierras, ríos y lagos'],['cuenca-del-plata-fronteras-actuales','Cuenca del Plata con fronteras actuales (solo referencia)'],['cuenca-del-plata-rios','Cuenca del Plata: solo ríos y lagos'],['cono-sur-relieve','Cono Sur: tierras, ríos y lagos'],['cono-sur-fronteras-actuales','Cono Sur con fronteras actuales (solo referencia)'],['cono-sur-rios','Cono Sur: solo ríos y lagos']];
+let IC={},KN={},tab='iconos',sub='edificios';
+const $=id=>document.getElementById(id);
+function info(h){const i=$('info');i.innerHTML=h;i.style.display='block';clearTimeout(info.t);info.t=setTimeout(()=>i.style.display='none',3500);}
+function tabs(){$('tabs').innerHTML=[['iconos','Íconos'],['kenney','Edificios y unidades'],['mapas','Mapas'],['creditos','Créditos']].map(t=>`<button class="${tab==t[0]?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');}
+function render(){tabs();const q=$('q').value.trim().toLowerCase();$('q').style.display=tab=='iconos'?'block':'none';
+  if(tab=='iconos'){$('sub').innerHTML=Object.keys(CAT).map(c=>`<button class="${sub==c?'on':''}" data-s="${c}">${CAT[c]} (${(IC[c]||[]).length})</button>`).join('');
+    const L=q?Object.keys(IC).flatMap(c=>IC[c].filter(x=>x[0].includes(q)).map(x=>[c,...x])):(IC[sub]||[]).map(x=>[sub,...x]);
+    $('count').textContent=L.length+' íconos';
+    $('main').innerHTML=`<div class="grid">${L.map(x=>`<button class="it" data-p="assets/iconos/${x[0]}/${x[1]}.svg" data-a="${x[2]}"><img loading="lazy" src="assets/iconos/${x[0]}/${x[1]}.svg" alt=""><span>${x[1].replace(/-/g,' ')}</span></button>`).join('')}</div>`;}
+  else if(tab=='kenney'){$('sub').innerHTML=Object.keys(KEN).map(c=>`<button class="${sub==c?'on':''}" data-s="${c}">${KEN[c]} (${(KN[c]||[]).length})</button>`).join('');if(!KEN[sub])sub='structure';
+    const L=KN[sub]||[];$('count').textContent=L.length+' imágenes';
+    $('main').innerHTML=`<p class="note">Estilo europeo medieval: sirve para el bando español. Para las aldeas indígenas hace falta otro paquete.</p><div class="grid">${L.map(f=>`<button class="it" data-p="assets/kenney-rts-medieval/${sub}/${f}" data-a="Kenney"><img loading="lazy" src="assets/kenney-rts-medieval/${sub}/${f}" alt=""><span>${f.replace('medieval','').replace('.png','')}</span></button>`).join('')}</div>`;}
+  else if(tab=='mapas'){$('sub').innerHTML='';$('count').textContent=MAPS.length+' mapas';
+    $('main').innerHTML=`<p class="note">Geografía real de Natural Earth. Las fronteras son las actuales y solo sirven de referencia.</p><div class="maps">${MAPS.map(m=>`<figure><a href="assets/mapas/${m[0]}.svg" target="_blank"><img loading="lazy" src="assets/mapas/${m[0]}.svg" alt="${m[1]}"></a><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>`;}
+  else{$('sub').innerHTML='';$('count').textContent='';
+    $('main').innerHTML=`<div style="max-width:640px"><h2 style="font:400 18px Georgia,serif;color:#fbf1dc">Créditos</h2>
+    <p><b>Íconos:</b> Lorc, Delapouite y otros autores de <a href="https://game-icons.net" target="_blank">game-icons.net</a>, licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC BY 3.0</a>. Se pueden usar en un juego comercial mencionando a los autores. Se quitó el fondo y se pintaron de dorado.</p>
+    <p><b>Edificios, unidades y terreno:</b> paquete “Medieval RTS” de <a href="https://kenney.nl" target="_blank">Kenney</a>, dominio público (CC0).</p>
+    <p><b>Mapas:</b> datos de <a href="https://www.naturalearthdata.com" target="_blank">Natural Earth</a>, dominio público.</p></div>`;}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;sub=tab=='kenney'?'structure':'edificios';$('q').value='';render();scrollTo(0,0);return;}
+  const s=e.target.closest('[data-s]');if(s){sub=s.dataset.s;render();scrollTo(0,0);return;}
+  const it=e.target.closest('[data-p]');if(it)info(`<code>${it.dataset.p}</code><br>Autor: ${it.dataset.a}`);});
+$('q').addEventListener('input',render);
+Promise.all([fetch('assets/iconos/indice.json').then(r=>r.json()),fetch('assets/kenney-rts-medieval/indice.json').then(r=>r.json())]).then(([a,b])=>{IC=a;KN=b;render();}).catch(()=>{$('main').innerHTML='<p class="note">No se pudo cargar la galería. Probá recargar la página.</p>';});
+</script>
+</body>
+</html>
