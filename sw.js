@@ -1,6 +1,6 @@
 // Guarda el juego para que abra sin internet. Cambiá VERSION en cada actualización.
-const VERSION = 'imperio-v0.16';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './assets/fondos/aldea.jpg', './assets/fondos/aldea-mini.jpg', './assets/fondos/territorios.jpg'];
+const VERSION = 'imperio-v0.17';
+const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './assets/fondos/aldea.jpg', './assets/fondos/aldea-mini.jpg', './assets/fondos/territorios.jpg', './assets/fondos/menu.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

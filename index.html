@@ -70,6 +70,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .lchar{min-height:96px;border-radius:8px;border:2px solid #6e4a26;background:#2a1a10;color:#f3e6c8;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 .lchar b{font-family:'Marcellus SC',serif;font-weight:400;font-size:15px}.lchar small{font-size:10.5px;color:#c9ab7c;line-height:1.2}
 #lLog div{font-size:12px;line-height:1.3;padding:3px 0;border-bottom:1px solid #3b2616}
+@keyframes mGlow{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}@media (prefers-reduced-motion:reduce){.mEmber{animation:none}}
 </style>
 </head>
 <body>
@@ -82,22 +83,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 
 <!-- ===== MENÚ PRINCIPAL ===== -->
 <section id="menu" class="screen on" style="background:#1c120b">
-<svg aria-hidden="true" viewBox="0 0 844 390" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a3e"/><stop offset=".55" stop-color="#b8643a"/><stop offset=".72" stop-color="#e8a35a"/></linearGradient>
-<linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98e4f"/><stop offset="1" stop-color="#4a2c1e"/></linearGradient>
-</defs>
-<rect width="844" height="390" fill="url(#sky)"/>
-<circle cx="300" cy="238" r="34" fill="#f6cf7e" opacity=".9"/>
-<path d="M0 230 C120 214 210 226 320 218 C430 210 520 224 640 216 L844 222 L844 250 L0 250Z" fill="#6b4a4a" opacity=".55"/>
-<rect y="244" width="844" height="146" fill="url(#river)"/>
-<path d="M240 262 H360 M262 274 H340 M280 286 H322" stroke="#f6cf7e" stroke-width="2" opacity=".45"/>
-<g fill="#2a1a14" opacity=".8"><path d="M426 234 h48 l-6 9 h-36z"/><path d="M446 234 V204 M462 234 V214" stroke="#2a1a14" stroke-width="1.5"/><path d="M438 208 Q446 216 438 228 H454 Q446 216 454 208Z M456 216 Q462 222 456 230 H468 Q462 222 468 216Z"/></g>
-<path d="M0 390 V250 C20 230 40 236 52 214 C62 196 84 204 92 186 C104 162 126 176 132 200 C140 222 160 214 170 236 C182 256 206 250 214 268 C226 292 250 286 262 310 L290 390Z" fill="#14200f"/>
-<path d="M60 390 V212 M60 214 C40 200 22 204 8 212 M60 214 C72 192 92 188 112 194 M60 214 C50 190 54 172 66 160 M60 214 C82 206 100 214 114 226" stroke="#0e170a" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M0 330 C140 318 260 340 420 332 C560 326 700 344 844 330 V390 H0Z" fill="#0f1609"/>
-<rect width="844" height="390" fill="#120c08" opacity=".18"/>
-</svg>
+<img src="assets/fondos/menu.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,6,.55) 0%,rgba(20,10,6,.15) 38%,rgba(20,10,6,0) 55%,rgba(20,10,6,.35) 100%)"></div><div aria-hidden="true" class="mEmber" style="position:absolute;left:39%;top:66%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.35),rgba(255,170,60,0) 70%);mix-blend-mode:screen;animation:mGlow 1.6s ease-in-out infinite"></div>
 <div style="position:absolute;left:32px;top:28px;display:flex;flex-direction:column;gap:6px;max-width:440px">
 <div style="font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#f6cf7e">Natives Empire · Parte I</div>
 <h1 style="margin:0;font-family:'Marcellus SC',serif;font-weight:400;font-size:54px;line-height:1;color:#fbf1dc;text-shadow:0 2px 0 #3a1e12,0 6px 18px rgba(0,0,0,.55)">Imperio Guaraní</h1>
@@ -110,7 +96,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.16 · demo</span><a href="galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.17 · demo</span><a href="galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
