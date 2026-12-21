@@ -10,3 +10,6 @@ Carpeta `assets/kenney-rts-medieval/`. Por Kenney (https://kenney.nl), dominio p
 
 ## Mapas — Natural Earth (dominio público)
 Carpeta `assets/mapas/`. Armados con los datos de tierras, ríos, lagos y fronteras de Natural Earth (https://www.naturalearthdata.com), de dominio público. Muestran la geografía real; las fronteras son las actuales y solo sirven de referencia, no son las de 1516.
+
+## Mapa de territorios — Natural Earth (dominio público)
+Archivo `assets/fondos/territorios.jpg`. Costas, ríos y lagos de Natural Earth. El relieve y la vegetación (planalto y Serra do Mar, cuchillas de la Banda Oriental, Chaco, pampa, selva paranaense, esteros del Iberá) están pintados a mano por regiones sobre esa geografía: son una interpretación, no un modelo de elevación medido.
