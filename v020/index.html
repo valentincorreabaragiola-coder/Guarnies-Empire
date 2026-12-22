@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#20140c">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Guaraní isométrico · 0.21</title>
+<title>Guaraní isométrico · 0.22</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -96,7 +96,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.21 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.22 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -287,7 +287,7 @@ $('selAct').addEventListener('click',()=>{const t=TERR[S.sel];if(t.o==='g')openT
 function renderTop(){
   const rh=RES.map(r=>'<div title="'+r[1]+'" style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800"><span style="width:10px;height:10px;border-radius:2px;background:'+r[2]+';border:1px solid #f3e6c8"></span>'+S.stock[r[0]]+'<span style="font-size:11px;color:#9fc27a">+'+r[3]+'</span></div>').join('');$('resBar').innerHTML=rh;$('resBar2').innerHTML=rh;
   $('tensBar').style.width=S.tension+'%';$('tensTxt').textContent=S.tension+'%';
-  $('turnTxt').textContent='Turno '+S.turn+' · '+(1516+Math.floor((S.turn-1)/4))+(typeof atWar==='function'&&atWar()?' · EN GUERRA':'');
+  $('turnTxt').textContent='Turno '+S.turn+' · '+(1516+(S.salto||0)+Math.floor((S.turn-1)/4))+(typeof atWar==='function'&&atWar()?' · EN GUERRA':'');
 }
 function renderDrawer(){
   $('drawer').style.display=S.open?'flex':'none';$('bOpen').style.display=S.open?'none':'flex';
@@ -308,7 +308,7 @@ $('tabEdif').addEventListener('click',()=>{S.tab='edif';save();renderDrawer();})
 $('tabRec').addEventListener('click',()=>{S.tab='rec';save();renderDrawer();});
 $('bFold').addEventListener('click',()=>{S.open=false;save();renderDrawer();});
 $('bOpen').addEventListener('click',()=>{S.open=true;save();renderDrawer();});
-$('bTurn').addEventListener('click',()=>{const half=S.fest&&S.fest.t===S.turn;RES.forEach(r=>S.stock[r[0]]+=half?Math.floor(r[3]/2):r[3]);S.turn++;cabTurn();villTurn();warTurn();save();renderAll();toast('Turno '+S.turn+' · '+(1516+Math.floor((S.turn-1)/4)));});
+$('bTurn').addEventListener('click',()=>{const half=S.fest&&S.fest.t===S.turn;RES.forEach(r=>S.stock[r[0]]+=half?Math.floor(r[3]/2):r[3]);S.turn++;cabTurn();villTurn();warTurn();save();renderAll();toast('Turno '+S.turn+' · '+(1516+(S.salto||0)+Math.floor((S.turn-1)/4)));});
 $('bBack').addEventListener('click',()=>show('menu'));
 function renderAll(){renderTop();renderDrawer();renderSel();}
 
@@ -490,8 +490,8 @@ setInterval(()=>{const ch=armyTick();const open=$('tArmy').style.display==='flex
 // Prestigio: 50 para entrar al cabildo, 100 para ser cacique.
 const CAB_IN=50,CAB_CAC=100;
 const KIND={art:['Artesano','+3 madera y +2 piedra por turno'],paj:['Pajé','−2 tensión por turno'],com:['Comerciante','+2 oro por turno'],nob:['Noble','+2 oro y −1 tensión por turno'],sol:['Soldado veterano','entrenamiento 5% más rápido'],her:['Héroe','−1 tensión y entrenamiento 5% más rápido']};
-const CNAMES=['Arasy','Karaí','Yvoty','Kuarahy','Panambí','Tatá','Ñandutí','Aguará','Ysapy','Jaguatí','Mbaraka','Yryvu','Pirayú','Tupãsy'];
-function citInit(){if(S.cit)return;S.cit=[{id:'c1',n:'Arasy',k:'art',xp:30},{id:'c2',n:'Karaí',k:'paj',xp:42},{id:'c3',n:'Yvoty',k:'nob',xp:48}];S.citN=4;}
+const CNAMES=['Tupãsy','Aguará','Jaguatí','Mbaraka','Mainumby','Pykasu','Tatá','Yvága','Guyra','Ka\'aguy'];
+function citInit(){if(S.cit)return;S.cit=[{id:'c1',n:'Pirayú',k:'art',xp:30},{id:'c2',n:'Yryvu',k:'paj',xp:42},{id:'c3',n:'Ñandutí',k:'nob',xp:48}];S.citN=4;}
 function candId(c){return c.kind+':'+c.id;}
 function cands(){citInit();const L=[];
   S.cit.forEach(c=>L.push({kind:'cit',id:c.id,n:c.n,k:c.k,pr:Math.round(c.xp)}));
@@ -506,7 +506,7 @@ function cabTrain(){if(!S.cab)return 0;let b=0;members().forEach(m=>{if(m.k==='s
 function solLock(c,on){if(c.kind==='sol'&&c.u){if(on&&c.u.st==='idle')c.u.st='cab';if(!on&&c.u.st==='cab')c.u.st='idle';}}
 function cabSet(key,role){cabClean();const c=cands().find(x=>candId(x)===key);if(!c)return;
   if(role==='out'){if(S.cab.cac===key)S.cab.cac=null;S.cab.seats=S.cab.seats.filter(k=>k!==key);solLock(c,false);}
-  else if(role==='cac'){if(c.pr<CAB_CAC)return;if(c.kind==='sol'&&c.u.st!=='idle'&&c.u.st!=='cab'){toast('Ese soldado está ocupado');return;}
+  else if(role==='cac'){if(c.pr<CAB_CAC)return;if(S.hist){toast('Al cacique lo elige la asamblea del pueblo');return;}if(c.kind==='sol'&&c.u.st!=='idle'&&c.u.st!=='cab'){toast('Ese soldado está ocupado');return;}
     S.cab.seats=S.cab.seats.filter(k=>k!==key);if(S.cab.cac&&S.cab.cac!==key){S.tension=Math.min(100,S.tension+3);}S.cab.cac=key;solLock(c,true);toast(c.n+' es el nuevo cacique');}
   else{if(c.pr<CAB_IN)return;if(S.cab.seats.length>=seats()){toast('No hay más bancas: mejorá la casa comunal');return;}
     if(c.kind==='sol'&&c.u.st!=='idle'&&c.u.st!=='cab'){toast('Ese soldado está ocupado');return;}
@@ -525,11 +525,11 @@ function cabTurn(){citInit();cabClean();
 function renderCab(){cabClean();const M=members(),cac=M.find(m=>m.cac),A=cands().sort((a,b)=>b.pr-a.pr);
   $('cSum').textContent='Bancas '+S.cab.seats.length+' de '+seats()+' · cabildo con prestigio '+CAB_IN+', cacique con '+CAB_CAC;
   const row=(c,btns)=>'<div class="arow"><span>'+c.n+' <small>'+KIND[c.k][0].toLowerCase()+'</small></span><span class="r">'+btns+'</span></div>';
-  let L='<div class="acol"><h4>Cacique</h4>'+(cac?row(cac,'<small>'+KIND[cac.k][1]+' ×2</small><button class="abtn btn-wood" data-cab="'+candId(cac)+'" data-role="out">Quitar</button>'):'<div style="font-size:12px;color:#c9ab7c;padding:2px 4px">Sin cacique. Hace falta prestigio '+CAB_CAC+'.</div>');
+  let L='<div class="acol"><h4>Cacique</h4>'+(S.hist?'<div class="arow"><span>'+S.hist.cac.n+' <small>'+(S.hist.cac.k?'elegido por la asamblea':'cacique de la aldea')+'</small></span><span class="r"><small>'+(S.hist.cac.k?window.dote(S.hist.cac):'')+'</small></span></div>':cac?row(cac,'<small>'+KIND[cac.k][1]+' ×2</small><button class="abtn btn-wood" data-cab="'+candId(cac)+'" data-role="out">Quitar</button>'):'<div style="font-size:12px;color:#c9ab7c;padding:2px 4px">Sin cacique. Hace falta prestigio '+CAB_CAC+'.</div>');
   L+='<h4>Cabildantes</h4>'+(S.cab.seats.length?M.filter(m=>!m.cac).map(m=>row(m,'<small>'+KIND[m.k][1]+'</small><button class="abtn btn-wood" data-cab="'+candId(m)+'" data-role="out">Quitar</button>')).join(''):'<div style="font-size:12px;color:#c9ab7c;padding:2px 4px">Bancas vacías</div>');
-  L+='<div style="font-size:11px;color:#c9ab7c;line-height:1.3">Cualquiera puede aspirar: ciudadanos con experiencia, nobles, soldados veteranos y héroes. El prestigio sube con los turnos, las batallas y los rangos. Cambiar de cacique sube la tensión. Las bancas aumentan con la casa comunal.</div></div>';
+  L+='<div style="font-size:11px;color:#c9ab7c;line-height:1.3">Cualquiera puede aspirar: ciudadanos con experiencia, nobles, soldados veteranos y héroes. El prestigio sube con los turnos, las batallas y los rangos. '+(S.hist?'Al cacique lo elige la asamblea cuando el anterior muere.':'Cambiar de cacique sube la tensión.')+' Las bancas aumentan con la casa comunal.</div></div>';
   let R='<div class="acol"><h4>Aspirantes</h4>'+A.filter(c=>!inCab(candId(c))).map(c=>{const p=Math.min(100,c.pr);
-    return '<div class="arow"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+c.n+' <small>'+KIND[c.k][0].toLowerCase()+'</small></span><span class="r"><span class="bar" style="min-width:34px"><u style="width:'+p+'%;background:'+(c.pr>=CAB_CAC?'#f6cf7e':c.pr>=CAB_IN?'#9fc27a':'#7a5530')+'"></u></span><small>'+c.pr+'</small><button class="abtn btn-wood" data-cab="'+candId(c)+'" data-role="in"'+(c.pr<CAB_IN?' disabled':'')+'>Banca</button><button class="abtn btn-red" data-cab="'+candId(c)+'" data-role="cac"'+(c.pr<CAB_CAC?' disabled':'')+'>Cacique</button></span></div>';}).join('')+'</div>';
+    return '<div class="arow"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+c.n+' <small>'+KIND[c.k][0].toLowerCase()+'</small></span><span class="r"><span class="bar" style="min-width:34px"><u style="width:'+p+'%;background:'+(c.pr>=CAB_CAC?'#f6cf7e':c.pr>=CAB_IN?'#9fc27a':'#7a5530')+'"></u></span><small>'+c.pr+'</small><button class="abtn btn-wood" data-cab="'+candId(c)+'" data-role="in"'+(c.pr<CAB_IN?' disabled':'')+'>Banca</button><button class="abtn btn-red" data-cab="'+candId(c)+'" data-role="cac"'+(c.pr<CAB_CAC||S.hist?' disabled':'')+'>Cacique</button></span></div>';}).join('')+'</div>';
   $('cBody').innerHTML=L+R;}
 function openCab(){$('tVil').style.display='none';$('tArmy').style.display='none';$('tFest').style.display='none';$('tCab').style.display='flex';renderCab();}
 $('cClose').addEventListener('click',()=>{$('tCab').style.display='none';});
@@ -869,7 +869,7 @@ const CAMINOS=[['Peabirú',[[640,265],[560,262],[470,272],[400,288],[345,292],[2
  ['Ruta del Paraná',[[224,336],[200,400],[185,440],[162,520],[150,560],[148,620],[200,705]],'#9fd0e8','2 6'],
  ['Senda de las Misiones',[[185,440],[250,470],[250,520],[300,560],[330,640]],'#d9b07a','4 5']];
 
-const year=()=>1516+Math.floor((S.turn-1)/4);
+const year=()=>1516+(S.salto||0)+Math.floor((S.turn-1)/4);
 function applyOwn(){TERR.forEach(t=>{if(t.o0===undefined)t.o0=t.o;t.o=(S.own&&S.own[t.n])||t.o0;});}
 window.terrOf=n=>TERR.find(t=>t.n===n);
 
@@ -959,11 +959,11 @@ const _show=show;show=function(id){_show(id);if(id==='city'){renderMap();request
 // Personajes históricos de la cuenca del Plata (1516–1820). Los marcados "según la tradición"
 // aparecen en relatos posteriores y su historia exacta se discute.
 (function(){
-const year=()=>1516+Math.floor((S.turn-1)/4);
+const year=()=>1516+(S.salto||0)+Math.floor((S.turn-1)/4);
 
 // ---- gobernantes: quién manda en cada bando según el año ----
 const GOB={
- e:[[1516,1526,'Juan Díaz de Solís','Piloto mayor de Castilla'],[1527,1535,'Sebastián Gaboto','Capitán de la armada de Castilla'],[1536,1537,'Pedro de Mendoza','Primer adelantado del Río de la Plata'],[1538,1541,'Domingo Martínez de Irala','Teniente de gobernador en Asunción'],[1542,1544,'Álvar Núñez Cabeza de Vaca','Segundo adelantado'],[1545,1556,'Domingo Martínez de Irala','Gobernador del Paraguay'],[1557,1564,'Francisco Ortiz de Vergara','Gobernador del Paraguay'],[1565,1572,'Felipe de Cáceres','Teniente de gobernador'],[1573,1583,'Juan de Garay','Fundador de Santa Fe y Buenos Aires'],[1584,1618,'Hernandarias','Gobernador criollo del Río de la Plata'],[1619,1820,'Gobernador de Buenos Aires','En nombre del rey']],
+ e:[[1516,1516,'Juan Díaz de Solís','Piloto mayor de Castilla'],[1517,1526,'Capitanes de paso','Todavía no hay gobernador en el Plata'],[1527,1535,'Sebastián Gaboto','Capitán de la armada de Castilla'],[1536,1537,'Pedro de Mendoza','Primer adelantado del Río de la Plata'],[1538,1541,'Domingo Martínez de Irala','Teniente de gobernador en Asunción'],[1542,1544,'Álvar Núñez Cabeza de Vaca','Segundo adelantado'],[1545,1556,'Domingo Martínez de Irala','Gobernador del Paraguay'],[1557,1564,'Francisco Ortiz de Vergara','Gobernador del Paraguay'],[1565,1572,'Felipe de Cáceres','Teniente de gobernador'],[1573,1583,'Juan de Garay','Fundador de Santa Fe y Buenos Aires'],[1584,1618,'Hernandarias','Gobernador criollo del Río de la Plata'],[1619,1820,'Gobernador de Buenos Aires','En nombre del rey']],
  p:[[1516,1531,'Aleixo Garcia','Náufrago portugués que recorrió el Peabirú'],[1532,1548,'Martim Afonso de Sousa','Fundador de San Vicente'],[1549,1579,'João Ramalho','Señor de Santo André, aliado de los tupiniquins'],[1580,1599,'Capitán de San Vicente','En nombre del rey'],[1600,1627,'Manuel Preto','Bandeirante de San Pablo'],[1628,1648,'Antônio Raposo Tavares','Bandeirante de San Pablo'],[1649,1679,'Fernão Dias Pais','Bandeirante de San Pablo'],[1680,1820,'Manuel de Lobo','Fundador de la Colonia del Sacramento']]};
 function ruler(o){const L=GOB[o];if(!L)return null;const y=year();return L.find(r=>y>=r[0]&&y<=r[1])||L[L.length-1];}
 
@@ -1478,7 +1478,7 @@ let cur=null;
 function head(t,back){return '<div class="mHead">'+(back?'<button data-back aria-label="Volver al menú principal">'+'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>':'')+'<span style="flex:1;padding:0 8px;font:400 16px Marcellus SC,serif;color:#fbf1dc;letter-spacing:0">'+t+'</span><button data-close aria-label="Plegar el menú"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';}
 function stagger(box){[...box.querySelectorAll('.mItem')].forEach((b,k)=>b.style.animationDelay=(.06+k*.055)+'s');}
 function main(){$('mMain').innerHTML=head('Imperio Guaraní')+MENU.map((m,k)=>'<button class="mItem '+(m.red?'btn-red':'btn-wood')+'" data-m="'+k+'">'+ico(m.i)+m.n+(m.sub?'<span class="ch">›</span>':'')+'</button>').join('')+
-  '<div style="font-size:11px;color:#c9ab7c;padding:2px 4px 0">Versión 0.21 · demo</div>';stagger($('mMain'));}
+  '<div style="font-size:11px;color:#c9ab7c;padding:2px 4px 0">Versión 0.22 · demo</div>';stagger($('mMain'));}
 function sub(k){cur=k;const m=MENU[k];$('mSub').innerHTML=head(m.n,1)+m.sub.map((s,j)=>'<button class="mItem btn-wood" data-s="'+j+'">'+ico(s[1])+s[0]+'</button>').join('');
   [...$('mSub').querySelectorAll('.mItem')].forEach(b=>{b.style.animation='none';b.offsetWidth;b.style.animation='';});stagger($('mSub'));$('mTrack').classList.add('sub');}
 function open(){main();$('mTrack').classList.remove('sub');dr.classList.add('on');icon.classList.add('hide');icon.setAttribute('aria-expanded','true');}
@@ -1582,6 +1582,209 @@ villSvg=function(){villInit();return S.vill.map(v=>{const d=V0(v),l=LVL[lvl(v)],
   return '<g>'+img('aldea_vecina',d.x,d.y,256,224,128,144,.85)+'<path d="M'+fx+' '+fy+' V'+(fy-46)+'" stroke="#3e2614" stroke-width="2.4"/><path d="M'+fx+' '+(fy-46)+' h16 l-4 6 l4 6 h-16z" fill="'+l.c+'" stroke="#20140c" stroke-width="1"/>'+
    '<text x="'+d.x+'" y="'+(d.y+(d.y>640?18:44))+'" text-anchor="middle" font-family="Marcellus SC, serif" font-size="14" fill="#fbf1dc" stroke="#1a1209" stroke-width="3" paint-order="stroke">'+d.n+'</text><text x="'+d.x+'" y="'+(d.y+(d.y>640?31:57))+'" text-anchor="middle" font-size="10" font-weight="800" fill="'+l.c+'" stroke="#1a1209" stroke-width="3" paint-order="stroke">'+l.n.toUpperCase()+'</text></g>';}).join('');};
 })();
+// ===== Versión 0.22 · La historia: "El fuego que no se apaga" =====
+// Acto 1, "Las velas" (1516–1535), y la asamblea, que se reúne cada vez que muere un cacique.
+// Hereda el más apto, no el mayor: la aptitud sale de lo que cada hijo hizo durante el acto.
+// La familia es inventada. Cada escena dice si el hecho está documentado, discutido o inventado para el juego.
+(function(){
+const DON={g:['Guerra','#c4553a','defendió'],p:['Palabra','#6f9db3','habló'],c:['Cuidado','#7fb07a','cuidó']};
+window.dote=c=>({g:'entrenamiento 10% más rápido',p:'−1 tensión por turno',c:'+4 maíz por turno'})[c.k]||'';
+const GEN=[
+ [{n:'Arasy',s:'la hija que pregunta',k:'p',f:1},{n:'Tatarendy',s:'el hijo que no duerme',k:'g'},{n:'Jeruti',s:'la hija que cura',k:'c',f:1}],
+ [{n:'Yvoty',s:'habla con cualquiera',k:'p',f:1},{n:'Taguató',s:'conoce el monte de noche',k:'g'},{n:'Ysapy',s:'nadie come antes que los chicos',k:'c',f:1}]];
+const IMG={velas:'assets/historia/velas.jpg',fuerte:'assets/historia/fuerte.jpg',aldea:'assets/fondos/menu.jpg',mapa:'assets/fondos/territorios.jpg'};
+// op: [candidato, qué hace, efecto en recursos, tensión, lo que pasa después, lo que la asamblea va a recordar]
+const ESC=[
+ {y:1516,g:0,t:'Las velas',l:'Costa del Río de la Plata',im:'velas',v:'doc',
+  x:['Tres casas de madera caminan sobre el agua. Tienen alas blancas. En la aldea nadie sabe cómo llamarlas.','El cacique Arandu mira a sus tres hijos.'],q:'¿A quién manda a mirar de cerca?',
+  op:[[0,'Arasy va a contar cuántos son y a escuchar cómo hablan',{},-2,'Vuelve con las manos vacías y la cabeza llena: son hombres, tienen sed y señalan todo lo que brilla.','fue a escuchar a los que llegaban'],
+      [1,'Tatarendy se esconde en el monte con los arqueros',{maiz:-5},2,'Pasa la noche entre los juncos. Cuenta setenta hombres y aprende dónde dejan los botes.','vigiló las velas toda la noche'],
+      [2,'Jeruti aleja de la costa a los chicos y a los ancianos',{maiz:-10},-1,'Cuando amanece, en la playa solo quedan los que eligieron quedarse.','puso a salvo a los más débiles']],
+  h:'En 1516 Juan Díaz de Solís entró al Río de la Plata con tres barcos y unos setenta hombres.'},
+ {y:1516,g:0,t:'La noche de las dos voces',l:'La aldea, junto al fuego',im:'aldea',no:1,v:'dis',
+  x:['El jefe de los barcos bajó a tierra con unos pocos y no volvió. Los barcos se van.','Dos testigos cuentan la pelea. Uno dice que fueron los charrúas. El otro jura que los que atacaron hablaban como nosotros.'],q:'¿Quién habla ante el pueblo?',
+  op:[[0,'Arasy pide que se escuche a los dos',{},-4,'Nadie se va convencido, pero nadie se va enojado. «Hay dos verdades», dice, «y las dos van a volver».','no escondió ninguna de las dos versiones'],
+      [1,'Tatarendy manda preparar las armas',{madera:-10,pieles:-3},4,'Esa noche se tallan lanzas. Si los barcos vuelven, la aldea no va a estar dormida.','armó a la aldea antes que nadie'],
+      [2,'Jeruti entierra a los muertos que trae la marea',{},-2,'No pregunta de qué lado son. Los tapa con tierra y les deja agua.','enterró a los muertos de los dos lados']],
+  h:'Solís murió al desembarcar. Las fuentes no coinciden en si lo atacaron charrúas o guaraníes.'},
+ {y:1517,g:0,t:'El grumete',l:'Bocas del río Uruguay',im:'velas',v:'doc',
+  x:['Quedó uno vivo. Es casi un chico, se llama Francisco y no entiende por qué respira.','Come sentado de espaldas al agua, por si vuelven los barcos.'],q:'¿Quién se hace cargo de él?',
+  op:[[0,'Arasy le enseña nuestra lengua y aprende la suya',{maiz:-8},-2,'Al año, los dos discuten en las dos lenguas. Es la primera persona de la aldea que entiende a los de los barcos.','aprendió la lengua de los otros'],
+      [1,'Tatarendy lo lleva de aldea en aldea, para que lo vean',{pieles:-4,oro:3},1,'Los pueblos vecinos tocan su ropa y le miran los ojos. Todos prometen avisar si ven otra vela.','unió a las aldeas vecinas con un aviso'],
+      [2,'Jeruti lo cura y lo cría como a un hermano',{maiz:-12},-3,'El día que se ríe por primera vez, los chicos dejan de tenerle miedo.','crió como hermano al que no era de acá']],
+  h:'Francisco del Puerto fue el único sobreviviente del grupo que bajó a tierra. Vivió con los guaraníes y años después fue intérprete de Gaboto.'},
+ {y:1519,g:0,t:'La creciente',l:'Chacras de la costa',im:'aldea',v:'inv',
+  x:['El río sube tres días seguidos. Se lleva el maíz maduro y la mitad de la semilla.','Arandu ya no puede caminar hasta la chacra. Habla desde la hamaca.'],q:'¿Quién sale a resolverlo?',
+  op:[[0,'Arasy negocia semilla con las aldeas del norte',{oro:-4,maiz:15},-1,'Vuelve con diez bolsas y con una promesa que algún día habrá que cumplir.','consiguió semilla con su palabra'],
+      [1,'Tatarendy lleva a los jóvenes a cazar río arriba',{pieles:8,maiz:-5},1,'Traen carpincho y tatú para todos. Falta uno: se lo llevó la corriente.','dio de comer con la caza'],
+      [2,'Jeruti junta todo lo que hay y lo reparte igual',{maiz:-15},-4,'Es poco, pero nadie comió más que nadie. El cacique come último.','repartió la comida igual para todos']],
+  h:'Esta creciente es inventada. Las inundaciones del Paraná y el Uruguay son reales y frecuentes.'},
+ {as:1,y:1521,muere:'Arandu',edad:'62',x:['Arandu pidió que lo sacaran a la puerta para ver el fuego. Antes de que se hiciera de día, partió al mejor mundo.','No nombró a nadie. «Eso no me toca a mí», había dicho. «Le toca al pueblo».']},
+ {y:1524,g:1,t:'El que busca la montaña de plata',l:'Camino del Peabirú',im:'mapa',v:'doc',
+  x:['Llega Aleixo García, un náufrago que ya habla como nosotros. Junta gente para caminar hacia donde se pone el sol: dice que allá hay un rey blanco y una montaña de plata.','{C} mira a sus tres hijos.'],q:'¿Qué contesta la aldea?',
+  op:[[0,'Yvoty le da guías, a cambio de saber todo lo que vean',{maiz:-10,oro:3},-1,'Los guías se van con un encargo: contar los ríos, los pueblos y los días.','cambió guías por conocimiento'],
+      [1,'Taguató se suma con veinte guerreros',{maiz:-20,pieles:-5},2,'Se van cantando. Es la fila más larga que se haya visto salir de la aldea.','caminó hasta donde se pone el sol'],
+      [2,'Ysapy le da comida, pero no gente',{maiz:-15},-1,'«Plata no se come», le dice. García se ríe. Los que se quedaron, también.','no arriesgó a nadie por la plata']],
+  h:'Aleixo García, náufrago de la expedición de Solís, cruzó hacia los Andes con una gran comitiva indígena. La fecha exacta no es segura: se suele dar 1524.'},
+ {y:1525,g:1,t:'Los que volvieron',l:'Orillas del río Paraguay',im:'aldea',no:1,v:'doc',
+  x:['Vuelven pocos. A García lo mataron en una emboscada de los payaguás.','Los que llegan traen plata: vasos, placas, un collar. Pesa poco para lo que costó.'],q:'¿Qué se hace con la plata?',
+  op:[[0,'Yvoty manda las piezas a los pueblos aliados, con la noticia',{oro:2},-3,'Cada pueblo recibe un pedazo y la misma advertencia: detrás de esto van a venir.','avisó a todos lo que se venía'],
+      [1,'Taguató la guarda para comprar hierro',{oro:10},2,'La entierra bajo el piso de las barracas. Solo tres personas saben dónde.','guardó la plata para la defensa'],
+      [2,'Ysapy se la da a las familias de los que no volvieron',{oro:1},-4,'Una madre la tira al río. Nadie le dice nada.','acompañó a las familias de los muertos']],
+  h:'García murió al volver, en una emboscada payaguá. Unos pocos escaparon con piezas de plata, y esa noticia atrajo a otros europeos.'},
+ {y:1527,g:1,t:'El fuerte de Gaboto',l:'Donde el Carcarañá entra al Paraná',im:'fuerte',v:'doc',
+  x:['Esta vez no están de paso. Cortan árboles, clavan una empalizada y levantan una torre. Lo llaman Sancti Spiritus.','Con ellos viene Francisco, el grumete, ya hombre. Traduce sin mirar a nadie a los ojos.'],q:'¿Cómo se acerca la aldea?',
+  op:[[0,'Yvoty va con Francisco a poner condiciones',{maiz:-10,piedra:8},-2,'Consigue hachas de hierro por maíz y una regla: nadie entra a la aldea con armas.','les puso condiciones a los del fuerte'],
+      [1,'Taguató estudia la empalizada desde el monte',{madera:12},2,'Copia los nudos, las estacas y el foso. También aprende por dónde se rompe.','aprendió cómo se rompe un fuerte'],
+      [2,'Ysapy cura a los enfermos del fuerte',{maiz:-5,oro:3},-3,'Vuelve preocupada: tienen una fiebre que ella no conoce. Quema la ropa antes de entrar a casa.','curó sin preguntar de quién eran']],
+  h:'En 1527 Sebastián Gaboto levantó el fuerte Sancti Spiritus en la unión del Paraná y el Carcarañá.'},
+ {y:1529,g:1,t:'Humo sobre el Carcarañá',l:'Camino al fuerte',im:'fuerte',no:2,v:'doc',
+  x:['Se terminó la paciencia. Los pueblos de la zona se juntan para quemar el fuerte.','Esta noche mandan preguntar de qué lado está la aldea.'],q:'¿Quién lleva la respuesta?',
+  op:[[0,'Yvoty avisa a los dos lados y saca a los que se quieran ir',{},-1,'Salen once personas en dos canoas. Algunos la llaman traidora. Los once, no.','salvó gente de los dos lados'],
+      [1,'Taguató va con sus guerreros',{maiz:-10,oro:6},4,'Entran por donde él había marcado. Al amanecer, de la torre quedan cuatro palos negros.','peleó en la toma del fuerte'],
+      [2,'Ysapy cierra la aldea y no deja salir a nadie',{maiz:-5},-2,'Se escucha todo, pero no entra nadie y no falta nadie.','no perdió a nadie esa noche']],
+  h:'El fuerte fue destruido por los pueblos indígenas en 1529, y Gaboto volvió a Europa.'},
+ {as:1,y:1535,x:['{C} se sentó junto al fuego como todas las tardes y ya no se levantó. Partió al mejor mundo sin ruido.','Dicen que hay barcos otra vez, y que son muchos más. La aldea necesita un cacique antes de que lleguen.']},
+ {fin:1,y:1535}];
+const VER={doc:['Documentado','#7fb07a'],dis:['Discutido','#d9a23a'],inv:['Inventado para el juego','#8fb0c4']};
+const ESPERA=3;   // turnos de juego entre una escena y la siguiente
+
+// ---- estado ----
+function nueva(){return {e:0,cac:{n:'Arandu',k:''},prox:0,ap:[[{},{},{}],[{},{},{}]],hechos:[[[],[],[]],[[],[],[]]],arbol:['Arandu'],gen:0};}
+function H(){return S.hist;}
+function arrancar(){S.hist=nueva();if(S.cab&&S.cab.cac){const k=S.cab.cac;S.cab.cac=null;if(S.cab.seats.length<4)S.cab.seats.push(k);}save();}
+const yr=()=>1516+(S.salto||0)+Math.floor((S.turn-1)/4);
+function irA(y){if(yr()<y)S.salto=(S.salto||0)+y-yr();}
+const el=n=>GEN[n];
+const txt=s=>s.replace('{C}',H().cac.n);
+
+// ---- pantalla ----
+const ui=document.createElement('div');ui.id='hist';ui.setAttribute('role','dialog');ui.setAttribute('aria-modal','true');ui.setAttribute('aria-label','Historia');ui.style.display='none';stage.appendChild(ui);
+const st=document.createElement('style');st.textContent=
+ '#hist{position:absolute;inset:0;z-index:14;background:#120c08;overflow:hidden}#hist .foto{position:absolute;inset:0;background-size:cover;background-position:0 50%;animation:hZoom 24s ease-out both}@keyframes hZoom{from{transform:scale(1.07)}to{transform:none}}'+
+ '#hist .velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,8,4,.50) 0,rgba(14,8,4,0) 30%,rgba(14,8,4,0) 42%,rgba(14,8,4,.86) 60%)}#hist .noche{position:absolute;inset:0;background:radial-gradient(circle at 34% 79%,#ffd9a0 0,#b98a86 9%,#6f80b8 26%,#5d6ea8 100%);mix-blend-mode:multiply}#hist .foto.n{filter:brightness(1.45)}#hist .humo{position:absolute;inset:0;background:linear-gradient(0deg,rgba(120,40,10,.1),rgba(90,30,20,.55));mix-blend-mode:multiply}'+
+ '#hist .lugar{position:absolute;left:20px;top:14px;color:#fbf1dc;text-shadow:0 1px 6px #000}#hist .lugar b{display:block;font:400 34px "Marcellus SC",serif;line-height:1}#hist .lugar span{font-size:14px;font-weight:700}'+
+ '#hist .hoja{position:absolute;right:10px;top:10px;bottom:10px;width:372px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}#hist h3{margin:0;font:400 22px "Marcellus SC",serif;line-height:1.1;color:#fbf1dc}#hist p{margin:0;font-size:15px;line-height:1.36;color:#f3e6c8}#hist .q{font-weight:800;color:#f6cf7e}'+
+ '#hist .kopt{flex-shrink:0;font-size:14px;line-height:1.25}#hist .kopt small{display:block;font-weight:700;color:#c9ab7c;font-size:12px;margin-top:1px}#hist .sello{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}'+
+ '#hist .ir{flex-shrink:0;min-height:44px;border-radius:6px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase}#hist .x{position:absolute;right:8px;top:8px;width:40px;height:40px;border:1px solid #7a5530;border-radius:6px;background:#20140c;color:#e8c77a;display:flex;align-items:center;justify-content:center}#hist .hoja.esc{gap:6px;padding:10px 14px}#hist .hoja.esc h3{padding-right:46px;min-height:40px;display:flex;align-items:center}#hist .hoja.esc p{font-size:14px;line-height:1.3}#hist .hoja.esc .kopt{min-height:44px;padding:4px 10px;font-size:13.5px;line-height:1.2}'+
+ '#hist .cand{flex-shrink:0;background:#2a1a10;border:1px solid #6e4a26;border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:3px}#hist .cand.gana{border-color:#f6cf7e;background:#4a2e18}#hist .cand b{font:400 17px "Marcellus SC",serif;color:#fbf1dc}#hist .cand small{font-size:12px;color:#c9ab7c;line-height:1.3}'+
+ '#asPlaza{position:absolute;left:0;top:0;width:470px;height:390px;overflow:hidden}#asPlaza .suelo{position:absolute;left:-463px;top:-185px;width:1400px;height:720px}#asPlaza .casa{position:absolute;width:256px;height:224px}'+
+ '#asPlaza .luz{position:absolute;inset:0;background:radial-gradient(circle at 235px 238px,#fff3d6 0,#f0a860 70px,#7a5a6a 165px,#2a3364 300px);mix-blend-mode:multiply}#asPlaza .halo{position:absolute;left:115px;top:118px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,170,60,.42),rgba(255,140,40,0) 68%);mix-blend-mode:screen;animation:mGlow 1.4s ease-in-out infinite}'+
+ '#asPlaza .pj{position:absolute;left:0;top:0;width:48px;height:56px;background:url(assets/aldea/gente.webp) 0 0/768px 224px;transition:transform 1.5s linear;will-change:transform}#asPlaza .pj.anda{animation:hPaso .55s steps(4) infinite}@keyframes hPaso{from{background-position-x:var(--a)}to{background-position-x:var(--b)}}'+
+ '#asPlaza .nom{position:absolute;transform:translate(-50%,0);padding:2px 8px;border-radius:6px;background:rgba(20,12,6,.85);border:1px solid #8a6234;font-size:13px;font-weight:800;color:#fbf1dc;white-space:nowrap}#asPlaza .nom i{font-style:normal;color:#f6cf7e;margin-left:5px}'+
+ '@media (prefers-reduced-motion:reduce){#hist .foto,#asPlaza .halo,#asPlaza .pj.anda{animation:none}#asPlaza .pj{transition:none}}';
+document.head.appendChild(st);
+let foco=null;
+function abrir(){if(ui.style.display==='none')foco=document.activeElement;ui.style.display='block';const h=ui.querySelector('h3');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});}}
+function cerrar(){ui.style.display='none';ui.innerHTML='';save();renderAll();if(townOn)renderTown();boton();if(foco&&foco.isConnected)foco.focus({preventScroll:true});}
+const marco=(im,no,y,l,hoja,salir)=>'<div class="foto'+(no===1?' n':'')+'" style="background-image:url('+IMG[im]+')"></div>'+(no===1?'<div class="noche"></div>':no===2?'<div class="humo"></div>':'')+'<div class="velo"></div><div class="lugar"><b>'+y+'</b><span>'+l+'</span></div><div class="panel hoja">'+(salir?'<button class="x" data-h="salir" aria-label="Volver al mapa"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>':'')+hoja+'</div>';
+function precio(o){const a=[];Object.keys(o[2]).forEach(k=>a.push((o[2][k]>0?'+':'−')+Math.abs(o[2][k])+' '+RES.find(r=>r[0]===k)[1].toLowerCase()));if(o[3])a.push((o[3]>0?'+':'−')+Math.abs(o[3])+' tensión');return a.join(' · ');}
+const falta=o=>Object.keys(o[2]).some(k=>o[2][k]<0&&S.stock[k]+o[2][k]<0);
+
+function escena(){const h=H(),E=ESC[h.e];if(!E)return;irA(E.y);save();
+  if(E.fin){cierre();return;}
+  if(E.as){duelo({x:E.x.map(txt),n:h.cac.n,gen:h.gen,sigue:true});return;}
+  const algo=E.op.some(o=>!falta(o));
+  ui.innerHTML=marco(E.im,E.no,E.y,E.l+' · Acto 1','<h3>'+E.t+'</h3>'+E.x.map(x=>'<p>'+txt(x)+'</p>').join('')+'<p class="q">'+E.q+'</p>'+
+    E.op.map((o,i)=>{const no=falta(o)&&(algo||i!==2);return '<button class="kopt" data-op="'+i+'"'+(no?' disabled':'')+'>'+o[1]+'<small><span style="color:'+DON[el(E.g)[o[0]].k][1]+'">'+DON[el(E.g)[o[0]].k][0]+'</span> · '+precio(o)+(no?' · no alcanza':'')+'</small></button>';}).join(''),true);
+  ui.querySelector('.hoja').classList.add('esc');abrir();}
+function elegir(i){const h=H(),E=ESC[h.e],o=E.op[i],q=o[0],k=el(E.g)[q].k;
+  Object.keys(o[2]).forEach(r=>S.stock[r]=Math.max(0,S.stock[r]+o[2][r]));S.tension=Math.max(0,Math.min(100,S.tension+o[3]));
+  const a=h.ap[E.g][q];a[k]=(a[k]||0)+2;h.hechos[E.g][q].push(o[5]);h.e++;h.prox=S.turn+ESPERA;save();renderTop();
+  const v=VER[E.v];
+  ui.innerHTML=marco(E.im,E.no,E.y,E.l,'<h3>'+E.t+'</h3><p>'+o[4]+'</p><div class="cand"><small style="color:#f6cf7e;font-weight:800">La asamblea va a recordar que '+el(E.g)[q].n+' '+o[5]+'.</small></div><div class="cand"><span class="sello" style="color:'+v[1]+'">'+v[0]+'</span><small style="color:#f3e6c8;font-size:13px">'+E.h+'</small></div>'+
+    '<div style="margin-top:auto;display:flex;flex-direction:column;gap:6px"><button class="ir btn-red" data-h="sigue">Seguir la historia</button><button class="ir btn-wood" data-h="salir">Volver a la aldea por ahora</button></div>');
+  abrir();}
+
+// ---------- la asamblea ----------
+// Vota todo el pueblo, en cinco grupos de cuatro. A cada grupo le importa algo distinto, y además pesa lo que se vivió.
+const GRUPO=[['Guerreros',{g:3,p:1,c:1},1],['Ancianos',{g:1,p:3,c:1},0],['Familias',{g:1,p:1,c:3},2],['Pajés',{g:0,p:2,c:3},0],['Jóvenes',{g:2,p:2,c:1},1]];
+let A=null;
+function animo(){if(S.stock.maiz<60)return ['c','Hubo hambre: pesa más quien cuidó a la gente.'];if(S.tension>=60)return ['g','Se viven días de tensión: pesa más quien defendió.'];return ['p','Hay calma: pesa más quien supo hablar.'];}
+function duelo(o){A=Object.assign({cand:cands3(o),an:animo(),apoyo:-1,voz:null},o);
+  ui.innerHTML=marco('aldea',1,yr(),'La casa del cacique','<div class="sello" style="color:#c9ab7c">Murió '+o.n+'</div><h3>El fuego pide otra mano</h3>'+o.x.map(x=>'<p>'+x+'</p>').join('')+'<p>El pueblo se junta en la plaza. No hereda el mayor: hereda quien la gente crea más apto.</p><button class="ir btn-red" data-h="plaza" style="margin-top:auto">Ir a la asamblea</button>');abrir();}
+function cands3(o){const h=H();if(o.gen<2)return GEN[o.gen].map((c,i)=>Object.assign({},c,{ap:Object.assign({[c.k]:1},sum(h.ap[o.gen][i],c.k)),he:h.hechos[o.gen][i]}));
+  // más allá del acto 1: los hijos del último cacique, con lo que hicieron en estos años
+  const N=[['Kuarahy','p'],['Aratirí','g'],['Ka\'aru','c'],['Mborayhu','c'],['Jaguarete','g'],['Ñe\'ẽngatu','p'],['Itá','g'],['Amambay','c'],['Yvytu','p']],b=((o.gen-2)*3)%9;
+  return N.slice(b,b+3).map(x=>{const r=1+Math.floor(Math.random()*4);return {n:x[0]+(o.gen>4?' '+'II III IV V VI'.split(' ')[Math.min(4,Math.floor((o.gen-2)/3)-1)]:''),k:x[1],s:'de la casa de '+o.n,ap:{[x[1]]:1+r},he:r>2?['se ganó el respeto de la aldea']:[]};});}
+function sum(a,k){const r=Object.assign({},a);r[k]=(r[k]||0)+1;return r;}
+const LUG=[[92,214],[235,128],[378,214]];
+function puntos(i,j){const c=(j%5)-2,f=Math.floor(j/5);return i===1?[LUG[1][0]-24+c*25+(f%2)*10,LUG[1][1]+6-f*15]:[LUG[i][0]-24+c*24+(f%2)*10,LUG[i][1]+22+f*16];}
+function plaza(){const C=A.cand,cx=235,cy=230,I=(x,y)=>[cx+(x-y)*32,cy+(x+y)*16];
+  const casa=(n,x,y)=>{const p=I(x,y);return '<img class="casa" alt="" src="assets/aldea/'+n+'.webp" style="left:'+(p[0]-128)+'px;top:'+(p[1]-144)+'px">';};
+  ui.innerHTML='<div id="asPlaza"><img class="suelo" alt="" src="assets/fondos/aldea.jpg">'+casa('universidad',-4,-4)+casa('cabildo',0,-4)+casa('templo',-4,0)+casa('casa_comunal',4,-4)+casa('barracas',-4,4)+
+   '<div id="asG"></div><div class="luz"></div><div class="halo"></div><svg viewBox="0 0 60 60" width="60" height="60" style="position:absolute;left:205px;top:190px;overflow:visible"><ellipse cx="30" cy="50" rx="17" ry="8" fill="#1a0e06"/><path d="M16 52l28-8M16 44l28 8" stroke="#6a3a18" stroke-width="5" stroke-linecap="round"/><path class="flame" d="M16 50Q18 28 30 6Q34 24 40 22Q50 36 44 50Z" fill="#f08a2a"/><path class="flame" style="animation-delay:-.2s" d="M22 50Q24 34 31 22Q34 34 38 34Q42 42 38 50Z" fill="#ffd36a"/></svg><div id="asN"></div>'+
+   '<div class="lugar"><b>'+yr()+'</b><span>Asamblea en la plaza</span></div></div><div class="panel hoja" id="asH" style="width:352px"></div>';
+  // los candidatos y los veinte que votan, alrededor del fuego
+  let g='';C.forEach((c,i)=>{g+=pj(LUG[i][0]-24,LUG[i][1]-42+(i===1?0:4),i===1?1:i===0?0:2,i===0?1:i===1?0:2,'c'+i);});
+  A.pv=[];for(let j=0;j<20;j++){const a=Math.PI*(.12+.76*(j%10)/9),r=j<10?1:1.32,x=235+Math.cos(a)*112*r-24,y=236+Math.sin(a)*62*r-42;A.pv.push([x,y]);g+=pj(x,y,x<211?0:2,(j*7+3)%4,'v'+j);}
+  $('asG').innerHTML=g;nombres();hojaPlaza();abrir();}
+function pj(x,y,dir,ropa,id){return '<div class="pj" data-id="'+id+'" style="z-index:'+Math.round(y)+';transform:translate('+x.toFixed(0)+'px,'+y.toFixed(0)+'px);background-position:'+(-dir*192)+'px '+(-ropa*56)+'px"></div>';}
+function nombres(v){$('asN').innerHTML=A.cand.map((c,i)=>'<div class="nom" style="left:'+LUG[i][0]+'px;top:'+(LUG[i][1]-62)+'px">'+c.n+(v?'<i>'+v[i]+'</i>':'')+'</div>').join('');}
+const barra=c=>'<div style="display:flex;gap:10px">'+['g','p','c'].map(k=>'<small style="font-weight:800;color:'+DON[k][1]+'">'+DON[k][0]+' '+(c.ap[k]||0)+'</small>').join('')+'</div>';
+function hojaPlaza(){const C=A.cand;
+  $('asH').innerHTML='<h3>¿Quién cuida el fuego?</h3><p style="font-size:14px">'+A.an[1]+'</p>'+C.map((c,i)=>'<div class="cand'+(A.apoyo===i?' gana':'')+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>'+c.n+'</b> <small>'+c.s+'</small></div>'+(A.apoyo<0?'<button class="abtn btn-wood" data-ap="'+i+'" style="min-height:40px">Apoyar</button>':A.apoyo===i?'<small style="color:#f6cf7e;font-weight:800">Tu apoyo</small>':'')+'</div>'+barra(c)+
+     '<small>'+(c.he.length?'Recuerdan que '+c.he.slice(-2).join(' y ')+'.':'Nadie recuerda nada que haya hecho por el pueblo.')+'</small></div>').join('')+
+    '<small style="color:#c9ab7c;font-size:12px">Podés apoyar a uno: tu palabra suma, pero no decide.</small><button class="ir btn-red" data-h="votar" style="margin-top:auto">Que vote el pueblo</button>';}
+function votos(){const V=[0,0,0],det=[];
+  GRUPO.forEach((G,gi)=>{const s=A.cand.map((c,i)=>{let x=.4;['g','p','c'].forEach(k=>x+=G[1][k]*(c.ap[k]||0));x+=(c.ap[A.an[0]]||0)*1.6;if(A.apoyo===i)x+=4;return Math.pow(x,1.7)*(.85+Math.random()*.3);}),T=s.reduce((a,b)=>a+b,0);
+    const n=s.map(x=>4*x/T),e=n.map(Math.floor);let q=4-e.reduce((a,b)=>a+b,0);n.map((x,i)=>[x-e[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,q).forEach(z=>e[z[1]]++);e.forEach((x,i)=>V[i]+=x);det.push(e);});
+  const mx=Math.max(...V),emp=V.map((v,i)=>i).filter(i=>V[i]===mx);let g=emp[0],des=false;
+  if(emp.length>1){des=true;const an=det[1];g=emp.sort((a,b)=>an[b]-an[a]||(A.cand[b].ap.p||0)-(A.cand[a].ap.p||0))[0];}   // si empatan, deciden los ancianos
+  return {V,det,g,des};}
+function votar(){const R=votos();A.R=R;const cu=[0,0,0],lista=[];R.det.forEach((e,gi)=>e.forEach((n,i)=>{for(let k=0;k<n;k++)lista.push([i,gi]);}));
+  const lento=reduce.matches?0:1;$('asH').innerHTML='<h3>El pueblo camina hacia su elegido</h3><div id="asD" style="display:flex;flex-direction:column;gap:6px"></div>';
+  // cada grupo se levanta por turno y va a pararse al lado de su candidato
+  GRUPO.forEach((G,gi)=>A.tm=setTimeout(()=>{if(!A||A.R!==R||!$('asG'))return;
+    lista.forEach((l,j)=>{if(l[1]!==gi)return;const v=$('asG').querySelector('[data-id=v'+j+']'),q=puntos(l[0],cu[l[0]]++),d=q[0]>A.pv[j][0]?0:2;
+      v.style.setProperty('--a',(-d*192)+'px');v.style.setProperty('--b',(-d*192-192)+'px');v.style.backgroundPositionX=(-d*192)+'px';v.classList.add('anda');v.style.zIndex=Math.round(q[1]-34);v.style.transform='translate('+q[0]+'px,'+(q[1]-34)+'px)';setTimeout(()=>v.classList.remove('anda'),1500*lento);});
+    nombres(cu);$('asD').insertAdjacentHTML('beforeend','<div class="cand"><small style="color:#f3e6c8;font-size:13px"><b style="font:800 13px Alegreya Sans,sans-serif">'+G[0]+'</b> · '+R.det[gi].map((n,i)=>n?n+' con '+A.cand[i].n:'').filter(Boolean).join(', ')+'</small></div>');
+    if(gi===4)setTimeout(()=>{if(A&&A.R===R)resultado(R.g,false);},1700*lento);
+  },lento*(250+gi*1150)));}
+function destino(c,i,g){const ap=(c.ap.g||0)+(c.ap.p||0)+(c.ap.c||0);if(ap>=5)return [c.n+' no lo acepta y se va con los suyos. Puede volver como rival.',4,'rival'];if(ap>=3)return [c.n+' se queda: aspira a una banca en el cabildo.',0,'cabildo'];return [c.n+' se va a vivir a una aldea vecina.',1,'aldea'];}
+function resultado(g,forz){const c=A.cand[g],R=A.R,h=H();A.g=g;A.forz=forz;
+  A.des=A.cand.map((x,i)=>i===g?null:destino(x,i,g));
+  const v=$('asG').querySelector('[data-id=c'+g+']');if(v){v.style.transform='translate(211px,150px)';v.style.zIndex=150;}nombres(R.V);
+  $('asH').innerHTML='<div class="sello" style="color:#c9ab7c">'+(forz?'Elección forzada':'Eligió el pueblo')+'</div><h3>'+c.n+' recibe la brasa</h3><p>'+(forz?'Impusiste tu voluntad. Algunos se levantan y se van antes de que termine.':R.des?'Hubo empate. Decidieron los ancianos.':'Con '+R.V[g]+' de 20 voces.')+'</p><div class="cand gana"><small style="color:#f6cf7e;font-weight:800">Mientras sea cacique: '+window.dote(c)+'.</small></div>'+
+    A.des.filter(Boolean).map(d=>'<p style="font-size:14px">'+d[0]+'</p>').join('')+
+    '<div style="margin-top:auto;display:flex;flex-direction:column;gap:6px"><button class="ir btn-red" data-h="brasa">Entregar el fuego</button>'+(forz?'':A.cand.map((x,i)=>i!==g&&A.apoyo===i?'<button class="ir btn-wood" data-fz="'+i+'">Imponer a '+x.n+' (+12 tensión)</button>':'').join(''))+'</div>';
+  const h3=$('asH').querySelector('h3');h3.tabIndex=-1;h3.style.outline='none';h3.focus({preventScroll:true});}
+function brasa(){const h=H(),c=A.cand[A.g];
+  h.cac={n:c.n,k:c.k,desde:yr(),muere:yr()+24+Math.floor(Math.random()*14)};h.arbol.push(c.n);h.gen++;
+  if(A.forz)S.tension+=12;h.fuera=h.fuera||[];
+  A.des.forEach((d,i)=>{if(!d)return;S.tension+=d[1];h.fuera.push({n:A.cand[i].n,como:d[2],y:yr()});
+    if(d[2]==='cabildo'){citInit();S.cit.push({id:'h'+h.gen+i,n:A.cand[i].n,k:{g:'nob',p:'com',c:'paj'}[A.cand[i].k],xp:52});}});
+  S.tension=Math.max(0,Math.min(100,S.tension));const sig=A.sigue;A=null;
+  if(sig){h.e++;h.prox=S.turn+ESPERA;save();renderTop();if(ESC[h.e]&&ESC[h.e].fin)cierre();else{cerrar();toast(c.n+' es cacique. La historia sigue en '+ESPERA+' turnos.');}}
+  else{cerrar();toast(c.n+' es cacique');}}
+
+// ---- cierre del acto ----
+function cierre(){const h=H();h.acto1=1;save();
+  const li=v=>ESC.filter(e=>e.v===v).map(e=>'<div class="cand"><span class="sello" style="color:'+VER[v][1]+'">'+VER[v][0]+' · '+e.y+'</span><small style="color:#f3e6c8;font-size:13px">'+e.h+'</small></div>').join('');
+  ui.innerHTML=marco('velas',0,'1516–1535','Fin del acto 1','<h3>Qué pasó de verdad</h3><p>El fuego pasó por '+h.arbol.join(', ').replace(/, ([^,]*)$/,' y $1')+'. La familia es inventada. De lo demás, esto es lo que se sabe.</p>'+li('doc')+li('dis')+li('inv')+
+   '<p style="font-size:14px;color:#c9ab7c">Acto 2, «Los cuñados» (1536–1543): próximamente. Podés seguir jugando con tu cacique; cuando muera, habrá otra asamblea.</p><button class="ir btn-red" data-h="salir">Volver a la aldea</button>');abrir();}
+
+// ---- botón en la barra del mapa y avance por turnos ----
+const bh=document.createElement('button');bh.id='bHist';bh.style.cssText='height:36px;padding:0 12px;border:1px solid #e8c77a;border-radius:6px;background:#8a2a1a;color:#fbf1dc;font:800 12px "Alegreya Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap';$('bCorte').after(bh);$('turnTxt').style.whiteSpace='nowrap';$('turnTxt').style.marginLeft='0';$('tensBar').parentNode.style.width='54px';$('resBar').style.gap='10px';
+$('bTurn').textContent='Fin de turno';$('bTurn').style.padding='0 12px';$('bTurn').style.letterSpacing='.02em';$('mBar').style.left='306px';
+function boton(){const h=H();bh.textContent='Historia';bh.setAttribute('aria-label',!h?'Empezar la historia':h.acto1?'Repasar el acto 1':'Seguir la historia');bh.style.background=h&&h.acto1?'#3b2616':'#8a2a1a';}
+bh.addEventListener('click',()=>{if(!H())arrancar();escena();});
+$('bTurn').addEventListener('click',()=>{const h=H();if(!h)return;const k=h.cac.k;
+  if(k==='p')S.tension=Math.max(0,S.tension-1);if(k==='c')S.stock.maiz+=4;save();renderTop();
+  if(!h.acto1){if(S.turn>=h.prox)escena();return;}
+  // después del acto: cada vez que muere un cacique, asamblea
+  if(h.cac.muere&&yr()>=h.cac.muere)duelo({x:[h.cac.n+' partió al mejor mundo. Cuidó el fuego durante '+(yr()-h.cac.desde)+' años.'],n:h.cac.n,gen:h.gen});});
+const _speed=speed;speed=function(){return Math.max(.3,_speed()*(H()&&H().cac.k==='g'?.9:1));};
+$('bNueva').addEventListener('click',()=>{if(S.turn===1&&!S.hist&&document.getElementById('city').classList.contains('on')){arrancar();escena();}});
+const _ra=renderAll;renderAll=function(){_ra();boton();};boton();
+ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.op){elegir(+b.dataset.op);return;}
+  if(b.dataset.ap){A.apoyo=+b.dataset.ap;hojaPlaza();return;}
+  if(b.dataset.fz){resultado(+b.dataset.fz,true);return;}
+  const a=b.dataset.h;if(a==='salir')cerrar();if(a==='sigue')escena();if(a==='plaza')plaza();if(a==='votar')votar();if(a==='brasa')brasa();});
+addEventListener('load',()=>setTimeout(()=>{['velas','fuerte'].forEach(k=>new Image().src=IMG[k]);},2500));
+})();
+
 // ===== Música: tema en el menú y una pieza calma en el resto del juego =====
 // Las dos son originales (se componen en tools/musica/componer.py). El navegador deja sonar recién con el primer toque.
 (function(){
