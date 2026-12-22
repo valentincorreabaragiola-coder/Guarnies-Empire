@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#20140c">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Guaraní isométrico · 0.24</title>
+<title>Guaraní isométrico · 0.25</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -96,7 +96,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.24 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.25 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -241,7 +241,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <!-- ===== ONE LIFE: una sola vida de un personaje de la aldea, entre media hora y una hora de juego ===== -->
 <section id="life" class="screen" style="background:#1c120b">
 <div style="position:absolute;left:0;right:0;top:0;height:44px;padding:0 10px 0 4px;background:#20140c;border-bottom:2px solid #6e4a26;display:flex;align-items:center;gap:10px">
-<button id="lBack" class="small" aria-label="Volver al menú (la vida queda en pausa)" style="height:40px;padding:0 10px;border:0;background:transparent;color:#e8c77a;display:flex;align-items:center;gap:6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Menú</button>
+<button id="lBack" class="small" aria-label="Volver al menú (la vida queda en pausa)" style="height:40px;padding:0 10px;border:0;background:transparent;color:#e8c77a;display:flex;align-items:center;gap:6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div style="font-family:'Marcellus SC',serif;font-size:19px;color:#fbf1dc">One Life</div>
 <div id="lTop" style="margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px;font-weight:800"></div>
 </div>
@@ -734,7 +734,7 @@ const CH=[
  {id:'paj',n:'Pajé',d:'Cura, guía los ritos y resiste la enfermedad',col:'#7fb07a',fue:0,des:1,acts:['curar','ritual']},
  {id:'art',n:'Artesano',d:'Talla herramientas y levanta casas',col:'#8a5a32',fue:2,des:2,acts:['tallar','construir']},
  {id:'cza',n:'Cazador',d:'Tatú, carpincho, yacaré y pesca',col:'#6a7438',fue:2,des:2,acts:['cazar','pescar']},
- {id:'com',n:'Comerciante',d:'Viaja a las aldeas y hace oro',col:'#6f9db3',fue:0,des:1,acts:['comerciar','viajar']},
+ {id:'com',n:'Comerciante',d:'Viaja más rápido y cobra mejor el trueque',col:'#6f9db3',fue:0,des:1,acts:['comerciar']},
  {id:'agr',n:'Agricultora',d:'Siembra y cosecha el avatí',col:'#b49a4a',fue:1,des:1,acts:['sembrar','cosechar']},
  {id:'nob',n:'Noble',d:'Habla en el cabildo y ofrece banquetes',col:'#9c6ab0',fue:1,des:1,acts:['cabildo','banquete']}];
 const rnd=Math.random;
@@ -754,7 +754,6 @@ const ACT={
  tallar:{n:'Tallar herramientas',t:10,e:15,d:'+1 herramienta',run:L=>{L.inv.her++;return 'Tallás un hacha de piedra.';}},
  construir:{n:'Construir una casa',t:14,e:25,need:L=>L.inv.her>=1,nd:'1 herramienta',d:'+6 prestigio, +2 oro',run:L=>{L.inv.her--;L.pr+=6;L.inv.oro+=2;return 'Levantás una casa para una familia nueva.';}},
  comerciar:{n:'Comerciar',t:10,e:10,need:L=>L.inv.pie>=2||L.inv.com>=3,nd:'2 pieles o 3 comida',d:'cambiás bienes por oro',run:L=>{if(L.inv.pie>=2){L.inv.pie-=2;L.inv.oro+=3;}else{L.inv.com-=3;L.inv.oro+=1;}L.pr+=1;return 'Hacés un buen trato en el mercado.';}},
- viajar:{n:'Viajar a otra aldea',t:16,e:25,d:'+3 oro, +3 prestigio; riesgo',run:L=>{if(rnd()<.12){hurt(L,15,2);return 'Te asaltan en el camino.';}L.inv.oro+=3;L.pr+=3;return 'Volvés de '+['Itá','Ypané','Areguá'][Math.floor(rnd()*3)]+' con regalos.';}},
  sembrar:{n:'Sembrar avatí',t:10,e:15,d:'en un minuto se cosecha',run:L=>{L.seed.push(L.play+60);return 'Sembrás maíz en la chacra.';}},
  cosechar:{n:'Cosechar',t:10,e:15,need:L=>L.seed.some(x=>x<=L.play),nd:'maíz maduro',d:'+5 comida por surco',run:L=>{const n=L.seed.filter(x=>x<=L.play).length;L.seed=L.seed.filter(x=>x>L.play);L.inv.com+=5*n;L.pr+=n;return 'Cosechás '+n+(n>1?' surcos':' surco')+' de avatí.';}},
  cabildo:{n:'Hablar en el cabildo',t:10,e:10,d:'+6 prestigio',run:L=>{L.pr+=6;return 'Tu palabra convence al cabildo.';}},
@@ -769,9 +768,10 @@ function cron(){try{return JSON.parse(localStorage.getItem(CK))||[]}catch(e){ret
 function span(L){return Math.max(30,Math.min(60,60-L.loss));}          // minutos de vida
 function mmss(x){x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');}
 function age(L){return 16+Math.floor(L.play/60);}                       // un año por minuto
-function log(t){L.log.unshift(mmss(L.play)+' · '+t);L.log.length=Math.min(L.log.length,30);}
+function log(t){if(!t)return;const m=$('lMsg');if(m){m.textContent=t;m.style.opacity=1;clearTimeout(msg);msg=setTimeout(()=>m.style.opacity=0,4200);}L.log.unshift(mmss(L.play)+' · '+t);L.log.length=Math.min(L.log.length,30);}
 function born(c){const ch=CH.find(x=>x.id===c);L={c,n:['Arasy','Karaí','Yvoty','Kuarahy','Panambí','Tatá','Ñandutí','Aguará'][Math.floor(rnd()*8)],play:0,loss:0,sal:90,ham:80,en:90,pr:0,fue:ch.fue,des:ch.des,inv:{com:4,pie:0,oro:2,her:0},seed:[],mar:0,kids:0,fit:0,ti:'Aldeano',nextEv:90,log:[]};log('Nace '+L.n+', '+ch.n.toLowerCase()+' de la aldea, a los 16 años.');lsave();}
 function event(){const r=rnd(),ch=L.c;
+  if(L.donde!=='casa'&&r>=.25){if(r<.6)log('Extrañás tu casa. Alguien del lugar se da cuenta y te sirve comida (+15 saciedad).'),L.ham=Math.min(100,L.ham+15);L.nextEv=L.play+60+Math.floor(rnd()*60);return;}
   if(r<.25){if(ch==='paj'){log('Llega una peste; como pajé la resistís y curás a otros (+5 prestigio).');L.pr+=5;}else{L.sal=Math.max(0,L.sal-20);L.loss+=2;log('Te enfermás de fiebre: −20 salud.');}}
   else if(r<.45){if(['gue','arq'].includes(ch)||L.fit){L.pr+=8;log('Una aldea enemiga ataca y ayudás a rechazarla (+8 prestigio).');}else if(L.pr>=20&&rnd()<.6){L.pr+=6;hurt(L,10,1);log('Hay guerra: decidís luchar como voluntario (+6 prestigio, herida leve).');}else{L.inv.com=Math.max(0,L.inv.com-2);log('Un ataque a la aldea: te roban comida.');}}
   else if(r<.65){L.ham=Math.min(100,L.ham+30);L.pr+=2;log('Jornada de fiesta: comés y bailás toda la noche.');}
@@ -781,7 +781,7 @@ function event(){const r=rnd(),ch=L.c;
 function die(){const ch=CH.find(x=>x.id===L.c),C=cron();
   const e={n:L.n,c:ch.n,age:age(L),pr:L.pr,ti:title(L.pr),kids:L.kids,min:Math.round(L.play/60),when:new Date().toLocaleDateString('es')};
   C.unshift(e);C.length=Math.min(C.length,20);try{localStorage.setItem(CK,JSON.stringify(C))}catch(_){}
-  const last=L;L=null;localStorage.removeItem(LK);stop();
+  const last=L;L=null;localStorage.removeItem(LK);stop();afuera();
   $('lTop').innerHTML='';
   $('lBody').innerHTML='<div class="lcard" style="flex:1;align-items:center;justify-content:center;text-align:center;gap:8px"><div style="font-family:Marcellus SC,serif;font-size:28px;color:#fbf1dc">'+last.n+' descansa en paz</div>'+
    '<div style="font-size:15px">'+ch.n+' · vivió '+e.age+' años ('+e.min+' minutos de juego) · '+e.ti.toLowerCase()+' con prestigio '+e.pr+(e.kids?' · '+e.kids+(e.kids>1?' hijos':' hijo'):'')+'</div>'+
@@ -793,31 +793,265 @@ function tick(){if(!L||!on)return;L.play++;
   if(L.ham<20)L.loss+=1.5/60;if(L.en<15)L.loss+=1/60;if(L.sal<40)L.loss+=1/60;
   if(L.ham>50&&L.en>30)L.sal=Math.min(100,L.sal+.05);
   if(busy&&L.play>=busy.end){const a=ACT[busy.k];log(a.run(L));busy=null;}
-  if(L.play>=L.nextEv&&!busy)event();
+  andaViaje();
+  if(L.play>=L.nextEv&&!busy&&!L.viaje)event();
   const t=title(L.pr);if(t!==L.ti){log({Voluntario:'Con prestigio 20 ya podés decidir luchar como voluntario.',Cabildante:'Con prestigio 50 entrás al cabildo.',Cacique:'¡Con prestigio 100 la aldea te elige cacique!'}[t]||'');L.ti=t;}
   if(L.play>=span(L)*60){die();return;}
   if(L.play%5===0)lsave();draw();}
-function start(){on=true;clearInterval(tm);tm=setInterval(tick,1000);}
+function start(){on=true;anima();clearInterval(tm);tm=setInterval(tick,1000);}
 function stop(){on=false;clearInterval(tm);}
 function bar(l,v,c){return '<div class="lbar"><span>'+l+'</span><i><u style="width:'+Math.max(0,Math.min(100,v))+'%;background:'+c+'"></u></i><b>'+Math.round(v)+'</b></div>';}
-function draw(){if(!L)return;const ch=CH.find(x=>x.id===L.c),left=span(L)*60-L.play;
-  $('lTop').innerHTML='<span style="color:#c9ab7c">Edad <b style="color:#fbf1dc">'+age(L)+'</b></span><span style="color:#c9ab7c">Le queda <b style="color:'+(left<300?'#e8776f':'#fbf1dc')+'">'+mmss(left)+'</b></span><span style="color:#c9ab7c">Vida total <b style="color:#fbf1dc">'+span(L).toFixed(0)+' min</b></span>';
-  const acts=['comer','descansar','curandero',...ch.acts,'casarse'];
-  let h='<div class="lcard" style="width:230px"><div style="display:flex;align-items:center;gap:8px"><svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><ellipse cx="22" cy="53" rx="14" ry="3" fill="rgba(0,0,0,.35)"/><rect x="13" y="22" width="18" height="30" rx="6" fill="'+ch.col+'"/><circle cx="22" cy="14" r="9" fill="#a8744a"/><path d="M13 12q9-10 18 0" fill="#1a1209"/></svg><div><div style="font-family:Marcellus SC,serif;font-size:18px;color:#fbf1dc">'+L.n+'</div><div style="font-size:12px;font-weight:800;color:#f6cf7e">'+ch.n+' · '+title(L.pr)+'</div><div style="font-size:11px;color:#c9ab7c">'+(L.mar?'Casado/a':'Soltero/a')+(L.kids?' · '+L.kids+(L.kids>1?' hijos':' hijo'):'')+'</div></div></div>'+
-   bar('Salud',L.sal,'#c4553a')+bar('Saciedad',L.ham,'#d9b24a')+bar('Energía',L.en,'#6f9db3')+bar('Prestigio',Math.min(100,L.pr),'#f6cf7e')+
-   '<div style="font-size:12px;font-weight:700;color:#c9ab7c">Fuerza '+L.fue+' · Destreza '+L.des+'</div><div style="font-size:12px;font-weight:700">Comida '+L.inv.com+' · Pieles '+L.inv.pie+' · Oro '+L.inv.oro+' · Herram. '+L.inv.her+'</div>'+
-   '<div style="font-size:10.5px;color:#c9ab7c;line-height:1.25">El hambre, el cansancio y las heridas acortan la vida (mínimo 30 min). Comer, descansar y el curandero la cuidan (máximo 60).</div></div>';
-  h+='<div class="lcard" style="flex:1"><div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#f6cf7e;text-transform:uppercase;letter-spacing:.08em">Qué hacés'+(busy?'<span style="margin-left:auto;text-transform:none;letter-spacing:0;color:#fbf1dc">'+ACT[busy.k].n+'… '+(busy.end-L.play)+' s</span>':'')+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;overflow-y:auto">'+
-   acts.filter(k=>k!=='casarse'||!L.mar).map(k=>{const a=ACT[k],ok=!busy&&L.en>=a.e&&(!a.need||a.need(L));return '<button class="lact'+(ch.acts.includes(k)?' own':'')+'" data-la="'+k+'"'+(ok?'':' disabled')+'><b>'+a.n+'</b><small>'+a.d+(a.e?' · −'+a.e+' energía':'')+(a.need&&!a.need(L)?' · pide '+a.nd:'')+'</small></button>';}).join('')+'</div></div>';
-  h+='<div class="lcard" style="width:230px"><div style="font-size:12px;font-weight:800;color:#f6cf7e;text-transform:uppercase;letter-spacing:.08em">Tu vida</div><div id="lLog" class="scroll" style="flex:1">'+L.log.map(t=>'<div>'+t+'</div>').join('')+'</div></div>';
-  $('lBody').innerHTML=h;}
-function pick(){stop();const C=cron();$('lTop').innerHTML='';
+// ---- el mundo: el personaje camina por la aldea y sus campos, visita aldeas vecinas y viaja por el mapa a otros pueblos ----
+// Coordenadas en píxeles de cada escena. La grilla es la misma de toda la aldea: baldosa de 64x32.
+const ORO={gue:0,arq:1,paj:2,art:3,cza:4,com:5,agr:6,nob:7};      // fila de personajes.webp
+// Arte de One Life: contorno de tinta y colores planos (tools/arte-iso/tinta.py)
+const figura=(id,w)=>'<span aria-hidden="true" style="display:block;flex:none;width:'+w+'px;height:'+w*1.17+'px;background:url(assets/vida/personajes.webp) '+-4*w+'px '+-ORO[id]*w*56/48+'px/'+16*w+'px '+8*w*56/48+'px"></span>';
+const EC={casa:{w:1400,h:720,cx:698,cy:415,img:'assets/vida/aldea.jpg'},selva:{w:1000,h:560,cx:500,cy:300,img:'assets/vida/selva.jpg'},
+ pampa:{w:1000,h:560,cx:500,cy:300,img:'assets/vida/pampa.jpg'},rio:{w:1000,h:560,cx:500,cy:300,img:'assets/vida/rio.jpg'}};
+// am: amistad inicial (0 a 100). m: lugar en el mapa grande. Las cinco aldeas sin m se visitan a pie.
+const subir=(k,n)=>L=>{L[k]+=n;L.pr+=4;};
+const TR={
+ ita:{n:'Itá',g:'Guaraníes',e:'selva',am:72,p:[490,672],d:'Aldea amiga, del otro lado de las chacras.',en:['Alfarería','+1 herramienta, +4 prestigio',L=>{L.inv.her++;L.pr+=4;}]},
+ ypa:{n:'Ypané',g:'Guaraníes',e:'rio',am:64,p:[1322,335],d:'Gente de canoa, sobre la costa.',en:['Pesca con canoa','+4 comida, +1 destreza',L=>{L.inv.com+=4;L.des++;}]},
+ are:{n:'Areguá',g:'Guaraníes',e:'selva',am:66,p:[88,500],d:'Una aldea que cuida mucho sus defensas.',en:['Levantar empalizadas','+1 fuerza, +4 prestigio',subir('fue',1)]},
+ tob:{n:'Tobatí',g:'Guaraníes',e:'selva',am:42,p:[1300,108],d:'Guerreros de macana. Miran de reojo al que llega.',en:['Pelea con macana','+2 fuerza, +4 prestigio',subir('fue',2)]},
+ gua:{n:'Guarambaré',g:'Guaraníes',e:'selva',am:34,p:[70,140],d:'Rastreadores del monte. Ya saben que venías.',en:['Seguir rastros','+2 destreza, +4 prestigio',subir('des',2)]},
+ gra:{n:'Guairá',g:'Guaraníes del Guairá',e:'selva',am:60,m:[736,600],d:'Aldeas de la selva alta, del otro lado de los saltos.',en:['Secar yerba mate','+20 energía, +4 prestigio',L=>{L.en=Math.min(100,L.en+20);L.pr+=4;}]},
+ mbi:{n:'Mbiaza',g:'Carijós de la costa',e:'rio',am:55,m:[1096,690],d:'Guaraníes que viven mirando al mar.',en:['Pesca de mar','+5 comida, +1 destreza',L=>{L.inv.com+=5;L.des++;}]},
+ tap:{n:'Tapé',g:'Guaraníes tapes',e:'selva',am:60,m:[840,1000],d:'Aldeas de las sierras.',en:['Chacra de ladera','+6 comida, +4 prestigio',L=>{L.inv.com+=6;L.pr+=4;}]},
+ kai:{n:'Kaingang',g:'Pueblo kaingang',e:'selva',am:30,m:[910,760],d:'Gente de los pinares altos, donde se junta el piñón.',en:['Guardar piñones','+6 comida, +4 prestigio',L=>{L.inv.com+=6;L.pr+=4;}]},
+ cha:{n:'Charrúas',g:'Pueblo charrúa',e:'pampa',am:35,m:[550,1230],d:'Cazadores de la pradera. Levantan toldos de esteras y se mudan con la caza.',en:['Boleadoras','+2 destreza, +4 prestigio',subir('des',2)]},
+ min:{n:'Minuanes',g:'Pueblo minuán',e:'pampa',am:35,m:[690,1215],d:'Vecinos de los charrúas, gente de pradera y lagunas.',en:['Cazar ñandúes a la carrera','+1 fuerza, +4 prestigio',subir('fue',1)]},
+ chn:{n:'Chanáes',g:'Pueblo chaná',e:'rio',am:45,m:[356,1344],d:'Pescadores y alfareros de las islas.',en:['Alfarería de las islas','+2 herramientas',L=>{L.inv.her+=2;}]},
+ gyc:{n:'Guaycurúes',g:'Pueblos guaycurúes',e:'pampa',am:18,m:[240,660],d:'Guerreros y cazadores del Chaco. Hay que ganarse su confianza.',en:['Lucha del Chaco','+2 fuerza, +4 prestigio',subir('fue',2)]},
+ pay:{n:'Payaguás',g:'Pueblo payaguá',e:'rio',am:22,m:[410,540],d:'Los canoeros del río Paraguay.',en:['Remar de pie','+1 fuerza, +1 destreza',L=>{L.fue++;L.des++;}]},
+ tup:{n:'Tupiniquins',g:'Pueblo tupí',e:'selva',am:24,m:[1240,500],d:'Pueblo tupí de la costa. Su lengua es prima de la nuestra.',en:['Navegar en canoa grande','+1 fuerza, +4 prestigio',subir('fue',1)]}};
+const HOGAR=[556,730];
+const lejos=()=>L.donde!=='casa',tr=()=>TR[L.donde],esc=()=>EC[lejos()?tr().e:'casa'];
+const ami=id=>L.am[id]===undefined?TR[id].am:L.am[id];
+const sube=n=>{L.am[L.donde]=Math.max(0,Math.min(100,ami(L.donde)+n));};
+const trato=v=>v>=60?['Amigos','#7fb07a']:v>=25?['Se conocen','#d9a23a']:['Desconfían','#c4553a'];
+Object.assign(ACT,{
+ saludar:{n:'Saludar al jefe',t:6,e:4,d:'+5 amistad, +1 prestigio',run:L=>{sube(5);L.pr+=1;return 'Te sentás frente al jefe y esperás que él hable primero.';}},
+ compartir:{n:'Compartir comida',t:8,e:4,need:L=>L.inv.com>=2,nd:'2 comida',d:'+14 amistad',run:L=>{L.inv.com-=2;L.ham=Math.min(100,L.ham+20);sube(14);return 'Comen todos del mismo fuego.';}},
+ historias:{n:'Escuchar sus historias',t:12,e:6,d:'+6 amistad, +3 prestigio',run:L=>{sube(6);L.pr+=3;return 'Los viejos cuentan de dónde vino su pueblo.';}},
+ trueque:{n:'Hacer trueque',t:8,e:6,need:L=>ami(L.donde)>=20&&(L.inv.pie>=2||L.inv.com>=3),nd:'20 de amistad y 2 pieles o 3 comida',d:'pagan mejor que en casa',run:L=>{const x=L.c==='com'?2:0;if(L.inv.pie>=2){L.inv.pie-=2;L.inv.oro+=4+x;}else{L.inv.com-=3;L.inv.oro+=2+x;}sube(3);L.pr+=1;return 'Cambian cosas que en tu aldea no hay.';}},
+ aprender:{n:'Aprender',t:16,e:14,need:L=>ami(L.donde)>=40&&!L.apr.includes(L.donde),run:L=>{const q=tr().en;q[2](L);L.apr.push(L.donde);sube(4);return 'Aprendés de '+tr().n+': '+q[0].toLowerCase()+'.';}},
+ noche:{n:'Pasar la noche',t:15,e:0,need:L=>ami(L.donde)>=30,nd:'30 de amistad',d:'+50 energía, +10 salud',run:L=>{L.en=Math.min(100,L.en+50);L.sal=Math.min(100,L.sal+10);sube(2);return 'Dormís bajo techo ajeno, tranquilo.';}},
+ alianza:{n:'Unir a los dos pueblos',t:14,e:10,need:L=>ami(L.donde)>=70&&!L.ali.includes(L.donde),d:'+15 prestigio',run:L=>{L.ali.push(L.donde);L.pr+=15;return 'Tu aldea y '+tr().n+' quedan hermanadas por tu palabra.';}}});
+const LIBRES=['comer','descansar','curandero','casarse','saludar','compartir','historias','trueque','aprender','noche','alianza'];
+const SOLO={curar:'pajé',ritual:'pajé'};
+const propio=k=>LIBRES.includes(k)||CH.find(x=>x.id===L.c).acts.includes(k);
+const gasto=k=>ACT[k].e+(propio(k)?0:5);
+// por qué no se puede hacer ahora; vacío si se puede
+function traba(k){const a=ACT[k];
+  if(SOLO[k]&&L.c!=='paj')return 'solo lo hace el '+SOLO[k];
+  if(k==='cabildo'&&!propio(k)&&L.pr<20)return 'pide 20 de prestigio';
+  if(k==='casarse'&&lejos()&&ami(L.donde)<50)return 'pide 50 de amistad';
+  if(k==='aprender'&&L.apr.includes(L.donde))return 'ya lo aprendiste';
+  if(k==='aprender'&&ami(L.donde)<40)return 'pide 40 de amistad';
+  if(k==='alianza'&&L.ali.includes(L.donde))return 'ya están unidos';
+  if(k==='alianza'&&ami(L.donde)<70)return 'pide 70 de amistad';
+  if(a.need&&!a.need(L))return 'pide '+a.nd;
+  if(L.en<gasto(k))return 'pide '+gasto(k)+' de energía';return '';}
+
+// lugares: t = baldosa a la que se camina, u = altura del botoncito sobre ese punto
+const HW=32,HH=16,iso=(E,x,y)=>[E.cx+(x-y)*HW,E.cy+(x+y)*HH],inv=(E,p)=>{const a=(p[0]-E.cx)/HW,b=(p[1]-E.cy)/HH;return [(a+b)/2,(b-a)/2];};
+const LUG={casa:[
+ {id:'hogar',i:'choza',n:'Tu casa',d:'Acá vive tu familia.',t:[4,-2.1],b:[4,-4,70],a:['comer','descansar','casarse']},
+ {id:'cura',i:'vasija',n:'Casa de curación',d:'Huele a hierbas y a humo.',t:[4,2],b:[4,0,80],a:['curandero','curar']},
+ {id:'templo',i:'maraca',n:'Templo',d:'La casa del canto y del rezo.',t:[-2,.2],b:[-4,0,90],a:['ritual']},
+ {id:'barr',i:'lanzas',n:'Barracas',d:'Donde se entrena para defender la aldea.',t:[-2.1,4],b:[-4,4,70],a:['entrenar','patrullar']},
+ {id:'arco',i:'arco',n:'Campo de arqueros',d:'Blancos de paja y buen pulso.',t:[2,4],b:[0,4,60],a:['arco']},
+ {id:'cabildo',i:'plumas',n:'Cabildo',d:'Donde se decide hablando.',t:[0,-2.1],b:[0,-4,98],a:['cabildo']},
+ {id:'plaza',i:'fuego',n:'Plaza',d:'El corazón de la aldea.',t:[.4,.4],b:[0,0,34],a:['comerciar','lucha','banquete','construir']},
+ {id:'chacra',i:'maiz',n:'Chacras',d:'Maíz y mandioca.',q:[300,592],u:44,a:['sembrar','cosechar']},
+ {id:'cant',i:'hacha',n:'Cantera',d:'Piedra buena para herramientas.',q:[186,368],u:62,a:['tallar']},
+ {id:'coto',i:'arco',n:'Coto de caza',d:'Tatú, carpincho, ñandú.',q:[1010,196],u:44,a:['cazar','patrullar']},
+ {id:'rio',i:'barco',n:'Costa del río',d:'El agua baja mansa.',q:[912,580],u:40,a:['pescar']}],
+ visita:[
+ {id:'fuego',i:'fuego',n:'El fuego',d:'Donde se reúne la gente del lugar.',t:[1,1],b:[0,0,34],a:['compartir','historias']},
+ {id:'jefe',i:'plumas',n:'Casa del jefe',d:'Primero se saluda.',t:[-2.5,-.5],b:[-4,-.6,66],a:['saludar','alianza','casarse']},
+ {id:'sabe',i:'libro',n:'Quien enseña',d:'Alguien que sabe hacer algo que vos no.',t:[-.5,-2.5],b:[-.6,-4,70],a:['aprender']},
+ {id:'cama',i:'choza',n:'Casa de visitas',d:'Hay una hamaca libre.',t:[-3,3.4],b:[-4.6,3.4,62],a:['noche','comer']},
+ {id:'cambio',i:'canasto',n:'Trueque',d:'Pieles, comida y cosas de lejos.',t:[3.4,-3],b:[3.4,-4.6,66],a:['trueque']},
+ {id:'salida',i:'huellas',n:'El camino de vuelta',d:'',t:[1,7],u:40,a:[]}]};
+Object.keys(TR).forEach(k=>{const v=TR[k];if(v.p)LUG.casa.push({id:'v_'+k,v:k,i:'choza',n:v.n,d:v.d,q:v.p,u:56,a:[]});});
+const lugares=()=>LUG[lejos()?'visita':'casa'];
+const pie=q=>q.q||iso(esc(),q.t[0],q.t[1]);
+const cartelDe=q=>{if(q.b){const c=iso(esc(),q.b[0],q.b[1]);return [c[0],c[1]-q.b[2]];}const c=pie(q);return [c[0],c[1]-q.u];};
+
+// ---- por dónde se puede caminar ----
+const PASO=10,CALLES=[[[6.3,2],[8.2,2]],[[-6.4,2],[-8.6,1]],[[-8.6,1],[-10.8,6]],[[-2,6.3],[-1.6,12.8]],[[-2,-6.3],[-3.2,-9.4]]];
+const RUTAS=[[[112,430],[100,500],[92,505]],[[96,300],[112,250],[95,200],[70,140]],[[205,345],[130,330],[108,290]],[[265,615],[350,630],[430,668],[490,672]],[[880,220],[960,190],[1050,165],[1090,160]],[[1050,160],[1150,150],[1230,120],[1300,108]],[[200,360],[150,372],[110,440],[95,500]],[[140,372],[112,440]],[[205,345],[300,345],[430,350]],[[100,500],[150,560],[220,600]],[[1110,392],[1190,381],[1250,379],[1300,356],[1322,340]]];
+// copas de los árboles sueltos: el que camina las rodea (centro x, centro y)
+const COPAS=[[160,245],[231,232],[263,280],[340,290],[353,235],[405,280],[475,215],[550,210],[297,340],[248,360],[134,435],[158,440],[250,482],[1000,295],[1038,240],[930,235],[1115,318],[1155,278],[1212,295],[1168,350],[1240,350],[1225,240],[1080,235],[366,680]];
+const dseg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};
+const orilla=y=>8.1+.55*Math.sin(y*.42+.6)+.35*Math.sin(y*.95)+(y<-8?.05*(y+8)*(y+8):0)+.12*Math.max(0,y-6);
+const LOTES=[[0,-4],[-4,0],[-4,-4],[4,-4],[-4,4],[0,4],[4,0],[4,4]],CASAS=[[-4,-.6],[-.6,-4],[-4.6,3.4],[3.4,-4.6]];
+function libreCasa(p){const q=inv(EC.casa,p),x=q[0],y=q[1],r=Math.max(Math.abs(x),Math.abs(y));
+  if(p[0]<12||p[1]<40||p[0]>1385||p[1]>708||x>orilla(y)-.25)return false;
+  if(r<5.95)return !LOTES.some(l=>Math.abs(x-l[0])<1.4&&Math.abs(y-l[1])<1.4);
+  if(r<6.75)return [[-6.3,2],[-2,-6.3],[-2,6.3],[6.3,2]].some(g=>Math.hypot(x-g[0],y-g[1])<.75);
+  if(CALLES.some(c=>dseg(q,c[0],c[1])<.55)||RUTAS.some(c=>c.some((a,i)=>i&&dseg(p,c[i-1],a)<20)))return true;
+  if(Object.keys(TR).some(k=>TR[k].p&&Math.hypot(p[0]-TR[k].p[0],(p[1]-TR[k].p[1])*2)<44))return true;
+  if(Object.keys(TR).some(k=>TR[k].p&&Math.hypot(p[0]-VPOS[k][0],(p[1]-VPOS[k][1])*1.6)<58))return false;
+  if(p[1]<(p[0]>1130?262:p[0]<230?238:228)||p[0]<112||(p[0]<130&&p[1]>520))return false;
+  if(Math.hypot((p[0]-150)/82,(p[1]-330)/44)<1)return false;
+  return !COPAS.some(c=>Math.hypot((p[0]-c[0])/34,(p[1]-c[1])/40)<1);}
+const VPOS={ita:[490,680],ypa:[1335,330],are:[70,520],tob:[1330,110],gua:[60,150]};
+function libreVisita(p,e){const q=inv(EC[e],p),x=q[0],y=q[1],lim={selva:99,pampa:8.6,rio:5.2}[e]+.5*Math.sin(y*.42+.6)+.3*Math.sin(y*.95);
+  if(p[0]<16||p[1]<60||p[0]>984||p[1]>540||x>lim-.3||Math.hypot(x,y)<.55)return false;
+  if(dseg(q,[0,0],[1.2,9.5])<.5)return true;
+  if(e==='selva'&&Math.hypot((p[0]-500)/330,(p[1]-335)/165)>1)return false;
+  if(e!=='selva'&&p[1]<175)return false;
+  if(Math.abs(x+2.1)<.4&&y>-2.7&&y<-1.1)return false;
+  return !CASAS.some((c,k)=>Math.abs(x-c[0])<(k%2?1.6:1.15)&&Math.abs(y-c[1])<(k%2?1.15:1.6));}
+const MASC={};
+function masc(){const k=lejos()?tr().e:'casa';if(!MASC[k]){const E=EC[k],w=E.w/PASO,h=E.h/PASO,m=new Uint8Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=[i*PASO+5,j*PASO+5];m[j*w+i]=(k==='casa'?libreCasa(p):libreVisita(p,k))?1:0;}MASC[k]={w,h,m};}return MASC[k];}
+const celda=(M,p)=>Math.max(0,Math.min(M.h-1,Math.floor(p[1]/PASO)))*M.w+Math.max(0,Math.min(M.w-1,Math.floor(p[0]/PASO)));
+const pt=(M,c)=>[c%M.w*PASO+5,Math.floor(c/M.w)*PASO+5];
+function veo(M,a,b){const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4);for(let i=0;i<=n;i++)if(!M.m[celda(M,[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n])])return false;return true;}
+function camino(a,b){const M=masc(),N=M.w*M.h,A=celda(M,a),de=new Int32Array(N).fill(-1),dist=new Float32Array(N).fill(1e9),cola=[[],[],[]];
+  // de la partida hacia afuera; si el destino no se puede pisar, se va al punto alcanzable más cercano
+  let fr=[A];de[A]=A;dist[A]=0;
+  while(fr.length){const nx=[];fr.forEach(c=>{const x=c%M.w,y=(c/M.w)|0;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){if(!dx&&!dy)continue;const u=x+dx,v=y+dy;if(u<0||v<0||u>=M.w||v>=M.h)continue;const k=v*M.w+u;
+      if(!M.m[k]||(dx&&dy&&(!M.m[y*M.w+u]||!M.m[v*M.w+x])))continue;const d=dist[c]+(dx&&dy?1.414:1);if(d<dist[k]-.01){dist[k]=d;de[k]=c;nx.push(k);}}});fr=nx;}
+  let B=-1,mj=1e9;for(let k=0;k<N;k++)if(de[k]>=0){const p=pt(M,k),d=Math.hypot(p[0]-b[0],p[1]-b[1]);if(d<mj){mj=d;B=k;}}
+  if(B<0)return [];const r=[mj<PASO?b:pt(M,B)];let c=B;while(c!==A){c=de[c];r.unshift(pt(M,c));}
+  if(!M.m[celda(M,r[r.length-1])])r[r.length-1]=pt(M,B);
+  r[0]=a;const s=[];let i=0;while(i<r.length-1){let j=r.length-1;while(j>i+1&&!veo(M,r[i],r[j]))j--;s.push(r[j]);i=j;}return s;}
+
+// ---- pantalla del mundo ----
+const lb=$('lBody'),mu=document.createElement('div');mu.id='lMundo';mu.style.cssText='position:absolute;left:0;right:0;top:44px;bottom:0;overflow:hidden;display:none;background:#1d2a14;touch-action:none';
+mu.innerHTML='<div id="lCam" style="position:absolute;left:0;top:0;will-change:transform"></div>'+
+ '<div id="lEst" class="panel" style="position:absolute;left:58px;top:6px;z-index:4;width:132px;padding:6px 8px;display:flex;flex-direction:column;gap:3px;pointer-events:none"></div>'+
+ '<div id="lMsg" role="status" style="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:5;max-width:520px;padding:5px 14px;background:rgba(32,20,12,.9);border-radius:12px;font-size:13px;font-weight:700;color:#fbf1dc;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none"></div>'+
+ '<div id="lPan" class="panel scroll" style="position:absolute;right:6px;top:58px;z-index:6;width:272px;max-height:278px;overflow:auto;padding:8px;display:none;flex-direction:column;gap:5px"></div>'+
+ '<div id="lFic" class="panel scroll" style="position:absolute;left:6px;top:58px;z-index:6;width:300px;max-height:278px;overflow:auto;padding:10px;display:none;flex-direction:column;gap:6px"></div>'+
+ '<div id="lMapa" style="position:absolute;inset:0;z-index:8;display:none;background:#16202a;overflow:hidden;touch-action:none"></div>';
+lb.after(mu);
+const css=document.createElement('style');css.textContent='#lMundo .cuad{z-index:6}#lMundo .lug{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border-radius:50%;background:rgba(32,20,12,.86);border:2px solid #e8c77a;display:flex;align-items:center;justify-content:center;z-index:19000}'+
+ '#lMundo .lug svg{width:27px;height:27px}#lMundo .lug.vec{border-radius:9px}#lMundo .lug:active{transform:scale(.92)}#lPan h3,#lFic h3,#lMapa h3{margin:0;font:400 19px "Marcellus SC",serif;color:#fbf1dc}#lPan p,#lMapa p{margin:0;font-size:12.5px;line-height:1.3;color:#d9c39a}'+
+ '#lMundo .lact{width:100%}#lEst .lbar{grid-template-columns:18px 1fr;gap:5px;font-size:11px}#lEst .lbar i{height:7px}#lEst svg{width:16px;height:16px;display:block}'+
+ '#lMapa .nod{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border-radius:50%;border:3px solid;background:#20140c;display:flex;align-items:center;justify-content:center}#lMapa .nod svg{width:26px;height:26px}#lMapa .rot{position:absolute;transform:translate(-50%,0);font:400 14px "Marcellus SC",serif;color:#fbf1dc;text-shadow:0 1px 3px #000,0 0 7px #000;white-space:nowrap;pointer-events:none}'+
+ '@keyframes lPul{50%{transform:scale(1.18);opacity:.55}}.lAro{animation:lPul 1.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.lAro{animation:none}}';
+document.head.appendChild(css);
+const cq=(ic,nom,pos,f)=>{const b=document.createElement('button');b.className='cuad panel';b.style.cssText=pos;b.setAttribute('aria-label',nom);b.dataset.ic=ic;b.addEventListener('click',f);mu.insertBefore(b,$('lMapa'));return b;};
+const bFic=cq('persona','Tu personaje','left:6px;top:6px',()=>{ficha=!ficha;pinta();}),bMap=cq('mapa','Viajar por el mapa','right:6px;top:6px',()=>{if(busy){toast('Primero terminá lo que estás haciendo');return;}abreMapa();});
+let yo=null,npc=[],ruta=[],llega=null,sel='',ficha=false,cam={x:0,y:0,libre:false},rf=0,ult=0,msg=0,escAct='',mapaOn=false,elegido='';
+const BASE='assets/vida/',zOf=d=>Math.round(5000+d*100);
+function cuerpo(fila,mio){const e=document.createElement('div');e.style.cssText='position:absolute;left:0;top:0;width:48px;height:56px;will-change:transform;pointer-events:none';
+  e.innerHTML=(mio?'<div class="lAro" style="position:absolute;left:8px;top:35px;width:32px;height:15px;border-radius:50%;border:2.5px solid #ffe08a;box-shadow:0 0 8px #ffe08a"></div>':'')+'<div style="position:absolute;inset:0;transform-origin:24px 42px;transform:scale('+(mio?1.12:1.16)+');background:url('+BASE+(mio?'personajes.webp) 0 '+-fila*56+'px/768px 448px':'gente.webp) 0 '+-fila*56+'px/768px 224px')+'"></div>'+(mio?'<div id="lNom" style="position:absolute;left:50%;top:-18px;transform:translateX(-50%);font:800 11px Alegreya Sans,sans-serif;color:#ffe9b0;text-shadow:0 1px 2px #000,0 0 5px #000;white-space:nowrap"></div><div id="lPro" style="position:absolute;left:4px;top:-5px;width:40px;height:5px;border-radius:3px;background:#20140c;overflow:hidden;display:none"><u style="display:block;height:100%;background:#f6cf7e"></u></div>':'');
+  return {e,s:e.children[mio?1:0],fila,x:0,y:0,dir:0,ph:0,wait:Math.random()*3,ruta:[],v:mio?100:34+Math.random()*16};}
+function arma(){const E=esc(),k=L.donde;if(escAct===k)return;escAct=k;sel='';ruta=[];llega=null;cam.libre=false;const c=$('lCam');c.style.width=E.w+'px';c.style.height=E.h+'px';
+  let h='<img src="'+E.img+'" alt="" draggable="false" style="position:absolute;left:0;top:0;width:'+E.w+'px;height:'+E.h+'px;user-select:none">';
+  const im=(n,x,y,w,hh,ax,ay,z,q)=>'<img src="'+BASE+n+'.webp" alt="" draggable="false" style="position:absolute;left:'+(x-ax*q)+'px;top:'+(y-ay*q)+'px;width:'+w*q+'px;height:'+hh*q+'px;z-index:'+z+';pointer-events:none">';
+  if(k==='casa'){h+=im('muro_fondo',E.cx,E.cy,864,480,432,230,zOf(-49),1)+im('muro_frente',E.cx,E.cy,864,480,432,230,zOf(6.4),1);
+    [['cabildo',0,-4],['templo',-4,0],['universidad',-4,-4],['casa_comunal',4,-4],['barracas',-4,4],['arqueros',0,4],['curacion',4,0],['torre',4,4],['puerto',9.9,2]].forEach(b=>{const p=iso(E,b[1],b[2]);h+=im(b[0],p[0],p[1],256,224,128,144,b[0]==='puerto'?zOf(9.4):zOf(b[1]+b[2]),1);});
+    Object.keys(VPOS).forEach(v=>{h+=im('aldea_vecina',VPOS[v][0],VPOS[v][1],256,224,128,144,zOf(inv(E,VPOS[v]).reduce((a,b)=>a+b)-1.4),.85);});}
+  h+=lugares().map(q=>{const p=cartelDe(q);return '<button class="lug'+(q.v?' vec':'')+'" data-lu="'+q.id+'" aria-label="'+q.n+'" style="left:'+p[0]+'px;top:'+p[1]+'px">'+DIB[q.i]+'</button>';}).join('');
+  c.innerHTML=h;
+  yo=cuerpo(ORO[L.c],1);if(!L.xy||!masc().m[celda(masc(),L.xy)])L.xy=k==='casa'?iso(E,2,-1.6):iso(E,.8,5.2);yo.x=L.xy[0];yo.y=L.xy[1];c.appendChild(yo.e);
+  npc=[];const pl=lugares().filter(q=>!q.v&&q.id!=='salida');for(let i=0;i<(k==='casa'?9:6);i++){const n=cuerpo(i%4),p=pie(pl[i%pl.length]);n.x=p[0]+rnd()*16-8;n.y=p[1]+rnd()*8;if(!masc().m[celda(masc(),[n.x,n.y])]){n.x=p[0];n.y=p[1];}c.appendChild(n.e);npc.push(n);}
+  $('lNom').textContent=L.n;mover(0);}
+function anda(o,dt){if(!o.ruta.length)return false;const t=o.ruta[0],dx=t[0]-o.x,dy=t[1]-o.y,d=Math.hypot(dx,dy),m=o.v*dt*(Math.hypot(dx,dy*2)>0?Math.hypot(dx,dy)/Math.hypot(dx,dy*1.5):1);
+  const gx=dx/HW+dy/HH,gy=dy/HH-dx/HW;o.dir=Math.abs(gx)>Math.abs(gy)?(gx>0?0:2):(gy>0?1:3);o.ph+=dt*8;if(d<=m){o.x=t[0];o.y=t[1];o.ruta.shift();}else{o.x+=dx/d*m;o.y+=dy/d*m;}return true;}
+function planta(o){const q=inv(esc(),[o.x,o.y]),R=SC*(window.devicePixelRatio||1),r=v=>Math.round(v*R)/R;o.e.style.transform='translate('+r(o.x-24)+'px,'+r(o.y-42)+'px)';let z=q[0]+q[1];if(L.donde==='casa'&&(q[0]>6.3||q[1]>6.3))z=Math.max(z,6.6);o.e.style.zIndex=zOf(z);
+  const b=-(o.dir*4+(o.ruta.length?Math.floor(o.ph)%4:0))*48+'px '+-o.fila*56+'px';if(o._b!==b)o.s.style.backgroundPosition=o._b=b;}
+function mover(dt){if(!yo)return;
+  if(yo.ruta.length&&!busy){anda(yo,dt);L.xy=[yo.x,yo.y];if(!yo.ruta.length&&llega){sel=llega;llega=null;ficha=false;pinta();}}
+  npc.forEach(n=>{if(n.ruta.length){anda(n,dt);if(!n.ruta.length)n.wait=2+rnd()*6;}else if((n.wait-=dt)<0){const pl=lugares().filter(q=>!q.v&&q.id!=='salida'),p=pie(pl[Math.floor(rnd()*pl.length)]);n.ruta=camino([n.x,n.y],[p[0]+rnd()*30-15,p[1]+rnd()*14-7]);n.wait=2+rnd()*5;}planta(n);});
+  planta(yo);
+  const E=esc();if(!cam.libre){const tx=yo.x-(sel?300:ficha?560:422),ty=yo.y-190,k=dt?Math.min(1,dt*5):1;cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;}
+  cam.x=Math.max(0,Math.min(E.w-844,cam.x));cam.y=Math.max(0,Math.min(E.h-346,cam.y));$('lCam').style.transform='translate('+-cam.x.toFixed(2)+'px,'+-cam.y.toFixed(2)+'px)';}
+function cuadro(ts){if(!on||!L||mapaOn){rf=0;return;}rf=requestAnimationFrame(cuadro);const dt=Math.min(.05,(ts-(ult||ts))/1000);ult=ts;mover(dt);}
+function anima(){if(!rf){ult=0;rf=requestAnimationFrame(cuadro);}}
+function irA(p,lu){if(busy){toast('Primero terminá lo que estás haciendo');return;}cam.libre=false;sel='';llega=lu||null;yo.ruta=camino([yo.x,yo.y],p);if(!yo.ruta.length&&lu){sel=lu;llega=null;}pinta();}
+(function(){let d=null,mv=false;const c=$('lCam');
+  mu.addEventListener('pointerdown',e=>{if(!e.target.closest('#lCam'))return;d={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};mv=false;});
+  mu.addEventListener('pointermove',e=>{if(!d)return;const dx=(e.clientX-d.x)/SC,dy=(e.clientY-d.y)/SC;if(!mv&&Math.hypot(dx,dy)>9)mv=true;if(mv){cam.libre=true;cam.x=d.cx-dx;cam.y=d.cy-dy;}});
+  addEventListener('pointerup',()=>{d=null;});addEventListener('pointercancel',()=>{d=null;});
+  c.addEventListener('click',e=>{if(mv){mv=false;return;}if(!L)return;const b=e.target.closest('[data-lu]');if(b){const q=lugares().find(x=>x.id===b.dataset.lu);irA(pie(q),q.id);return;}
+    const r=mu.getBoundingClientRect();ficha=false;irA([(e.clientX-r.left)/SC+cam.x,(e.clientY-r.top)/SC+cam.y]);});})();
+
+// ---- lo que se ve alrededor del mundo ----
+const bot=(k)=>{const a=ACT[k],q=traba(k),d=k==='aprender'?tr().en[0]+': '+tr().en[1]:a.d;return '<button class="lact'+(propio(k)&&!LIBRES.includes(k)?' own':'')+'" data-la="'+k+'"'+(busy||q?' disabled':'')+'><b>'+a.n+'</b><small>'+d+(gasto(k)?' · −'+gasto(k)+' energía':'')+(q?' · '+q:'')+'</small></button>';};
+function pinta(){if(!L)return;const ch=CH.find(x=>x.id===L.c),left=span(L)*60-L.play;
+  put($('lTop'),'<span style="color:#c9ab7c">'+(L.viaje?'De viaje':lejos()?tr().n:'Tu aldea')+'</span><span style="color:#c9ab7c">Edad <b style="color:#fbf1dc">'+age(L)+'</b></span><span style="color:#c9ab7c">Le queda <b style="color:'+(left<300?'#e8776f':'#fbf1dc')+'">'+mmss(left)+'</b></span>');
+  const mb=(i,v,c,n)=>'<div class="lbar" role="img" aria-label="'+n+' '+Math.round(v)+'">'+i+'<i><u style="width:'+Math.max(0,Math.min(100,v))+'%;background:'+(v<25?'#e8776f':c)+'"></u></i></div>',sv=p=>'<svg viewBox="0 0 16 16" aria-hidden="true">'+p+'</svg>';
+  put($('lEst'),mb(sv('<path d="M8 14C1 9 1 3 5 3c2 0 3 2 3 2s1-2 3-2c4 0 4 6-3 11z" fill="#c4553a"/>'),L.sal,'#c4553a','Salud')+mb(sv('<path d="M8 1c4 3 4 10 0 14C4 11 4 4 8 1z" fill="#d9b24a"/><path d="M8 4v9M6 7l2 1.500L10 7M6 10l2 1.500 2-1.500" stroke="#7a5a1a" fill="none"/>'),L.ham,'#d9b24a','Saciedad')+mb(sv('<path d="M9 1L3 9h4l-1 6 7-9H9z" fill="#6f9db3"/>'),L.en,'#6f9db3','Energía'));
+  bFic.setAttribute('aria-expanded',ficha);[bFic,bMap].forEach(b=>{if(!b.firstChild)b.innerHTML=DIB[b.dataset.ic];});
+  $('lFic').style.display=ficha?'flex':'none';
+  if(ficha)put($('lFic'),'<div style="display:flex;align-items:center;gap:8px">'+figura(L.c,56)+'<div><h3>'+L.n+'</h3><div style="font-size:12px;font-weight:800;color:#f6cf7e">'+ch.n+' · '+title(L.pr)+' · '+(L.mar?'casado/a':'soltero/a')+(L.kids?' · '+L.kids+(L.kids>1?' hijos':' hijo'):'')+'</div></div></div>'+
+    bar('Salud',L.sal,'#c4553a')+bar('Saciedad',L.ham,'#d9b24a')+bar('Energía',L.en,'#6f9db3')+bar('Prestigio',Math.min(100,L.pr),'#f6cf7e')+
+    '<div style="font-size:12.5px;font-weight:700">Comida '+L.inv.com+' · Pieles '+L.inv.pie+' · Oro '+L.inv.oro+' · Herramientas '+L.inv.her+'</div><div style="font-size:12.5px;font-weight:700;color:#c9ab7c">Fuerza '+L.fue+' · Destreza '+L.des+' · Vida total '+span(L).toFixed(0)+' min</div>'+
+    '<div style="font-size:11px;color:#c9ab7c;line-height:1.3">El hambre, el cansancio y las heridas acortan la vida. Comer, descansar y el curandero la cuidan.</div><div id="lLog" style="border-top:1px solid #6e4a26">'+L.log.slice(0,10).map(t=>'<div>'+t+'</div>').join('')+'</div>');
+  const q=sel&&lugares().find(x=>x.id===sel),P=$('lPan');P.style.display=q?'flex':'none';
+  // si el personaje quedó contra el borde derecho, el menú se abre del otro lado para no taparlo
+  if(q){const der=yo.x-Math.max(0,Math.min(esc().w-844,yo.x-300))>540;P.style.right=der?'auto':'6px';P.style.left=der?'6px':'auto';}
+  if(q){let h='<h3>'+q.n+'</h3><p>'+q.d+'</p>';
+    if(busy)h+='<p style="color:#f6cf7e;font-weight:800">'+ACT[busy.k].n+'… '+(busy.end-L.play)+' s</p>';
+    if(lejos()&&q.id!=='salida'){const v=ami(L.donde),t=trato(v);h+='<p style="font-weight:800">'+tr().g+' · <span style="color:'+t[1]+'">'+t[0]+'</span> · amistad '+v+'</p>';}
+    if(q.v){const v=ami(q.v),t=trato(v);h+='<p style="font-weight:800"><span style="color:'+t[1]+'">'+t[0]+'</span> · amistad '+v+'</p><button class="lact own" data-ent="'+q.v+'"'+(busy?' disabled':'')+'><b>Entrar a la aldea</b><small>Conocer a su gente</small></button>';}
+    if(q.id==='salida')h+=tr().p?'<button class="lact own" data-sal="1"><b>Volver a tu aldea</b><small>Está cerca, se llega caminando</small></button>':'<button class="lact own" data-map="1"><b>Abrir el mapa</b><small>Volver a casa o seguir viaje</small></button>';
+    put(P,h+q.a.filter(k=>k!=='casarse'||!L.mar).map(bot).join(''));}
+  const pr=$('lPro');if(pr){pr.style.display=busy?'block':'none';if(busy)pr.firstChild.style.width=100*(1-(busy.end-L.play)/busy.t)+'%';}
+  if(mapaOn)pintaMapa();}
+$('lPan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!L)return;
+  if(b.dataset.la){const k=b.dataset.la;if(busy||traba(k))return;L.en-=gasto(k);const t=ACT[k].t+(propio(k)?0:4);busy={k,t,end:L.play+t};yo.ruta=[];pinta();return;}
+  if(b.dataset.ent){entra(b.dataset.ent);return;}
+  if(b.dataset.sal){const v=L.donde;L.donde='casa';L.xy=TR[v].p.slice();arma();log('Volvés a tu aldea.');lsave();pinta();return;}
+  if(b.dataset.map)abreMapa();});
+function entra(id){L.donde=id;L.xy=null;arma();const v=ami(id);
+  if(v<25&&rnd()<.4&&L.inv.pie>0){L.inv.pie=Math.floor(L.inv.pie/2);log('En '+tr().n+' desconfían: para dejarte pasar te piden la mitad de las pieles.');}
+  else log(v>=60?'En '+tr().n+' te reciben como a un pariente.':'Llegás a '+tr().n+'. Todos dejan de hacer lo que hacían para mirarte.');
+  if(!L.vis.includes(id)){L.vis.push(id);L.pr+=2;}lsave();pinta();}
+
+// ---- el mapa grande: viajes largos a otros pueblos ----
+const MZ=.603,MM=$('lMapa');let my=0;
+MM.innerHTML='<div id="lMW" style="position:absolute;left:0;top:0;width:844px;height:'+Math.round(1651*MZ)+'px;will-change:transform"><img src="assets/fondos/territorios.jpg" alt="Mapa de la cuenca del Plata" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;user-select:none"><svg id="lMR" viewBox="0 0 1400 1651" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></svg><div id="lMN"></div></div><div id="lMP" class="panel" style="position:absolute;right:6px;top:58px;width:264px;padding:10px;display:none;flex-direction:column;gap:6px"></div>';
+const mx=document.createElement('button');mx.className='cuad panel';mx.style.cssText='right:6px;top:6px;z-index:9;color:#f6cf7e';mx.setAttribute('aria-label','Cerrar el mapa');mx.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';MM.appendChild(mx);mx.addEventListener('click',cierraMapa);
+const enMapa=id=>id==='casa'?HOGAR:TR[id].m||HOGAR;
+const largo=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function costo(id){const d=largo(enMapa(L.donde),enMapa(id));return {t:Math.round((10+d/22)*(L.c==='com'?.7:1)),e:Math.round(6+d/45)};}
+let mq=0;   // hasta dónde se acomodó el mapa
+function abreMapa(){mapaOn=true;elegido='';ficha=false;const p=L.viaje?L.viaje.b:enMapa(L.donde);my=p[1]*MZ-173;MM.style.display='block';pinta();}
+function cierraMapa(){if(L&&L.viaje)return;mapaOn=false;MM.style.display='none';anima();pinta();}
+function pintaMapa(){my=Math.max(0,Math.min(1651*MZ-346,my));$('lMW').style.transform='translateY('+-my+'px)';mx.style.display=L.viaje?'none':'flex';
+  const aca=enMapa(L.donde),v=L.viaje;let p=aca,r='';
+  if(v){const k=Math.min(1,(L.play-v.ini)/(v.fin-v.ini));p=[v.a[0]+(v.b[0]-v.a[0])*k,v.a[1]+(v.b[1]-v.a[1])*k];r='<path d="M'+v.a+' L'+v.b+'" stroke="#20140c" stroke-width="9" stroke-linecap="round" opacity=".6"/><path d="M'+v.a+' L'+v.b+'" stroke="#ffe08a" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"/>';}
+  else if(elegido)r='<path d="M'+aca+' L'+enMapa(elegido)+'" stroke="#20140c" stroke-width="9" stroke-linecap="round" opacity=".6"/><path d="M'+aca+' L'+enMapa(elegido)+'" stroke="#ffe08a" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/>';
+  put($('lMR'),r);
+  const nod=(id,q,n,c,i)=>'<button class="nod" data-nod="'+id+'" aria-label="'+n+'" style="left:'+q[0]*MZ+'px;top:'+q[1]*MZ+'px;border-color:'+c+(elegido===id?';box-shadow:0 0 0 4px #ffe08a':'')+'">'+DIB[i]+'</button><div class="rot" style="left:'+q[0]*MZ+'px;top:'+(q[1]*MZ+21)+'px">'+n+'</div>';
+  put($('lMN'),nod('casa',HOGAR,'Tu aldea','#f6cf7e','choza')+Object.keys(TR).filter(k=>TR[k].m).map(k=>nod(k,TR[k].m,TR[k].n,trato(ami(k))[1],{selva:'choza',pampa:'toldo',rio:'barco'}[TR[k].e])).join(''));
+  let me=$('lMYo');if(!me){me=document.createElement('div');me.id='lMYo';me.innerHTML='<div style="position:absolute;left:-22px;top:-9px;width:44px;height:20px;border-radius:50%;border:3px solid #ffe08a;box-shadow:0 0 10px #ffe08a" class="lAro"></div><div style="position:absolute;left:-24px;top:-42px;width:48px;height:56px;transform-origin:24px 42px;transform:scale(1.35)"></div>';me.style.cssText='position:absolute;left:0;top:0;pointer-events:none;transition:transform 1s linear';$('lMW').appendChild(me);}
+  me.style.transform='translate('+p[0]*MZ+'px,'+(p[1]*MZ+(v?0:-20))+'px)';me.style.transitionDuration=v?'1s':'0s';me.lastChild.style.background='url('+BASE+'personajes.webp) '+-((v?(v.b[0]>v.a[0]?(v.b[1]>v.a[1]?0:3):(v.b[1]>v.a[1]?1:2))*4+L.play%4:0)*48)+'px '+-ORO[L.c]*56+'px/768px 448px';
+  const P=$('lMP');P.style.display='flex';
+  if(v){put(P,'<h3>Camino a '+v.n+'</h3><p style="font-weight:800;color:#f6cf7e">Llegás en '+Math.max(0,v.fin-L.play)+' s</p><p>'+(L.log[0]||'').replace(/^\d+:\d+ · /,'')+'</p>');return;}
+  if(!elegido){put(P,'<h3>¿A dónde vas?</h3><p>Tocá un pueblo para ver quién vive ahí. Cuanto más lejos, más tiempo de tu vida lleva el viaje.</p>');return;}
+  const T=elegido==='casa'?null:TR[elegido],c=costo(elegido),t=T&&trato(ami(elegido));
+  put(P,'<h3>'+(T?T.n:'Tu aldea')+'</h3>'+(T?'<p>'+T.g+'. '+T.d+'</p><p style="font-weight:800"><span style="color:'+t[1]+'">'+t[0]+'</span> · amistad '+ami(elegido)+'</p>':'<p>Tu gente te espera.</p>')+
+    (elegido===L.donde||(elegido==='casa'&&lejos()&&tr().p)?'<p style="color:#f6cf7e;font-weight:800">'+(elegido===L.donde?'Ya estás acá.':'Está al lado: salí por el camino.')+'</p>':'<button class="lact own" data-via="'+elegido+'"'+(L.en<c.e&&elegido!=='casa'?' disabled':'')+'><b>Salir de viaje</b><small>'+c.t+' segundos · −'+c.e+' energía'+(L.en<c.e&&elegido!=='casa'?' · descansá antes':'')+'</small></button>'));}
+MM.addEventListener('click',e=>{if(!L||L.viaje||mq)return;const n=e.target.closest('[data-nod]');if(n){elegido=n.dataset.nod;pinta();return;}
+  const b=e.target.closest('[data-via]');if(!b||b.disabled)return;const id=b.dataset.via,c=costo(id);L.en=Math.max(0,L.en-c.e);L.viaje={a:enMapa(L.donde),b:enMapa(id),id,n:id==='casa'?'tu aldea':TR[id].n,ini:L.play,fin:L.play+c.t,ev:L.play+Math.round(c.t*.5)};log('Salís de viaje.');lsave();pinta();});
+(function(){let d=null;MM.addEventListener('pointerdown',e=>{d={y:e.clientY,m:my};mq=0;});MM.addEventListener('pointermove',e=>{if(!d)return;const k=(e.clientY-d.y)/SC;if(Math.abs(k)>9)mq=1;if(mq){my=d.m-k;pintaMapa();}});addEventListener('pointerup',()=>{d=null;});})();
+function andaViaje(){const v=L.viaje;if(!v)return;
+  if(v.ev&&L.play>=v.ev){v.ev=0;const r=rnd();
+    if(r<.14){hurt(L,12,2);log('Resbalás en un paso de piedras y seguís rengueando (−12 salud).');}
+    else if(r<.34){L.inv.com+=2;log('Encontrás un panal y frutas del monte (+2 comida).');}
+    else if(r<.5){L.inv.pie+=1;log('Cazás un tatú al borde del camino (+1 piel).');}
+    else log(['Cruzás un río con el agua a la cintura.','Una bandada de loros te avisa que cambia el tiempo.','Dormís un rato bajo un árbol grande.','Ves humo a lo lejos: hay gente.'][Math.floor(rnd()*4)]);}
+  if(L.play>=v.fin){L.viaje=null;mapaOn=false;MM.style.display='none';anima();if(v.id==='casa'){L.donde='casa';L.xy=iso(EC.casa,-2,5.4);arma();log('Volvés a casa. Los chicos te vieron primero.');}else entra(v.id);lsave();}}
+function vive(){lb.style.display='none';mu.style.display='block';L.am=L.am||{};L.apr=L.apr||[];L.ali=L.ali||[];L.vis=L.vis||[];L.donde=TR[L.donde]?L.donde:'casa';sel='';ficha=false;escAct='';arma();mapaOn=!!L.viaje;MM.style.display=mapaOn?'block':'none';if(mapaOn)my=L.viaje.b[1]*MZ-173;pinta();}
+function afuera(){lb.style.display='flex';mu.style.display='none';mapaOn=false;}
+const draw=()=>pinta();
+function pick(){stop();afuera();const C=cron();$('lTop').innerHTML='';
   $('lBody').innerHTML='<div class="lcard" style="flex:1"><div style="font-size:13px;color:#c9ab7c">Elegí quién vas a ser. Tenés <b style="color:#fbf1dc">una sola vida</b>: dura entre 30 y 60 minutos de juego según cómo la cuides, y cuando termina no se puede repetir.</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'+
-   CH.map(c=>'<button class="lchar" data-lc="'+c.id+'"><svg width="30" height="38" viewBox="0 0 44 56" aria-hidden="true"><rect x="13" y="22" width="18" height="30" rx="6" fill="'+c.col+'"/><circle cx="22" cy="14" r="9" fill="#a8744a"/></svg><b>'+c.n+'</b><small>'+c.d+'</small></button>').join('')+'</div></div>'+
+   CH.map(c=>'<button class="lchar" data-lc="'+c.id+'">'+figura(c.id,54)+'<b>'+c.n+'</b><small>'+c.d+'</small></button>').join('')+'</div></div>'+
    '<div class="lcard" style="width:230px"><div style="font-size:12px;font-weight:800;color:#f6cf7e;text-transform:uppercase;letter-spacing:.08em">Crónicas de vidas</div><div class="scroll" style="flex:1">'+(C.length?C.map(e=>'<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #3b2616"><b>'+e.n+'</b>, '+e.c.toLowerCase()+'<br><span style="color:#c9ab7c">'+e.age+' años · '+e.ti.toLowerCase()+' · prestigio '+e.pr+'</span></div>').join(''):'<div style="font-size:12px;color:#c9ab7c">Todavía no hay vidas contadas.</div>')+'</div></div>';}
-$('lBody').addEventListener('click',e=>{const c=e.target.closest('[data-lc]');if(c){born(c.dataset.lc);busy=null;draw();start();return;}
-  const b=e.target.closest('[data-la]');if(!b||b.disabled||!L||busy)return;const a=ACT[b.dataset.la];if(L.en<a.e||(a.need&&!a.need(L)))return;L.en-=a.e;busy={k:b.dataset.la,end:L.play+a.t};draw();});
-function openLife(){show('life');L=lload();busy=null;if(L){draw();start();toast('Continúa la vida de '+L.n);}else pick();}
+$('lBody').addEventListener('click',e=>{const c=e.target.closest('[data-lc]');if(c){born(c.dataset.lc);busy=null;vive();start();toast('Tocá el suelo para caminar, o un dibujito para ir a ese lugar');return;}});
+function openLife(){show('life');L=lload();busy=null;if(L){vive();start();toast('Continúa la vida de '+L.n);}else pick();}
 $('bLife').addEventListener('click',openLife);
 $('lBack').addEventListener('click',()=>{if(L)lsave();stop();show('menu');});
 document.addEventListener('visibilitychange',()=>{if(!L)return;if(document.hidden){lsave();stop();}else if(document.getElementById('life').classList.contains('on'))start();});
@@ -1451,6 +1685,13 @@ const DIB=(function(){const k='stroke="#2a170b" stroke-width="1.3" stroke-linejo
  fuego:o('<path d="M16 3c1 5 8 8.500 8 15.500a8 8 0 01-16 0c0-3.500 2-5.500 3.500-8 .5 2 1.200 3 2.500 3.500C13.500 10 14 6 16 3z" fill="#e0682a" '+k+'/><path d="M16 14c.5 3 4 4.500 4 7.800a4 4 0 01-8 0c0-2.300 1.500-3 2-4.800 1 .5 1.500 1 1.500 1z" fill="#f9d36a"/><path d="M6 25l20 4M26 25L6 29" stroke="#2a170b" stroke-width="4" stroke-linecap="round"/><path d="M6 25l20 4M26 25L6 29" stroke="#8a5a30" stroke-width="2.200" stroke-linecap="round"/>'),
  barco:o('<path d="M16 3v19" stroke="#7a5530" stroke-width="2"/><path d="M17 5c6 2 9 7 9.500 14H17z" fill="#f6e7c4" '+k+'/><path d="M15 8c-4 2-7 6-8 11h8z" fill="#ead3a0" '+k+'/><path d="M3 21h26c-1 4.500-4 7-8 7H11c-4 0-7-2.500-8-7z" fill="#94572b" '+k+'/><path d="M16 3l-6 1.700L16 7z" fill="#c4452a"/>'),
  persona:o('<path d="M6 29c0-7 4-11 10-11s10 4 10 11z" fill="#c4452a" '+k+'/><path d="M10.500 19.500l5.500 5 5.500-5" fill="none" stroke="#f6cf7e" stroke-width="1.800"/><path d="M9 12c0-6 3-8.500 7-8.500s7 2.500 7 8.500v4H9z" fill="#2a170b"/><circle cx="16" cy="12.500" r="5.600" fill="#b9794a" '+k+'/><path d="M10 9.800h12" stroke="#f6cf7e" stroke-width="2.200"/><path d="M20.500 9C20 5 22 2.500 24.500 1.500 25 5 23.500 8 20.500 9z" fill="#4f9a78" '+k+'/>'),
+ maraca:o('<path d="M14 18L7 29" stroke="#2a170b" stroke-width="5" stroke-linecap="round"/><path d="M14 18L7 29" stroke="#a9763f" stroke-width="3" stroke-linecap="round"/><ellipse cx="18.500" cy="11" rx="8" ry="9" transform="rotate(30 18.500 11)" fill="#d99a4a" '+k+'/><path d="M11.500 9.500l12 7M14.500 4.500l11 6.500" stroke="#a8321e" stroke-width="2"/><path d="M8 26l-4-1M8.500 27l-1 4" stroke="#4f9a78" stroke-width="2" stroke-linecap="round"/>'),
+ arco:o('<path d="M8 3c14 3 18 13 21 21" fill="none" stroke="#2a170b" stroke-width="5" stroke-linecap="round"/><path d="M8 3c14 3 18 13 21 21" fill="none" stroke="#b07a42" stroke-width="3" stroke-linecap="round"/><path d="M8 3l21 21" stroke="#f3e6c8" stroke-width="1.300"/><path d="M5 27L23 9" stroke="#2a170b" stroke-width="3.600"/><path d="M5 27L23 9" stroke="#d9b07a" stroke-width="2"/><path d="M27 5l-1.500 7-5.500-5.500z" fill="#d6d3c8" '+k+'/><path d="M4 28l1-6 5 5z" fill="#a8321e" '+k+'/>'),
+ maiz:o('<path d="M16 3c5 3 7 9 6 17l-6 6-6-6C9 12 11 6 16 3z" fill="#f0bf3a" '+k+'/><path d="M13 7v15M16 5v19M19 7v15M10.500 11h11M10 15h12M10 19h12" stroke="#b8821e" stroke-width="1.100"/><path d="M16 29C8 28 5 22 6 13c5 3 9 8 10 16z" fill="#5a9a3a" '+k+'/><path d="M16 29c8-1 11-7 10-16-5 3-9 8-10 16z" fill="#6fae46" '+k+'/>'),
+ hacha:o('<path d="M8 29L21 6" stroke="#2a170b" stroke-width="5.400" stroke-linecap="round"/><path d="M8 29L21 6" stroke="#a9763f" stroke-width="3.200" stroke-linecap="round"/><path d="M13 7c5-5 12-4 16 1-2 5-6 8-11 8z" fill="#b9b5a8" '+k+'/><path d="M16 5l5 11M20 4l-3 13" stroke="#f0d9a0" stroke-width="1.800"/>'),
+ canasto:o('<path d="M8 13C8 2 24 2 24 13" fill="none" stroke="#2a170b" stroke-width="4"/><path d="M8 13C8 2 24 2 24 13" fill="none" stroke="#c9964a" stroke-width="2.200"/><path d="M4 13h24l-3 15H7z" fill="#d9a85a" '+k+'/><path d="M5 18h22M6 23h20M10 13l1 15M16 13v15M22 13l-1 15" stroke="#8a5f2a" stroke-width="1.300"/><circle cx="12" cy="12" r="3" fill="#c4452a" '+k+'/><circle cx="19" cy="11.500" r="3.200" fill="#6fae46" '+k+'/>'),
+ huellas:o('<g fill="#e8c77a" '+k+'><path d="M8 17c-3-5-1-9 2-9s5 5 3 9c-1 2-4 2-5 0z"/><ellipse cx="11" cy="22.500" rx="2.500" ry="3"/><path d="M19 11c-3-5-1-9 2-9s5 5 3 9c-1 2-4 2-5 0z"/><ellipse cx="22" cy="16.500" rx="2.500" ry="3"/></g>'),
+ toldo:o('<path d="M6 14v14M26 12v16M16 13v15" stroke="#6a4424" stroke-width="2.400"/><path d="M7 16h18v11H7z" fill="#5a3a1c"/><path d="M2 14L9 6l21 1-3 7z" fill="#dcbf80" '+k+'/><path d="M8.500 7.500l-3 6M13 6.500l-2.500 7M18 6.500l-2 7.500M23 7l-1.500 7" stroke="#9a7a40" stroke-width="1.200"/>'),
  engranaje:o('<path d="M16 7V3M16 29v-4M7 16H3M29 16h-4M9.600 9.600L6.800 6.800M25.200 25.200l-2.800-2.800M9.600 22.400l-2.800 2.800M25.200 6.800l-2.800 2.800" stroke="#2a170b" stroke-width="6.400"/><path d="M16 7.500V4M16 28v-3.500M7.500 16H4M28 16h-3.500M9.900 9.900L7.500 7.500M24.500 24.500l-2.400-2.400M9.900 22.100l-2.400 2.400M24.500 7.500l-2.400 2.400" stroke="#c9b48a" stroke-width="4"/><circle cx="16" cy="16" r="8.500" fill="#c9b48a" '+k+'/><circle cx="16" cy="16" r="3.600" fill="#2a170b"/>')};})();
 
 // ===== Menú principal: cuadritos arriba; cada uno despliega su propio menú =====
@@ -1467,7 +1708,7 @@ const ico=(k,z)=>'<svg aria-hidden="true" width="'+(z||18)+'" height="'+(z||18)+
 const pronto=t=>()=>toast(t+': próximamente');
 const MENU=[
  {c:'barco',n:'Campaña',i:'play',sub:[['Nueva campaña','play',()=>$('bNueva').click(),1],['Continuar','cont',()=>$('bCont').click()]]},
- {c:'persona',n:'One Life',i:'life',d:'Elegí un personaje de la aldea y viví su vida entera, de media hora a una hora.',sub:[['Jugar One Life','life',()=>$('bLife').click(),1]]},
+ {c:'persona',n:'One Life',i:'life',d:'Elegí un personaje y viví su vida entera: caminá por la aldea, salí al campo y viajá a otros pueblos.',sub:[['Jugar One Life','life',()=>$('bLife').click(),1]]},
  {c:'lanzas',n:'Batalla rápida',i:'war',d:'Un combate suelto, sin campaña. Todavía no está listo.',sub:[['Próximamente','war',pronto('Batalla rápida')]]},
  {c:'libro',n:'Crónicas y extras',i:'book',sub:[['Crónicas','book',pronto('Crónicas')],['Galería','img',()=>location.href='../galeria.html'],['Demo anterior','old',()=>location.href='../dos-eras.html']]},
  {c:'engranaje',n:'Ajustes',i:'gear',vol:1,sub:[['Pantalla completa','full',()=>$('bFull').click()],['Cuenta de jugador','user',pronto('Cuentas de jugador')]]}];
@@ -1486,7 +1727,7 @@ document.head.appendChild(css);
 const bar=document.createElement('div');bar.id='mpBar';
 bar.innerHTML=MENU.map((m,k)=>'<button class="mpSq panel" data-m="'+k+'" aria-expanded="false" aria-controls="mpDrop" aria-label="'+m.n+'">'+DIB[m.c]+'</button>').join('');
 const dr=document.createElement('div');dr.id='mpDrop';dr.className='panel';
-const ver=document.createElement('div');ver.textContent='Versión 0.24 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:11px;color:#e6d3ac;text-shadow:0 1px 4px #000';
+const ver=document.createElement('div');ver.textContent='Versión 0.25 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:11px;color:#e6d3ac;text-shadow:0 1px 4px #000';
 menu.append(ver,bar,dr);
 let cur=-1;
 const mark=()=>[...bar.children].forEach((b,k)=>b.setAttribute('aria-expanded',k===cur));
