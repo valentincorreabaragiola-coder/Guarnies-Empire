@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#20140c">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Imperio Guaraní · 0.27</title>
+<title>Imperio Guaraní · 0.27.1</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -96,7 +96,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.27 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.27.1 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -839,13 +839,31 @@ Object.assign(ACT,{
  aprender:{n:'Aprender',t:16,e:14,need:L=>ami(L.donde)>=40&&!L.apr.includes(L.donde),run:L=>{const q=tr().en;q[2](L);L.apr.push(L.donde);sube(4);return 'Aprendés de '+tr().n+': '+q[0].toLowerCase()+'.';}},
  noche:{n:'Pasar la noche',t:15,e:0,need:L=>ami(L.donde)>=30,nd:'30 de amistad',d:'+50 energía, +10 salud',run:L=>{L.en=Math.min(100,L.en+50);L.sal=Math.min(100,L.sal+10);sube(2);return 'Dormís bajo techo ajeno, tranquilo.';}},
  alianza:{n:'Unir a los dos pueblos',t:14,e:10,need:L=>ami(L.donde)>=70&&!L.ali.includes(L.donde),d:'+15 prestigio',run:L=>{L.ali.push(L.donde);L.pr+=15;return 'Tu aldea y '+tr().n+' quedan hermanadas por tu palabra.';}}});
-const LIBRES=['comer','descansar','curandero','casarse','saludar','compartir','historias','trueque','aprender','noche','alianza'];
+// ---- vecinos con nombre y oficio: caminan cerca de su lugar y se les puede hablar ----
+const NOMG={gue:['Jaguarete','Itakuru','Karumbe'],arq:['Jasy','Mainumby','Ysapy'],paj:['Arandu','Arasunu','Kuaray'],art:['Ita','Tapiti','Takuara'],cza:['Mborevi','Taguato','Tatu'],com:['Ygary','Tukã','Pykasu'],agr:['Avati','Poty','Yvyra'],nob:['Morotĩ','Yvytu','Mbyja']};
+const VEC={
+ gue:{en:'barr',a:['entrenar','patrullar'],d:'Cuida la entrada de la aldea.',f:['Dormí con un ojo abierto. Anoche hubo pasos del otro lado del río.','La macana no se aprieta: se acompaña.','Mi padre peleó cuatro veces. Contaba solamente la que perdió.','Si ves humo donde no hay aldea, venís corriendo.']},
+ arq:{en:'arco',a:['arco'],d:'Le acierta a una fruta en movimiento.',f:['Soltá la cuerda cuando dejes de pensar en ella.','Hoy hay viento del sur. Las flechas se van solas.','Una flecha buena lleva tres días. Una mala también.','¿Viste al ñandú de ayer? Yo sí. Él me vio antes.']},
+ paj:{en:'templo',a:['curandero'],d:'Conoce los cantos y las hierbas.',f:['Soñé con agua. Todavía no sé si era buena.','Tomá, masticá esto. Es amargo porque sirve.','Las palabras también curan, pero hay que decirlas despacio.','Cuando cantes, no mires quién te escucha.'],g:L=>{L.sal=Math.min(100,L.sal+6);return ' (+6 salud)';}},
+ art:{en:'cabildo',a:['comerciar'],d:'Siempre tiene las manos con barro o con viruta.',f:['La piedra ya tiene el hacha adentro. Yo saco lo que sobra.','Prestame los ojos: ¿está derecha?','Los de la vela tienen un metal que no se astilla. Quisiera verlo de cerca.','Esta vasija se rajó. Va a servir igual, para semillas.'],g:L=>{if(L.hn.art%3)return '';L.inv.her++;return ' Te regala un hacha chica (+1 herramienta)';}},
+ cza:{en:'coto',a:['cazar'],d:'Vuelve siempre con barro hasta las rodillas.',f:['El carpincho avisa. El yaguareté, no.','Ahí pisó un tatú. Hace nada.','No se caza a la que tiene cría. Eso no se discute.','Fui hasta el estero y volví. No traje nada, pero vi todo.'],g:L=>{if(L.hn.cza%2)return '';L.inv.pie++;return ' Te da un cuero (+1 piel)';}},
+ com:{en:'plaza',a:['comerciar'],d:'Sabe lo que pasa en todas las aldeas.',f:['En Itá sobran vasijas y falta miel. Haceme caso.','Un amigo mío cambió una canoa por un espejo. Todavía se mira.','Con los guaycurúes, primero se come. Después se habla.','Todo tiene precio, menos el fuego. El fuego se presta.']},
+ agr:{en:'chacra',a:['sembrar','cosechar'],d:'Mira el cielo antes que a las personas.',f:['Va a llover. Me lo dice la rodilla.','La mandioca crece callada, como los chicos buenos.','Sembré donde sembraba mi abuela. La tierra se acuerda.','Llevate una mazorca, que caminar da hambre.'],g:L=>{L.inv.com++;return ' (+1 comida)';}},
+ nob:{en:'cabildo',a:['cabildo'],d:'Habla poco en público y mucho en la hamaca.',f:['En la asamblea gana el que escucha último.','Hay quien quiere recibir a los de la vela con regalos, y hay quien no. Los dos tienen miedo.','Tu nombre se está diciendo. Cuidalo.','El cacique no manda: convence. Cuando manda, ya perdió.'],g:L=>{L.pr+=1;return ' (+1 prestigio)';}}};
+// en las aldeas que se visitan reciben el jefe y el pajé del lugar
+const VEV={jefe:{r:'nob',n:'Jefe',en:'jefe',a:['saludar','alianza'],d:'Te mira de arriba abajo antes de hablar.',f:['Sentate. El que viene de lejos primero descansa.','Acá también vimos la vela. ¿Ustedes qué van a hacer?','Tu gente y la mía comieron juntas hace mucho.']},
+ paje:{r:'paj',n:'Pajé',en:'fuego',a:['curandero'],d:'Ya sabía que venías, o eso dice.',f:['Traés polvo de otro camino. Sacudite antes de entrar.','Tu pajé y yo discutimos una vez. Teníamos razón los dos.','Escuchá el monte de acá. Suena distinto.']}};
+let con=null;const vecino=id=>id&&id.startsWith('p_')?npc.find(n=>n.id===id):null;
+const donde=id=>{const v=vecino(id);return v?v.lu:lugares().find(x=>x.id===id);};
+ACT.hablar={n:'Hablar',t:4,e:0,d:'+1 prestigio; cada uno cuenta lo suyo',run:L=>{const v=vecino(con);if(!v)return '';L.hn=L.hn||{};L.ht=L.ht||{};const k=v.k,F=v.q.f;L.hn[k]=(L.hn[k]||0)+1;L.ht[k]=L.play;L.pr+=1;if(lejos())sube(2);return v.nom+': «'+F[(L.hn[k]-1)%F.length]+'»'+(v.q.g?v.q.g(L):'');}};
+const LIBRES=['hablar','comer','descansar','curandero','casarse','saludar','compartir','historias','trueque','aprender','noche','alianza'];
 const SOLO={curar:'pajé',ritual:'pajé'};
 const propio=k=>LIBRES.includes(k)||CH.find(x=>x.id===L.c).acts.includes(k);
 const gasto=k=>ACT[k].e+(propio(k)?0:5);
 // por qué no se puede hacer ahora; vacío si se puede
 function traba(k){const a=ACT[k];
   if(SOLO[k]&&L.c!=='paj')return 'solo lo hace el '+SOLO[k];
+  if(k==='hablar'){const v=vecino(sel);return v&&L.ht&&L.ht[v.k]!==undefined&&L.play-L.ht[v.k]<45?'recién hablaron':'';}
   if(k==='cabildo'&&!propio(k)&&L.pr<20)return 'pide 20 de prestigio';
   if(k==='casarse'&&lejos()&&ami(L.donde)<50)return 'pide 50 de amistad';
   if(k==='aprender'&&L.apr.includes(L.donde))return 'ya lo aprendiste';
@@ -941,28 +959,40 @@ const cq=(ic,nom,pos,f)=>{const b=document.createElement('button');b.className='
 const bFic=cq('persona','Tu personaje','left:6px;top:6px',()=>{ficha=!ficha;pinta();}),bMap=cq('mapa','Viajar por el mapa','right:6px;top:6px',()=>{if(busy){toast('Primero terminá lo que estás haciendo');return;}abreMapa();});
 let yo=null,npc=[],ruta=[],llega=null,sel='',ficha=false,cam={x:0,y:0,libre:false},rf=0,ult=0,msg=0,escAct='',mapaOn=false,elegido='',camT='';
 const BASE='assets/vida/',zOf=d=>Math.round(5000+d*100);
-function cuerpo(fila,mio){const e=document.createElement('div');e.style.cssText='position:absolute;left:0;top:0;width:48px;height:56px;will-change:transform;pointer-events:none';
-  e.innerHTML=(mio?'<div class="lAro" style="position:absolute;left:8px;top:35px;width:32px;height:15px;border-radius:50%;border:2.5px solid #ffe08a;box-shadow:0 0 8px #ffe08a"></div>':'')+'<div style="position:absolute;inset:0;transform-origin:24px 42px;transform:scale('+(mio?1.12:1.16)+');background:url('+BASE+(mio?'personajes.webp) 0 '+-fila*56+'px/768px 448px':'gente.webp) 0 '+-fila*56+'px/768px 224px')+'"></div>'+(mio?'<div id="lNom" style="position:absolute;left:50%;top:-18px;transform:translateX(-50%);font:800 11px Alegreya Sans,sans-serif;color:#ffe9b0;text-shadow:0 1px 2px #000,0 0 5px #000;white-space:nowrap"></div><div id="lPro" style="position:absolute;left:4px;top:-5px;width:40px;height:5px;border-radius:3px;background:#20140c;overflow:hidden;display:none"><u style="display:block;height:100%;background:#f6cf7e"></u></div>':'');
+function cuerpo(fila,mio,ofi){const e=document.createElement('div');e.style.cssText='position:absolute;left:0;top:0;width:48px;height:56px;will-change:transform;pointer-events:none';
+  e.innerHTML=(mio?'<div class="lAro" style="position:absolute;left:8px;top:35px;width:32px;height:15px;border-radius:50%;border:2.5px solid #ffe08a;box-shadow:0 0 8px #ffe08a"></div>':'')+'<div style="position:absolute;inset:0;transform-origin:24px 42px;transform:scale('+(mio?1.12:1.16)+');background:url('+BASE+(mio||ofi?'personajes.webp) 0 '+-fila*56+'px/768px 448px':'gente.webp) 0 '+-fila*56+'px/768px 224px')+'"></div>'+(mio?'<div id="lNom" style="position:absolute;left:50%;top:-18px;transform:translateX(-50%);font:800 11px Alegreya Sans,sans-serif;color:#ffe9b0;text-shadow:0 1px 2px #000,0 0 5px #000;white-space:nowrap"></div><div id="lPro" style="position:absolute;left:4px;top:-5px;width:40px;height:5px;border-radius:3px;background:#20140c;overflow:hidden;display:none"><u style="display:block;height:100%;background:#f6cf7e"></u></div>':ofi?'<div style="position:absolute;left:50%;top:-13px;transform:translateX(-50%);padding:0 6px;border-radius:7px;background:rgba(32,20,12,.82);font:800 11px/15px Alegreya Sans,sans-serif;color:#fbf1dc;white-space:nowrap">'+ofi+'</div>':'');
   return {e,s:e.children[mio?1:0],fila,x:0,y:0,dir:0,ph:0,wait:Math.random()*3,ruta:[],v:mio?100:34+Math.random()*16};}
 function arma(){const E=esc(),k=L.donde;if(escAct===k)return;escAct=k;sel='';ruta=[];llega=null;cam.libre=false;const c=$('lCam');c.style.width=E.w+'px';c.style.height=E.h+'px';
   let h='<img src="'+E.img+'" alt="" draggable="false" style="position:absolute;left:0;top:0;width:'+E.w+'px;height:'+E.h+'px;user-select:none">';
-  const im=(n,x,y,w,hh,ax,ay,z,q)=>'<img src="'+BASE+n+'.webp" alt="" draggable="false" style="position:absolute;left:'+(x-ax*q)+'px;top:'+(y-ay*q)+'px;width:'+w*q+'px;height:'+hh*q+'px;z-index:'+z+';pointer-events:none">';
+  const im=(n,x,y,w,hh,ax,ay,z,q)=>'<img src="'+BASE+n+'.webp" alt="" draggable="false" style="position:absolute;left:'+(x-ax*q)+'px;top:'+(y-ay*q)+'px;width:'+w*q+'px;height:'+hh*q+'px;z-index:'+z+';transition:opacity .25s;pointer-events:none"'+(w===256?' data-ed="'+x+','+y+'"':'')+'>';
   if(k==='casa'){h+=im('muro_fondo',E.cx,E.cy,864,480,432,230,zOf(-49),1)+im('muro_frente',E.cx,E.cy,864,480,432,230,zOf(6.4),1);
     [['cabildo',0,-4],['templo',-4,0],['universidad',-4,-4],['casa_comunal',4,-4],['barracas',-4,4],['arqueros',0,4],['curacion',4,0],['torre',4,4],['puerto',9.9,2]].forEach(b=>{const p=iso(E,b[1],b[2]);h+=im(b[0],p[0],p[1],256,224,128,144,b[0]==='puerto'?zOf(9.4):zOf(b[1]+b[2]),1);});
     Object.keys(VPOS).forEach(v=>{h+=im('aldea_vecina',VPOS[v][0],VPOS[v][1],256,224,128,144,zOf(inv(E,VPOS[v]).reduce((a,b)=>a+b)-1.4),.85);});}
   h+=lugares().map(q=>{const p=cartelDe(q);return '<button class="lug'+(q.v?' vec':'')+'" data-lu="'+q.id+'" aria-label="'+q.n+'" style="left:'+p[0]+'px;top:'+p[1]+'px">'+DIB[q.i]+'</button>';}).join('');
   c.innerHTML=h;
-  yo=cuerpo(ORO[L.c],1);if(!L.xy||!masc().m[celda(masc(),L.xy)])L.xy=k==='casa'?iso(E,2,-1.6):iso(E,.8,5.2);yo.x=L.xy[0];yo.y=L.xy[1];c.appendChild(yo.e);
+  yo=cuerpo(ORO[L.c],1);if(!L.xy||!masc().m[celda(masc(),L.xy)])L.xy=k==='casa'?iso(E,-1.1,-1.5):iso(E,.8,5.2);yo.x=L.xy[0];yo.y=L.xy[1];c.appendChild(yo.e);tapa=[...c.querySelectorAll('img[data-ed]')].map(e=>({e,x:+e.dataset.ed.split(',')[0],y:+e.dataset.ed.split(',')[1],z:+e.style.zIndex,o:1}));
   npc=[];const pl=lugares().filter(q=>!q.v&&q.id!=='salida');for(let i=0;i<(k==='casa'?9:6);i++){const n=cuerpo(i%4),p=pie(pl[i%pl.length]);n.x=p[0]+rnd()*16-8;n.y=p[1]+rnd()*8;if(!masc().m[celda(masc(),[n.x,n.y])]){n.x=p[0];n.y=p[1];}c.appendChild(n.e);npc.push(n);}
+  // vecinos con oficio
+  L.gen=L.gen||{};L.hn=L.hn||{};const O=k==='casa'?Object.keys(VEC).map(q=>[q,VEC[q],q]):Object.keys(VEV).map(q=>[q,VEV[q],VEV[q].r]);
+  O.forEach(([id,q,fi])=>{const ch=CH.find(x=>x.id===fi),ofi=q.n||ch.n;let nom=ofi;if(k==='casa'){if(!L.gen[id])L.gen[id]=NOMG[id][Math.floor(rnd()*3)];nom=L.gen[id];}
+    const n=cuerpo(ORO[fi],0,ofi),p=cerca(pie(lugares().find(z=>z.id===q.en)),26);n.id='p_'+id;n.k=k==='casa'?id:k+'_'+id;n.q=q;n.nom=nom;n.x=p[0];n.y=p[1];n.dir=Math.floor(rnd()*4);
+    n.lu={id:n.id,p:1,n:nom,d:(k==='casa'?ofi+'. ':'')+q.d,a:['hablar'].concat(q.a)};n.e.style.pointerEvents='auto';n.e.dataset.ve=n.id;n.e.setAttribute('role','button');n.e.setAttribute('aria-label',nom+', '+ofi);c.appendChild(n.e);npc.push(n);});
   $('lNom').textContent=L.n;mover(0);}
+let tapa=[];
+// un punto pisable cerca de otro
+function cerca(p,r){for(let i=0;i<14;i++){const a=rnd()*6.28,q=[p[0]+Math.cos(a)*r*(.6+rnd()*.7),p[1]+Math.sin(a)*r*.55*(.6+rnd()*.7)];if(masc().m[celda(masc(),q)])return q;}return p.slice();}
 function anda(o,dt){if(!o.ruta.length)return false;const t=o.ruta[0],dx=t[0]-o.x,dy=t[1]-o.y,d=Math.hypot(dx,dy),m=o.v*dt*(Math.hypot(dx,dy*2)>0?Math.hypot(dx,dy)/Math.hypot(dx,dy*1.5):1);
   const gx=dx/HW+dy/HH,gy=dy/HH-dx/HW;o.dir=Math.abs(gx)>Math.abs(gy)?(gx>0?0:2):(gy>0?1:3);o.ph+=dt*8;if(d<=m){o.x=t[0];o.y=t[1];o.ruta.shift();}else{o.x+=dx/d*m;o.y+=dy/d*m;}return true;}
 function planta(o){const q=inv(esc(),[o.x,o.y]),R=SC*(window.devicePixelRatio||1),r=v=>Math.round(v*R)/R;const t='translate('+r(o.x-24)+'px,'+r(o.y-42)+'px)';if(o._t!==t)o.e.style.transform=o._t=t;let z=q[0]+q[1];if(L.donde==='casa'&&(q[0]>6.3||q[1]>6.3))z=Math.max(z,6.6);z=zOf(z);if(o._z!==z)o.e.style.zIndex=o._z=z;
   const b=-(o.dir*4+(o.ruta.length?Math.floor(o.ph)%4:0))*48+'px '+-o.fila*56+'px';if(o._b!==b)o.s.style.backgroundPosition=o._b=b;}
 function mover(dt){if(!yo)return;
   if(yo.ruta.length&&!busy){anda(yo,dt);L.xy=[yo.x,yo.y];if(!yo.ruta.length&&llega){sel=llega;llega=null;ficha=false;pinta();}}
-  npc.forEach(n=>{if(n.ruta.length){anda(n,dt);if(!n.ruta.length)n.wait=2+rnd()*6;}else if((n.wait-=dt)<0){const pl=lugares().filter(q=>!q.v&&q.id!=='salida'),p=pie(pl[Math.floor(rnd()*pl.length)]);n.ruta=camino([n.x,n.y],[p[0]+rnd()*30-15,p[1]+rnd()*14-7]);n.wait=2+rnd()*5;}planta(n);});
+  npc.forEach(n=>{if(n.id&&(sel===n.id||llega===n.id)){n.ruta=[];n.wait=3;if(sel===n.id){const a=(yo.x-n.x)/HW+(yo.y-n.y)/HH,b=(yo.y-n.y)/HH-(yo.x-n.x)/HW;n.dir=Math.abs(a)>Math.abs(b)?(a>0?0:2):(b>0?1:3);}planta(n);return;}
+    if(n.id&&!n.ruta.length&&(n.wait-=dt)<0){const l=lugares(),q=l.find(z=>z.id===n.q.en);n.ruta=camino([n.x,n.y],cerca(pie(rnd()<.8?q:l.find(z=>z.id===(lejos()?'fuego':'plaza'))),34));n.wait=4+rnd()*8;}
+    if(n.ruta.length){anda(n,dt);if(!n.ruta.length)n.wait=2+rnd()*6;}else if(!n.id&&(n.wait-=dt)<0){const pl=lugares().filter(q=>!q.v&&q.id!=='salida'),p=pie(pl[Math.floor(rnd()*pl.length)]);n.ruta=camino([n.x,n.y],[p[0]+rnd()*30-15,p[1]+rnd()*14-7]);n.wait=2+rnd()*5;}planta(n);});
   planta(yo);
+  // el edificio que tapa a tu personaje se vuelve transparente
+  tapa.forEach(b=>{const o=b.z>yo._z&&Math.abs(yo.x-b.x)<88&&yo.y>b.y-118&&yo.y<b.y+40?.42:1;if(o!==b.o)b.e.style.opacity=b.o=o;});
   const E=esc();if(!cam.libre){const tx=yo.x-(sel?300:ficha?560:422),ty=yo.y-190,k=dt?Math.min(1,dt*5):1;cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;}
   cam.x=Math.max(0,Math.min(E.w-844,cam.x));cam.y=Math.max(0,Math.min(E.h-346,cam.y));const tc='translate('+-cam.x.toFixed(2)+'px,'+-cam.y.toFixed(2)+'px)';if(tc!==camT)$('lCam').style.transform=camT=tc;}
 function cuadro(ts){if(!on||!L||mapaOn){rf=0;return;}rf=requestAnimationFrame(cuadro);const dt=Math.min(.05,(ts-(ult||ts))/1000);ult=ts;mover(dt);}
@@ -972,7 +1002,8 @@ function irA(p,lu){if(busy){toast('Primero terminá lo que estás haciendo');ret
   mu.addEventListener('pointerdown',e=>{if(!e.target.closest('#lCam'))return;d={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};mv=false;});
   mu.addEventListener('pointermove',e=>{if(!d)return;const dx=(e.clientX-d.x)/SC,dy=(e.clientY-d.y)/SC;if(!mv&&Math.hypot(dx,dy)>9)mv=true;if(mv){cam.libre=true;cam.x=d.cx-dx;cam.y=d.cy-dy;}});
   addEventListener('pointerup',()=>{d=null;});addEventListener('pointercancel',()=>{d=null;});
-  c.addEventListener('click',e=>{if(mv){mv=false;return;}if(!L)return;const b=e.target.closest('[data-lu]');if(b){const q=lugares().find(x=>x.id===b.dataset.lu);irA(pie(q),q.id);return;}
+  c.addEventListener('click',e=>{if(mv){mv=false;return;}if(!L)return;const ve=e.target.closest('[data-ve]');if(ve){const n=vecino(ve.dataset.ve);n.ruta=[];if(Math.hypot(n.x-yo.x,(n.y-yo.y)*1.6)<46&&!busy){yo.ruta=[];cam.libre=false;sel=n.id;llega=null;ficha=false;pinta();}else irA(cerca([n.x,n.y],30),n.id);return;}
+    const b=e.target.closest('[data-lu]');if(b){const q=lugares().find(x=>x.id===b.dataset.lu);irA(pie(q),q.id);return;}
     const r=mu.getBoundingClientRect();ficha=false;irA([(e.clientX-r.left)/SC+cam.x,(e.clientY-r.top)/SC+cam.y]);});})();
 
 // ---- lo que se ve alrededor del mundo ----
@@ -987,19 +1018,19 @@ function pinta(){if(!L)return;const ch=CH.find(x=>x.id===L.c),left=span(L)*60-L.
     bar('Salud',L.sal,'#c4553a')+bar('Saciedad',L.ham,'#d9b24a')+bar('Energía',L.en,'#6f9db3')+bar('Prestigio',Math.min(100,L.pr),'#f6cf7e')+
     '<div style="font-size:12.5px;font-weight:700">Comida '+L.inv.com+' · Pieles '+L.inv.pie+' · Oro '+L.inv.oro+' · Herramientas '+L.inv.her+'</div><div style="font-size:12.5px;font-weight:700;color:#c9ab7c">Fuerza '+L.fue+' · Destreza '+L.des+' · Vida total '+span(L).toFixed(0)+' min</div>'+
     '<div style="font-size:11px;color:#c9ab7c;line-height:1.3">El hambre, el cansancio y las heridas acortan la vida. Comer, descansar y el curandero la cuidan.</div><div id="lLog" style="border-top:1px solid #6e4a26">'+L.log.slice(0,10).map(t=>'<div>'+t+'</div>').join('')+'</div>');
-  const q=sel&&lugares().find(x=>x.id===sel),P=$('lPan');P.style.display=q?'flex':'none';
+  const q=sel&&donde(sel),P=$('lPan');P.style.display=q?'flex':'none';
   // si el personaje quedó contra el borde derecho, el menú se abre del otro lado para no taparlo
   if(q){const der=yo.x-Math.max(0,Math.min(esc().w-844,yo.x-300))>540;P.style.right=der?'auto':'6px';P.style.left=der?'6px':'auto';}
   if(q){let h='<h3>'+q.n+'</h3><p>'+q.d+'</p>';
     if(busy)h+='<p style="color:#f6cf7e;font-weight:800">'+ACT[busy.k].n+'… '+(busy.end-L.play)+' s</p>';
-    if(lejos()&&q.id!=='salida'){const v=ami(L.donde),t=trato(v);h+='<p style="font-weight:800">'+tr().g+' · <span style="color:'+t[1]+'">'+t[0]+'</span> · amistad '+v+'</p>';}
+    if(lejos()&&q.id!=='salida'&&!q.p){const v=ami(L.donde),t=trato(v);h+='<p style="font-weight:800">'+tr().g+' · <span style="color:'+t[1]+'">'+t[0]+'</span> · amistad '+v+'</p>';}
     if(q.v){const v=ami(q.v),t=trato(v);h+='<p style="font-weight:800"><span style="color:'+t[1]+'">'+t[0]+'</span> · amistad '+v+'</p><button class="lact own" data-ent="'+q.v+'"'+(busy?' disabled':'')+'><b>Entrar a la aldea</b><small>Conocer a su gente</small></button>';}
     if(q.id==='salida')h+=tr().p?'<button class="lact own" data-sal="1"><b>Volver a tu aldea</b><small>Está cerca, se llega caminando</small></button>':'<button class="lact own" data-map="1"><b>Abrir el mapa</b><small>Volver a casa o seguir viaje</small></button>';
     put(P,h+q.a.filter(k=>k!=='casarse'||!L.mar).map(bot).join(''));}
   const pr=$('lPro');if(pr){pr.style.display=busy?'block':'none';if(busy)pr.firstChild.style.width=100*(1-(busy.end-L.play)/busy.t)+'%';}
   if(mapaOn)pintaMapa();}
 $('lPan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!L)return;
-  if(b.dataset.la){const k=b.dataset.la;if(busy||traba(k))return;L.en-=gasto(k);const t=ACT[k].t+(propio(k)?0:4);busy={k,t,end:L.play+t};yo.ruta=[];pinta();return;}
+  if(b.dataset.la){const k=b.dataset.la;if(busy||traba(k))return;con=sel;L.en-=gasto(k);const t=ACT[k].t+(propio(k)?0:4);busy={k,t,end:L.play+t};yo.ruta=[];pinta();return;}
   if(b.dataset.ent){entra(b.dataset.ent);return;}
   if(b.dataset.sal){const v=L.donde;L.donde='casa';L.xy=TR[v].p.slice();arma();log('Volvés a tu aldea.');lsave();pinta();return;}
   if(b.dataset.map)abreMapa();});
@@ -1050,7 +1081,7 @@ function pick(){stop();afuera();const C=cron();$('lTop').innerHTML='';
   $('lBody').innerHTML='<div class="lcard" style="flex:1"><div style="font-size:13px;color:#c9ab7c">Elegí quién vas a ser. Tenés <b style="color:#fbf1dc">una sola vida</b>: dura entre 30 y 60 minutos de juego según cómo la cuides, y cuando termina no se puede repetir.</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'+
    CH.map(c=>'<button class="lchar" data-lc="'+c.id+'">'+figura(c.id,54)+'<b>'+c.n+'</b><small>'+c.d+'</small></button>').join('')+'</div></div>'+
    '<div class="lcard" style="width:230px"><div style="font-size:12px;font-weight:800;color:#f6cf7e;text-transform:uppercase;letter-spacing:.08em">Crónicas de vidas</div><div class="scroll" style="flex:1">'+(C.length?C.map(e=>'<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #3b2616"><b>'+e.n+'</b>, '+e.c.toLowerCase()+'<br><span style="color:#c9ab7c">'+e.age+' años · '+e.ti.toLowerCase()+' · prestigio '+e.pr+'</span></div>').join(''):'<div style="font-size:12px;color:#c9ab7c">Todavía no hay vidas contadas.</div>')+'</div></div>';}
-$('lBody').addEventListener('click',e=>{const c=e.target.closest('[data-lc]');if(c){born(c.dataset.lc);busy=null;vive();start();toast('Tocá el suelo para caminar, o un dibujito para ir a ese lugar');return;}});
+$('lBody').addEventListener('click',e=>{const c=e.target.closest('[data-lc]');if(c){born(c.dataset.lc);busy=null;vive();start();toast('Tocá el suelo para caminar, un dibujito para ir a ese lugar o a una persona para hablarle');return;}});
 function openLife(){show('life');L=lload();busy=null;if(L){vive();start();toast('Continúa la vida de '+L.n);}else pick();}
 $('bLife').addEventListener('click',openLife);
 $('lBack').addEventListener('click',()=>{if(L)lsave();stop();show('menu');});
@@ -1742,7 +1773,7 @@ document.head.appendChild(css);
 const bar=document.createElement('div');bar.id='mpBar';
 bar.innerHTML=MENU.map((m,k)=>'<button class="mpSq panel" data-m="'+k+'" aria-expanded="false" aria-controls="mpDrop" aria-label="'+m.n+'">'+DIB[m.c]+'</button>').join('');
 const dr=document.createElement('div');dr.id='mpDrop';dr.className='panel';
-const ver=document.createElement('div');ver.textContent='Versión 0.27 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:11px;color:#e6d3ac;text-shadow:0 1px 4px #000';
+const ver=document.createElement('div');ver.textContent='Versión 0.27.1 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:11px;color:#e6d3ac;text-shadow:0 1px 4px #000';
 menu.append(ver,bar,dr);
 let cur=-1;
 const mark=()=>[...bar.children].forEach((b,k)=>b.setAttribute('aria-expanded',k===cur));
