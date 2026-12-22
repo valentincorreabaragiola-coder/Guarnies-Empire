@@ -1,5 +1,5 @@
 // Guarda el juego para que abra sin internet. Cambiá VERSION en cada actualización.
-const VERSION = 'imperio-v020-4';
+const VERSION = 'imperio-v020-5';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './assets/fondos/aldea.jpg', './assets/fondos/aldea-mini.jpg', './assets/fondos/territorios.jpg', './assets/fondos/menu.jpg', './assets/aldea/cabildo.webp', './assets/aldea/templo.webp', './assets/aldea/universidad.webp', './assets/aldea/casa_comunal.webp', './assets/aldea/barracas.webp', './assets/aldea/arqueros.webp', './assets/aldea/curacion.webp', './assets/aldea/torre.webp', './assets/aldea/puerto.webp', './assets/aldea/aldea_vecina.webp', './assets/aldea/muro_fondo.webp', './assets/aldea/muro_frente.webp', './assets/aldea/gente.webp', './assets/historia/velas.jpg', './assets/historia/fuerte.jpg', './assets/musica/tema.mp3', './assets/musica/aldea.mp3'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
