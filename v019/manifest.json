@@ -1,6 +1,6 @@
 {
-  "name": "Imperio Guaraní 0.19 · 3D",
-  "short_name": "Guaraní 3D",
+  "name": "Imperio Guaraní",
+  "short_name": "Imperio Guaraní",
   "description": "Estrategia por turnos: los guaraníes y la llegada de Solís, 1516.",
   "start_url": "./index.html",
   "scope": "./",
