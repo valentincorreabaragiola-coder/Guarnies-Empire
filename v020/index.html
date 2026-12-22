@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#20140c">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Guaraní isométrico · 0.23.1</title>
+<title>Guaraní isométrico · 0.24</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -96,7 +96,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.23.1 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.24 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1440,56 +1440,69 @@ window.openBuilding=enter;
 })();
 
 
-// ===== Menú principal plegable: queda como un ícono; al tocarlo se despliegan primero los menús y después los submenús =====
+// ===== Dibujitos de los botones de menú (originales, sin texto; el nombre se ve al desplegar) =====
+const DIB=(function(){const k='stroke="#2a170b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"',o=b=>'<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">'+b+'</svg>';return {
+ vasija:o('<path d="M11 5h10l-1.6 4.2C25 11.500 27 15.500 26 20c-1 4.800-5 8-10 8S7 24.800 6 20c-1-4.500 1-8.500 6.600-10.800z" fill="#c0683a" '+k+'/><path d="M6 16.500l2.900 3 2.800-3 2.900 3 2.800-3 2.900 3 2.800-3 2.900 3" fill="none" stroke="#fbe6bd" stroke-width="1.700" stroke-linejoin="round"/><path d="M7.200 23.500h17.600" stroke="#5a2412" stroke-width="1.600"/><ellipse cx="16" cy="5.200" rx="5.600" ry="1.800" fill="#5a2412" '+k+'/>'),
+ libro:o('<path d="M16 9c-3-2.500-7-3-12-2.500V25c5-.5 9 0 12 2.500 3-2.500 7-3 12-2.500V6.500C23 6 19 6.500 16 9z" fill="#a8321e" '+k+'/><path d="M16 8.500c-2.700-2-6-2.700-10-2.500v16.500c4-.2 7.300.4 10 2.500 2.700-2.100 6-2.700 10-2.500V6c-4-.2-7.300.5-10 2.500z" fill="#f6e7c4" '+k+'/><path d="M16 8.500V25M8.500 10.500c2 0 3.500.3 5 1M8.500 14.500c2 0 3.500.3 5 1M23.500 10.500c-2 0-3.500.3-5 1M23.500 14.500c-2 0-3.500.3-5 1" fill="none" stroke="#7a5530" stroke-width="1.200"/>'),
+ plumas:o('<path d="M8 21C3 16 3 10 5 6c4 3 6 8 6 14z" fill="#d9b24a" '+k+'/><path d="M24 21c5-5 5-11 3-15-4 3-6 8-6 14z" fill="#d9b24a" '+k+'/><path d="M11.500 20C8.500 13 9.500 7 12 3.500c3 4 4 10 3 16.500z" fill="#c4452a" '+k+'/><path d="M20.500 20c3-7 2-13-.5-16.500-3 4-4 10-3 16.500z" fill="#c4452a" '+k+'/><path d="M16 20c-3-7-2.500-14 0-18 2.500 4 3 11 0 18z" fill="#4f9a78" '+k+'/><path d="M5.500 20.500c6-2.500 15-2.500 21 0l-1 6c-6-2.200-13-2.200-19 0z" fill="#e8c77a" '+k+'/><path d="M9 23.500l2-2 2 2 3-2.200 3 2.200 2-2 2 2" fill="none" stroke="#a8321e" stroke-width="1.400"/>'),
+ lanzas:o('<path d="M7 28L24 7M25 28L8 7" stroke="#2a170b" stroke-width="4" stroke-linecap="round"/><path d="M7 28L24 7M25 28L8 7" stroke="#b07a42" stroke-width="2.200" stroke-linecap="round"/><path d="M27.500 2.500l-1 7-5-3.800zM4.500 2.500l1 7 5-3.800z" fill="#d6d3c8" '+k+'/><circle cx="16" cy="18" r="6.500" fill="#a8321e" '+k+'/><circle cx="16" cy="18" r="2.600" fill="#e8c77a" '+k+'/>'),
+ choza:o('<path d="M6 17h20v10H6z" fill="#a9763f" '+k+'/><path d="M13 27v-5.500a3 3 0 016 0V27z" fill="#2a170b"/><path d="M16 4C10 6 5 12 2.500 18.500c8 2.200 19 2.200 27 0C27 12 22 6 16 4z" fill="#e0ba6a" '+k+'/><path d="M16 5v13M11 8l-3.500 10M21 8l3.500 10M6 13.500c6 1.700 14 1.700 20 0" fill="none" stroke="#8a5f2a" stroke-width="1.200"/>'),
+ mapa:o('<path d="M3 8l8.500-3 9 3L29 5v19l-8.500 3-9-3L3 27z" fill="#e6cf9c" '+k+'/><path d="M11.500 5v19M20.500 8v19" stroke="#a98a52" stroke-width="1.200"/><path d="M5 22c4-5 5-1 8-5s3-6 7-5 4-3 7-4" fill="none" stroke="#3f8aa8" stroke-width="2.200" stroke-linecap="round"/><path d="M22 17l4 4M26 17l-4 4" stroke="#a8321e" stroke-width="2" stroke-linecap="round"/>'),
+ fuego:o('<path d="M16 3c1 5 8 8.500 8 15.500a8 8 0 01-16 0c0-3.500 2-5.500 3.500-8 .5 2 1.200 3 2.500 3.500C13.500 10 14 6 16 3z" fill="#e0682a" '+k+'/><path d="M16 14c.5 3 4 4.500 4 7.800a4 4 0 01-8 0c0-2.300 1.500-3 2-4.800 1 .5 1.500 1 1.500 1z" fill="#f9d36a"/><path d="M6 25l20 4M26 25L6 29" stroke="#2a170b" stroke-width="4" stroke-linecap="round"/><path d="M6 25l20 4M26 25L6 29" stroke="#8a5a30" stroke-width="2.200" stroke-linecap="round"/>'),
+ barco:o('<path d="M16 3v19" stroke="#7a5530" stroke-width="2"/><path d="M17 5c6 2 9 7 9.500 14H17z" fill="#f6e7c4" '+k+'/><path d="M15 8c-4 2-7 6-8 11h8z" fill="#ead3a0" '+k+'/><path d="M3 21h26c-1 4.500-4 7-8 7H11c-4 0-7-2.500-8-7z" fill="#94572b" '+k+'/><path d="M16 3l-6 1.700L16 7z" fill="#c4452a"/>'),
+ persona:o('<path d="M6 29c0-7 4-11 10-11s10 4 10 11z" fill="#c4452a" '+k+'/><path d="M10.500 19.500l5.500 5 5.500-5" fill="none" stroke="#f6cf7e" stroke-width="1.800"/><path d="M9 12c0-6 3-8.500 7-8.500s7 2.500 7 8.500v4H9z" fill="#2a170b"/><circle cx="16" cy="12.500" r="5.600" fill="#b9794a" '+k+'/><path d="M10 9.800h12" stroke="#f6cf7e" stroke-width="2.200"/><path d="M20.500 9C20 5 22 2.500 24.500 1.500 25 5 23.500 8 20.500 9z" fill="#4f9a78" '+k+'/>'),
+ engranaje:o('<path d="M16 7V3M16 29v-4M7 16H3M29 16h-4M9.600 9.600L6.800 6.800M25.200 25.200l-2.800-2.800M9.600 22.400l-2.800 2.800M25.200 6.800l-2.800 2.800" stroke="#2a170b" stroke-width="6.400"/><path d="M16 7.500V4M16 28v-3.500M7.500 16H4M28 16h-3.500M9.900 9.900L7.500 7.500M24.500 24.500l-2.400-2.400M9.900 22.100l-2.400 2.400M24.500 7.500l-2.400 2.400" stroke="#c9b48a" stroke-width="4"/><circle cx="16" cy="16" r="8.500" fill="#c9b48a" '+k+'/><circle cx="16" cy="16" r="3.600" fill="#2a170b"/>')};})();
+
+// ===== Menú principal: cuadritos arriba; cada uno despliega su propio menú =====
 (function(){
 const menu=$('menu'),old=menu.querySelector('.panel'),rounds=$('bFull').parentElement;
 old.style.display='none';rounds.style.display='none';
-const soon=t=>[...old.querySelectorAll('[data-soon]')].find(b=>b.dataset.soon===t);
 const I={play:'<path d="M7 4l12 8-12 8z"/>',cont:'<path d="M4 6h16M4 12h10M4 18h16"/>',life:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c1-5 4-7 7-7s6 2 7 7"/>',
  war:'<path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/>',book:'<path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
  img:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/>',old:'<path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/>',
- full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
-const ico=k=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
+ full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ mus:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'};
+const ico=(k,z)=>'<svg aria-hidden="true" width="'+(z||18)+'" height="'+(z||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
+const pronto=t=>()=>toast(t+': próximamente');
 const MENU=[
- {n:'Campaña',i:'play',red:1,sub:[['Nueva campaña','play',()=>$('bNueva').click()],['Continuar','cont',()=>$('bCont').click()]]},
- {n:'One Life',i:'life',go:()=>$('bLife').click()},
- {n:'Batalla rápida',i:'war',go:()=>soon('Batalla rápida').click()},
- {n:'Crónicas y extras',i:'book',sub:[['Crónicas','book',()=>soon('Crónicas').click()],['Galería','img',()=>location.href='../galeria.html'],['Demo anterior','old',()=>location.href='../dos-eras.html']]},
- {n:'Ajustes',i:'gear',sub:[['Ajustes','gear',()=>soon('Ajustes').click()],['Música: sí / no','gear',()=>$('bMus').click()],['Pantalla completa','full',()=>$('bFull').click()],['Cuenta de jugador','user',()=>soon('Cuentas de jugador').click()]]}];
+ {c:'barco',n:'Campaña',i:'play',sub:[['Nueva campaña','play',()=>$('bNueva').click(),1],['Continuar','cont',()=>$('bCont').click()]]},
+ {c:'persona',n:'One Life',i:'life',d:'Elegí un personaje de la aldea y viví su vida entera, de media hora a una hora.',sub:[['Jugar One Life','life',()=>$('bLife').click(),1]]},
+ {c:'lanzas',n:'Batalla rápida',i:'war',d:'Un combate suelto, sin campaña. Todavía no está listo.',sub:[['Próximamente','war',pronto('Batalla rápida')]]},
+ {c:'libro',n:'Crónicas y extras',i:'book',sub:[['Crónicas','book',pronto('Crónicas')],['Galería','img',()=>location.href='../galeria.html'],['Demo anterior','old',()=>location.href='../dos-eras.html']]},
+ {c:'engranaje',n:'Ajustes',i:'gear',vol:1,sub:[['Pantalla completa','full',()=>$('bFull').click()],['Cuenta de jugador','user',pronto('Cuentas de jugador')]]}];
 const css=document.createElement('style');css.textContent=
- '#mIcon{position:absolute;right:16px;top:16px;z-index:6;width:56px;height:56px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#f6cf7e;font:800 9px "Alegreya Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:transform .25s,opacity .25s}'+
- '#mIcon.hide{transform:scale(.6);opacity:0;pointer-events:none}'+
- '#mDrawer{position:absolute;right:16px;top:16px;z-index:6;width:262px;border-radius:12px;overflow:hidden;transform-origin:top right;transform:scale(.25);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}'+
- '#mDrawer.on{transform:scale(1);opacity:1;pointer-events:auto}'+
- '#mTrack{display:flex;width:200%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}#mTrack.sub{transform:translateX(-50%)}'+
- '#mTrack>div{width:50%;padding:10px;display:flex;flex-direction:column;gap:6px}'+
- '.mItem{height:46px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;font:800 13px "Alegreya Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:left;opacity:0;transform:translateX(26px)}'+
- '.on .mItem{animation:mIn .32s cubic-bezier(.2,.8,.2,1) forwards}.mItem .ch{margin-left:auto;opacity:.8}'+
- '@keyframes mIn{to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#mDrawer,#mTrack,#mIcon{transition:none}.mItem{opacity:1;transform:none}.on .mItem{animation:none}}'+
- '.mHead{display:flex;align-items:center;justify-content:space-between;color:#c9ab7c;font:700 11px "Alegreya Sans",sans-serif;padding:0 2px 2px}.mHead button{width:40px;height:40px;border:1px solid #7a5530;border-radius:8px;background:#20140c;color:#e8c77a;display:flex;align-items:center;justify-content:center}';
+ '#mpBar{position:absolute;right:16px;top:14px;z-index:7;display:flex;gap:6px}'+
+ '.mpSq,.cuad{width:46px;height:46px;padding:0;border-radius:9px;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s}'+
+ '.mpSq:active,.cuad:active{transform:scale(.94)}.mpSq[aria-expanded=true],.cuad[aria-expanded=true]{background:#6e4a26;border-color:#f6cf7e}'+
+ '#mpDrop{position:absolute;right:16px;top:68px;z-index:7;width:294px;padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px;transform-origin:var(--ox,50%) 0;transform:scale(.2);opacity:0;visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .16s,visibility 0s .24s}'+
+ '#mpDrop.on{transform:none;opacity:1;visibility:visible;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .16s}'+
+ '#mpDrop h2{margin:0 2px;font:400 19px "Marcellus SC",serif;color:#fbf1dc}#mpDrop p{margin:0 2px;font-size:13px;line-height:1.35;color:#d9c39a}'+
+ '.mItem{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:8px;font:800 14px "Alegreya Sans",sans-serif;text-align:left}'+
+ '.mVol{background:#3b2616;border:1px solid #7a5530;border-radius:8px;padding:8px 12px 4px}.mVol div{display:flex;justify-content:space-between;align-items:center;font:800 14px "Alegreya Sans",sans-serif;color:#f3e6c8}.mVol output{color:#f6cf7e}'+
+ '.mVol input{display:block;width:100%;height:40px;margin:0;accent-color:#e8c77a;touch-action:none}'+
+ '@media (prefers-reduced-motion:reduce){#mpDrop,#mpDrop.on,.mpSq{transition:none}}';
 document.head.appendChild(css);
-const icon=document.createElement('button');icon.id='mIcon';icon.className='panel';icon.setAttribute('aria-label','Abrir el menú');icon.setAttribute('aria-expanded','false');
-icon.innerHTML='<svg aria-hidden="true" width="26" height="22" viewBox="0 0 30 26"><rect x="3" y="12" width="24" height="12" fill="#f3ead6"/><rect x="3" y="11" width="24" height="2" fill="#b9472c"/><rect x="12.5" y="3" width="5" height="9" fill="#f3ead6"/><path d="M11.8 3.4L15 0.6 18.2 3.4Z" fill="#b9472c"/><g fill="#4a3220"><path d="M6 24v-5a1.5 1.5 0 013 0v5z"/><path d="M11 24v-5a1.5 1.5 0 013 0v5z"/><path d="M16 24v-5a1.5 1.5 0 013 0v5z"/><path d="M21 24v-5a1.5 1.5 0 013 0v5z"/></g></svg>Menú';
-const dr=document.createElement('div');dr.id='mDrawer';dr.className='panel';dr.setAttribute('role','menu');
-dr.innerHTML='<div id="mTrack"><div id="mMain"></div><div id="mSub"></div></div>';
-menu.appendChild(icon);menu.appendChild(dr);
-let cur=null;
-function head(t,back){return '<div class="mHead">'+(back?'<button data-back aria-label="Volver al menú principal">'+'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>':'')+'<span style="flex:1;padding:0 8px;font:400 16px Marcellus SC,serif;color:#fbf1dc;letter-spacing:0">'+t+'</span><button data-close aria-label="Plegar el menú"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';}
-function stagger(box){[...box.querySelectorAll('.mItem')].forEach((b,k)=>b.style.animationDelay=(.06+k*.055)+'s');}
-function main(){$('mMain').innerHTML=head('Imperio Guaraní')+MENU.map((m,k)=>'<button class="mItem '+(m.red?'btn-red':'btn-wood')+'" data-m="'+k+'">'+ico(m.i)+m.n+(m.sub?'<span class="ch">›</span>':'')+'</button>').join('')+
-  '<div style="font-size:11px;color:#c9ab7c;padding:2px 4px 0">Versión 0.23.1 · demo</div>';stagger($('mMain'));}
-function sub(k){cur=k;const m=MENU[k];$('mSub').innerHTML=head(m.n,1)+m.sub.map((s,j)=>'<button class="mItem btn-wood" data-s="'+j+'">'+ico(s[1])+s[0]+'</button>').join('');
-  [...$('mSub').querySelectorAll('.mItem')].forEach(b=>{b.style.animation='none';b.offsetWidth;b.style.animation='';});stagger($('mSub'));$('mTrack').classList.add('sub');}
-function open(){main();$('mTrack').classList.remove('sub');dr.classList.add('on');icon.classList.add('hide');icon.setAttribute('aria-expanded','true');}
-function close(){dr.classList.remove('on');icon.classList.remove('hide');icon.setAttribute('aria-expanded','false');}
-icon.addEventListener('click',open);
-dr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-close')){close();return;}
-  if(b.hasAttribute('data-back')){$('mTrack').classList.remove('sub');main();return;}
-  if(b.dataset.m!==undefined){const m=MENU[+b.dataset.m];if(m.sub)sub(+b.dataset.m);else{close();m.go();}return;}
-  if(b.dataset.s!==undefined){const f=MENU[cur].sub[+b.dataset.s][2];close();f();}});
-menu.addEventListener('pointerdown',e=>{if(dr.classList.contains('on')&&!dr.contains(e.target))close();});
+const bar=document.createElement('div');bar.id='mpBar';
+bar.innerHTML=MENU.map((m,k)=>'<button class="mpSq panel" data-m="'+k+'" aria-expanded="false" aria-controls="mpDrop" aria-label="'+m.n+'">'+DIB[m.c]+'</button>').join('');
+const dr=document.createElement('div');dr.id='mpDrop';dr.className='panel';
+const ver=document.createElement('div');ver.textContent='Versión 0.24 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:11px;color:#e6d3ac;text-shadow:0 1px 4px #000';
+menu.append(ver,bar,dr);
+let cur=-1;
+const mark=()=>[...bar.children].forEach((b,k)=>b.setAttribute('aria-expanded',k===cur));
+function volTxt(){const M=window.musica;$('mVolO').textContent=M.on&&M.vol?M.vol+'%':'Apagada';}
+function open(k){cur=k;const m=MENU[k],M=window.musica;
+  dr.innerHTML='<h2>'+m.n+'</h2>'+(m.d?'<p>'+m.d+'</p>':'')+
+   (m.vol?'<div class="mVol"><div><label for="mVolR">Volumen de la música</label><output id="mVolO" for="mVolR"></output></div><input id="mVolR" type="range" min="0" max="100" step="5" value="'+(M.on?M.vol:0)+'"></div>':'')+
+   m.sub.map((s,j)=>'<button class="mItem '+(s[3]?'btn-red':'btn-wood')+'" data-s="'+j+'">'+ico(s[1])+s[0]+'</button>').join('');
+  if(m.vol){volTxt();$('mVolR').addEventListener('input',e=>{M.set(+e.target.value);volTxt();});}
+  const q=bar.children[k];dr.style.setProperty('--ox',(q.offsetLeft+q.offsetWidth/2)+'px');dr.classList.add('on');mark();}
+function close(){cur=-1;dr.classList.remove('on');mark();}
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.m;k===cur?close():open(k);});
+dr.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const f=MENU[cur].sub[+b.dataset.s][2];
+  if(b.textContent!=='Nueva campaña')close();f();});   // "Nueva campaña" puede pedir un segundo toque: el menú queda abierto
+menu.addEventListener('pointerdown',e=>{if(cur>=0&&!dr.contains(e.target)&&!bar.contains(e.target))close();});
+const _sh=show;show=function(id){close();_sh(id);};
 })();
 
 // ===== Versión 0.20 · Proyección isométrica 2:1 =====
@@ -1772,7 +1785,7 @@ function cierre(){const h=H();h.acto1=1;save();
 // ---- botón en la barra del mapa y avance por turnos ----
 const bh=document.createElement('button');bh.id='bHist';bh.style.cssText='height:36px;padding:0 12px;border:1px solid #e8c77a;border-radius:6px;background:#8a2a1a;color:#fbf1dc;font:800 12px "Alegreya Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap';$('bCorte').after(bh);$('turnTxt').style.whiteSpace='nowrap';$('turnTxt').style.marginLeft='0';$('tensBar').parentNode.style.width='54px';$('resBar').style.gap='10px';
 $('bTurn').textContent='Fin de turno';$('bTurn').style.padding='0 12px';$('bTurn').style.letterSpacing='.02em';$('mBar').style.left='306px';
-function boton(){const h=H();bh.textContent='Historia';bh.setAttribute('aria-label',!h?'Empezar la historia':h.acto1?'Repasar el acto 1':'Seguir la historia');bh.style.background=h&&h.acto1?'#3b2616':'#8a2a1a';}
+function boton(){const h=H();bh.innerHTML=DIB.fuego;bh.setAttribute('aria-label',!h?'Empezar la historia':h.acto1?'Repasar el acto 1':'Seguir la historia');bh.style.background=h&&h.acto1?'#3b2616':'#8a2a1a';}
 bh.addEventListener('click',()=>{if(!H())arrancar();escena();});
 $('bTurn').addEventListener('click',()=>{const h=H();if(!h)return;const k=h.cac.k;
   if(k==='p')S.tension=Math.max(0,S.tension-1);if(k==='c')S.stock.maiz+=4;save();renderTop();
@@ -1790,24 +1803,82 @@ ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disa
 addEventListener('load',()=>setTimeout(()=>{['velas','fuerte'].forEach(k=>new Image().src=IMG[k]);},2500));
 })();
 
+// ===== Menús del juego: cada uno es un botoncito con un dibujo, en su lugar; al tocarlo se despliega =====
+(function(){
+const town=$('town'),city=$('city'),css=document.createElement('style');css.textContent=
+ '.cuad{position:absolute;z-index:4}.gran{position:absolute;z-index:6;padding:8px;display:none;flex-direction:column;gap:5px;max-height:320px;overflow:auto}'+
+ '.gran h3{margin:0 2px 2px;font:400 18px "Marcellus SC",serif;color:#fbf1dc}'+
+ '.gran .op{min-height:46px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 12px;border-radius:7px;text-align:left;font-size:14px;font-weight:800}.gran .op small{font-size:11px;font-weight:700;color:#c9ab7c}'+
+ '.gran .rec{display:flex;align-items:center;gap:8px;padding:5px 8px;background:#3b2616;border-radius:6px;font-size:14px;font-weight:800}.gran .rec span:last-child{margin-left:auto}.gran .rec em{font-style:normal;font-size:12px;color:#9fc27a;margin-left:4px}'+
+ '#town .uihead span{font:400 17px "Marcellus SC",serif;letter-spacing:0;text-transform:none;color:#fbf1dc}#tRes,#tResIcon,#bOpen{display:none!important}'+
+ '#drawer>div:first-child button[id^=tab]{display:none}#drTit{flex:1;padding:0 8px;font:400 18px "Marcellus SC",serif;color:#fbf1dc}'+
+ '#bCorte,#bHist{width:42px;height:38px!important;padding:0!important;display:flex;align-items:center;justify-content:center}';
+document.head.appendChild(css);
+function cuad(en,dib,nom,pos,f){const b=document.createElement('button');b.className='cuad panel';b.style.cssText=pos;b.setAttribute('aria-label',nom);b.setAttribute('aria-expanded','false');b.innerHTML=DIB[dib];b.addEventListener('click',f);en.appendChild(b);return b;}
+// ---- ciudad ----
+let ab='';
+const gran=(id,pos)=>{const d=document.createElement('div');d.id=id;d.className='gran panel';d.style.cssText=pos;town.appendChild(d);return d;};
+const gRec=gran('gRec','left:6px;top:58px;width:230px'),gCul=gran('gCul','left:6px;top:58px;width:240px'),gGob=gran('gGob','left:6px;top:58px;width:240px');
+const Q={res:cuad(town,'vasija','Recursos','left:6px;top:6px',()=>abre('res')),cul:cuad(town,'libro','Cultura','left:58px;top:6px',()=>abre('cul')),gob:cuad(town,'plumas','Gobierno','left:110px;top:6px',()=>abre('gob')),
+ bld:cuad(town,'choza','Edificios','right:6px;top:6px',()=>abre('bld')),uni:cuad(town,'lanzas','Unidades','left:6px;bottom:6px',()=>abre('uni')),mini:cuad(town,'mapa','Mapa','right:6px;bottom:6px',()=>abre('mini'))};
+const P={res:gRec,cul:gCul,gob:gGob,bld:$('tBld'),uni:$('tUni'),mini:$('tMini')};
+$('tBld').style.top='58px';$('tBldBody').style.maxHeight='230px';
+['tUni','tMini'].forEach(i=>{$(i).style.bottom='58px';$(i).style.flexDirection='column';});$('tUniBody').style.padding='0 6px 6px';$('tMiniSvg').style.margin='0 6px 6px';
+const op=(k,n,d)=>'<button class="op btn-wood" data-op="'+k+'">'+n+'<small>'+d+'</small></button>';
+const lugar=i=>S.lv[i]>0?'Entrar · nivel '+S.lv[i]:'Todavía sin construir';
+function llena(){
+  gRec.innerHTML='<h3>Recursos</h3>'+RES.map(r=>'<div class="rec"><span style="width:12px;height:12px;border-radius:3px;background:'+r[2]+';border:1px solid #f3e6c8"></span><span>'+r[1]+'</span><span>'+S.stock[r[0]]+'<em>+'+r[3]+'</em></span></div>').join('');
+  gCul.innerHTML='<h3>Cultura</h3>'+op('fest',atWar()?'Jornadas (en guerra)':'Jornadas','Fiestas y competencias')+op('8','Templo',lugar(8))+op('7','Universidad',lugar(7));
+  gGob.innerHTML='<h3>Gobierno</h3>'+op('cab','Cabildo','Cacique y bancas')+op('vil','Aldeas cercanas','Amistad, enemistad o guerra');}
+const _rp=renderPanels;renderPanels=function(){Object.assign(S.ui,{res:1,bld:1,uni:1,mini:1});_rp();
+  $('tUniCab').style.display='none';$('tUniFest').parentNode.style.display='none';llena();
+  Object.keys(P).forEach(k=>{P[k].style.display=k===ab?'flex':'none';Q[k].setAttribute('aria-expanded',k===ab);});};
+function abre(k){ab=ab===k?'':k;renderPanels();}
+toggleUi=abre;
+[gCul,gGob].forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(!b)return;const k=b.dataset.op;abre(ab);
+  if(k==='fest')openFest();else if(k==='cab')openCab();else if(k==='vil')openVil();else if(S.lv[+k]>0)window.openBuilding(+k);else $('tBldBody').querySelector('[data-go="'+k+'"]').click();}));
+$('tUniBody').addEventListener('click',e=>{if(e.target.closest('#tUniArmy')&&ab)abre(ab);});
+const _top=renderTop;renderTop=function(){_top();llena();};
+const sal=$('bToMap');sal.lastChild.remove();sal.style.padding='0 8px';
+// ---- mapa grande ----
+const dw=$('drawer');dw.style.top='106px';dw.style.bottom='62px';
+const tit=document.createElement('div');tit.id='drTit';$('bFold').before(tit);
+const cEd=cuad(city,'choza','Edificios','left:8px;top:52px',()=>cajon('edif')),cRe=cuad(city,'vasija','Recursos','left:60px;top:52px',()=>cajon('rec'));
+function cajon(t){const era=S.open&&S.tab===t;S.open=!era;S.tab=t;save();renderDrawer();}
+const _rd=renderDrawer;renderDrawer=function(){_rd();tit.textContent=S.tab==='edif'?'Edificios':'Recursos';cEd.setAttribute('aria-expanded',!!S.open&&S.tab==='edif');cRe.setAttribute('aria-expanded',!!S.open&&S.tab==='rec');};
+const mb=$('mBar');mb.style.left='62px';
+const cMa=cuad(city,'mapa','Capas del mapa','left:8px;bottom:8px',()=>capas(mb.style.display==='none'));
+function capas(v){mb.style.display=v?'flex':'none';cMa.setAttribute('aria-expanded',v);}
+capas(false);
+$('bCorte').innerHTML=DIB.plumas;
+// al entrar a cada pantalla los menús arrancan plegados
+const _sh=show;show=function(id){if(id==='city'){S.open=false;renderDrawer();capas(false);}if(id==='town'){ab='';renderPanels();}_sh(id);};
+renderPanels();renderDrawer();
+})();
+
 // ===== Música: tema en el menú y una pieza calma en el resto del juego =====
 // Las dos son originales (se componen en tools/musica/componer.py). El navegador deja sonar recién con el primer toque.
 (function(){
-const MK='imperio-musica',VOL={tema:.17,aldea:.08},A={};let on=true,now='',wish='tema';
+const MK='imperio-musica',VOL={tema:.17,aldea:.08},A={};let on=true,now='',wish='tema',vol=50;
+const VK='imperio-volumen',nivel=n=>Math.min(1,VOL[n]*Math.pow(10,(vol-50)/100));   // 50% es el volumen de fábrica; 100%, diez decibeles más
+try{const v=localStorage.getItem(VK);if(v!==null&&v>=0&&v<=100)vol=+v;}catch(e){}
 try{on=localStorage.getItem(MK)!=='0';}catch(e){}
 const b=document.createElement('button');b.id='bMus';b.className='round';b.style.cssText='position:absolute;left:32px;bottom:20px;z-index:5';$('menu').appendChild(b);
-function face(){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Apagar la música':'Encender la música');
-  b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'+(on?'':'<path d="M3 3l18 18"/>')+'</svg>';}
+function face(){b.setAttribute('aria-pressed',!!(on&&vol));b.setAttribute('aria-label',on&&vol?'Apagar la música':'Encender la música');
+  b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'+(on&&vol?'':'<path d="M3 3l18 18"/>')+'</svg>';}
 face();
+function guardar(v){vol=v;try{localStorage.setItem(VK,v);}catch(e){}}
+window.musica={get on(){return on;},get vol(){return vol;},set(v){guardar(v);if(v&&!on){on=true;try{localStorage.setItem(MK,'1');}catch(e){}}face();
+  const a=A[wish];if(!v||!a){sync();return;}a.then(x=>{if(x.paused){sync();return;}clearInterval(x._f);x.volume=nivel(wish);}).catch(()=>{});}};
 // se baja entera una vez y queda guardada, igual que las imágenes
 function get(n){return A[n]||(A[n]=fetch('assets/musica/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(x=>{const a=new Audio(URL.createObjectURL(x));a.loop=true;a.volume=0;return a;}).catch(e=>{delete A[n];throw e;}));}
 function fade(a,to){clearInterval(a._f);a._f=setInterval(()=>{const d=to-a.volume;if(Math.abs(d)<.012){a.volume=to;clearInterval(a._f);if(!to)a.pause();}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.01));},50);}
-function sync(){const n=on&&!document.hidden?wish:'';
+function sync(){const n=on&&vol&&!document.hidden?wish:'';
   Object.keys(A).forEach(k=>{if(k!==n)A[k].then(a=>{if(!a.paused)fade(a,0);}).catch(()=>{});});
-  if(!n)return;get(n).then(a=>{if(!on||document.hidden||wish!==n)return;return a.play().then(()=>{now=n;fade(a,VOL[n]);});}).catch(()=>{});}   // sin permiso todavía: suena con el próximo toque
-b.addEventListener('click',()=>{on=!on;try{localStorage.setItem(MK,on?'1':'0');}catch(e){}face();sync();toast(on?'Música encendida':'Música apagada');});
+  if(!n)return;get(n).then(a=>{if(!on||!vol||document.hidden||wish!==n)return;return a.play().then(()=>{now=n;fade(a,nivel(n));});}).catch(()=>{});}   // sin permiso todavía: suena con el próximo toque
+b.addEventListener('click',()=>{on=!(on&&vol);if(on&&!vol)guardar(50);try{localStorage.setItem(MK,on?'1':'0');}catch(e){}face();sync();toast(on?'Música encendida':'Música apagada');});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(A).forEach(k=>A[k].then(a=>{clearInterval(a._f);a.pause();}).catch(()=>{}));else sync();});
-document.addEventListener('click',e=>{if(on&&!e.target.closest('#bMus'))get(wish).then(a=>{if(a.paused)sync();}).catch(()=>{});});
+document.addEventListener('click',e=>{if(on&&vol&&!e.target.closest('#bMus'))get(wish).then(a=>{if(a.paused)sync();}).catch(()=>{});});
 const _s=show;show=function(id){_s(id);const w=id==='menu'?'tema':'aldea';if(w!==wish){wish=w;sync();}};
 addEventListener('load',()=>setTimeout(sync,600));
 })();
