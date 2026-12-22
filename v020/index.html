@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#20140c">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Guaraní isométrico · 0.22</title>
+<title>Guaraní isométrico · 0.23</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -96,7 +96,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.22 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.23 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1478,7 +1478,7 @@ let cur=null;
 function head(t,back){return '<div class="mHead">'+(back?'<button data-back aria-label="Volver al menú principal">'+'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>':'')+'<span style="flex:1;padding:0 8px;font:400 16px Marcellus SC,serif;color:#fbf1dc;letter-spacing:0">'+t+'</span><button data-close aria-label="Plegar el menú"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';}
 function stagger(box){[...box.querySelectorAll('.mItem')].forEach((b,k)=>b.style.animationDelay=(.06+k*.055)+'s');}
 function main(){$('mMain').innerHTML=head('Imperio Guaraní')+MENU.map((m,k)=>'<button class="mItem '+(m.red?'btn-red':'btn-wood')+'" data-m="'+k+'">'+ico(m.i)+m.n+(m.sub?'<span class="ch">›</span>':'')+'</button>').join('')+
-  '<div style="font-size:11px;color:#c9ab7c;padding:2px 4px 0">Versión 0.22 · demo</div>';stagger($('mMain'));}
+  '<div style="font-size:11px;color:#c9ab7c;padding:2px 4px 0">Versión 0.23 · demo</div>';stagger($('mMain'));}
 function sub(k){cur=k;const m=MENU[k];$('mSub').innerHTML=head(m.n,1)+m.sub.map((s,j)=>'<button class="mItem btn-wood" data-s="'+j+'">'+ico(s[1])+s[0]+'</button>').join('');
   [...$('mSub').querySelectorAll('.mItem')].forEach(b=>{b.style.animation='none';b.offsetWidth;b.style.animation='';});stagger($('mSub'));$('mTrack').classList.add('sub');}
 function open(){main();$('mTrack').classList.remove('sub');dr.classList.add('on');icon.classList.add('hide');icon.setAttribute('aria-expanded','true');}
@@ -1583,75 +1583,80 @@ villSvg=function(){villInit();return S.vill.map(v=>{const d=V0(v),l=LVL[lvl(v)],
    '<text x="'+d.x+'" y="'+(d.y+(d.y>640?18:44))+'" text-anchor="middle" font-family="Marcellus SC, serif" font-size="14" fill="#fbf1dc" stroke="#1a1209" stroke-width="3" paint-order="stroke">'+d.n+'</text><text x="'+d.x+'" y="'+(d.y+(d.y>640?31:57))+'" text-anchor="middle" font-size="10" font-weight="800" fill="'+l.c+'" stroke="#1a1209" stroke-width="3" paint-order="stroke">'+l.n.toUpperCase()+'</text></g>';}).join('');};
 })();
 // ===== Versión 0.22 · La historia: "El fuego que no se apaga" =====
-// Acto 1, "Las velas" (1516–1535), y la asamblea, que se reúne cada vez que muere un cacique.
+// Acto 1, "Las velas" (1516–1529), y la asamblea, que se reúne cada vez que muere un cacique.
 // Hereda el más apto, no el mayor: la aptitud sale de lo que cada hijo hizo durante el acto.
-// La familia es inventada. Cada escena dice si el hecho está documentado, discutido o inventado para el juego.
+// Moquiracé fue un cacique real de Tapuá (junto a Asunción, 1536) y sus hijas se unieron con capitanes españoles.
+// Donde las fuentes no guardaron un nombre, no se inventa: se dice "su hermano" o "la segunda hija".
+// No encontramos registros de la familia antes de 1536: lo que hacen en este acto es ficción. Cada escena dice si el hecho está documentado, discutido o inventado para el juego.
 (function(){
 const DON={g:['Guerra','#c4553a','defendió'],p:['Palabra','#6f9db3','habló'],c:['Cuidado','#7fb07a','cuidó']};
 window.dote=c=>({g:'entrenamiento 10% más rápido',p:'−1 tensión por turno',c:'+4 maíz por turno'})[c.k]||'';
 const GEN=[
- [{n:'Arasy',s:'la hija que pregunta',k:'p',f:1},{n:'Tatarendy',s:'el hijo que no duerme',k:'g'},{n:'Jeruti',s:'la hija que cura',k:'c',f:1}],
- [{n:'Yvoty',s:'habla con cualquiera',k:'p',f:1},{n:'Taguató',s:'conoce el monte de noche',k:'g'},{n:'Ysapy',s:'nadie come antes que los chicos',k:'c',f:1}]];
+ [{n:'Moquiracé',s:'habla con todos',k:'p'},{n:'Su hermano',m:'su hermano',s:'el que no duerme',k:'g'},{n:'Su hermana',m:'su hermana',s:'la que cura',k:'c',f:1}],
+ [{n:"Yvoty Sa'yju",s:'la flor amarilla',k:'p',f:1},{n:'La segunda hija',m:'la segunda hija',s:'conoce el monte de noche',k:'g',f:1},{n:'La tercera hija',m:'la tercera hija',s:'nadie come antes que los chicos',k:'c',f:1}]];
+const nm=c=>c.m||c.n,alt=c=>('a '+nm(c)).replace(/^a el /,'al ');   // el nombre en medio de una frase
 const IMG={velas:'assets/historia/velas.jpg',fuerte:'assets/historia/fuerte.jpg',aldea:'assets/fondos/menu.jpg',mapa:'assets/fondos/territorios.jpg'};
 // op: [candidato, qué hace, efecto en recursos, tensión, lo que pasa después, lo que la asamblea va a recordar]
 const ESC=[
  {y:1516,g:0,t:'Las velas',l:'Costa del Río de la Plata',im:'velas',v:'doc',
-  x:['Tres casas de madera caminan sobre el agua. Tienen alas blancas. En la aldea nadie sabe cómo llamarlas.','El cacique Arandu mira a sus tres hijos.'],q:'¿A quién manda a mirar de cerca?',
-  op:[[0,'Arasy va a contar cuántos son y a escuchar cómo hablan',{},-2,'Vuelve con las manos vacías y la cabeza llena: son hombres, tienen sed y señalan todo lo que brilla.','fue a escuchar a los que llegaban'],
-      [1,'Tatarendy se esconde en el monte con los arqueros',{maiz:-5},2,'Pasa la noche entre los juncos. Cuenta setenta hombres y aprende dónde dejan los botes.','vigiló las velas toda la noche'],
-      [2,'Jeruti aleja de la costa a los chicos y a los ancianos',{maiz:-10},-1,'Cuando amanece, en la playa solo quedan los que eligieron quedarse.','puso a salvo a los más débiles']],
+  x:['La familia bajó el río en canoas, a comerciar. Una mañana, tres casas de madera caminan sobre el agua. Tienen alas blancas.','El viejo cacique mira a sus tres hijos: Moquiracé, su hermano y su hermana.'],q:'¿A quién manda a mirar de cerca?',
+  op:[[0,'Moquiracé va a contar cuántos son y a escuchar cómo hablan',{},-2,'Vuelve con las manos vacías y la cabeza llena: son hombres, tienen sed y señalan todo lo que brilla.','fue a escuchar a los que llegaban'],
+      [1,'Su hermano se esconde en el monte con los arqueros',{maiz:-5},2,'Pasa la noche entre los juncos. Cuenta setenta hombres y aprende dónde dejan los botes.','vigiló las velas toda la noche'],
+      [2,'Su hermana aleja de la costa a los chicos y a los ancianos',{maiz:-10},-1,'Cuando amanece, en la playa solo quedan los que eligieron quedarse.','puso a salvo a los más débiles']],
   h:'En 1516 Juan Díaz de Solís entró al Río de la Plata con tres barcos y unos setenta hombres.'},
- {y:1516,g:0,t:'La noche de las dos voces',l:'La aldea, junto al fuego',im:'aldea',no:1,v:'dis',
+ {y:1516,g:0,t:'La noche de las dos voces',l:'El campamento, junto al fuego',im:'aldea',no:1,v:'dis',
   x:['El jefe de los barcos bajó a tierra con unos pocos y no volvió. Los barcos se van.','Dos testigos cuentan la pelea. Uno dice que fueron los charrúas. El otro jura que los que atacaron hablaban como nosotros.'],q:'¿Quién habla ante el pueblo?',
-  op:[[0,'Arasy pide que se escuche a los dos',{},-4,'Nadie se va convencido, pero nadie se va enojado. «Hay dos verdades», dice, «y las dos van a volver».','no escondió ninguna de las dos versiones'],
-      [1,'Tatarendy manda preparar las armas',{madera:-10,pieles:-3},4,'Esa noche se tallan lanzas. Si los barcos vuelven, la aldea no va a estar dormida.','armó a la aldea antes que nadie'],
-      [2,'Jeruti entierra a los muertos que trae la marea',{},-2,'No pregunta de qué lado son. Los tapa con tierra y les deja agua.','enterró a los muertos de los dos lados']],
+  op:[[0,'Moquiracé pide que se escuche a los dos',{},-4,'Nadie se va convencido, pero nadie se va enojado. Hay dos verdades, y las dos van a volver.','no escondió ninguna de las dos versiones'],
+      [1,'Su hermano manda preparar las armas',{madera:-10,pieles:-3},4,'Esa noche se tallan lanzas. Si los barcos vuelven, la aldea no va a estar dormida.','armó a la aldea antes que nadie'],
+      [2,'Su hermana entierra a los muertos que trae la marea',{},-2,'No pregunta de qué lado son. Los tapa con tierra y les deja agua.','enterró a los muertos de los dos lados']],
   h:'Solís murió al desembarcar. Las fuentes no coinciden en si lo atacaron charrúas o guaraníes.'},
  {y:1517,g:0,t:'El grumete',l:'Bocas del río Uruguay',im:'velas',v:'doc',
   x:['Quedó uno vivo. Es casi un chico, se llama Francisco y no entiende por qué respira.','Come sentado de espaldas al agua, por si vuelven los barcos.'],q:'¿Quién se hace cargo de él?',
-  op:[[0,'Arasy le enseña nuestra lengua y aprende la suya',{maiz:-8},-2,'Al año, los dos discuten en las dos lenguas. Es la primera persona de la aldea que entiende a los de los barcos.','aprendió la lengua de los otros'],
-      [1,'Tatarendy lo lleva de aldea en aldea, para que lo vean',{pieles:-4,oro:3},1,'Los pueblos vecinos tocan su ropa y le miran los ojos. Todos prometen avisar si ven otra vela.','unió a las aldeas vecinas con un aviso'],
-      [2,'Jeruti lo cura y lo cría como a un hermano',{maiz:-12},-3,'El día que se ríe por primera vez, los chicos dejan de tenerle miedo.','crió como hermano al que no era de acá']],
+  op:[[0,'Moquiracé le enseña nuestra lengua y aprende la suya',{maiz:-8},-2,'Al año, los dos discuten en las dos lenguas. Es la primera persona de la aldea que entiende a los de los barcos.','aprendió la lengua de los otros'],
+      [1,'Su hermano lo lleva de aldea en aldea, para que lo vean',{pieles:-4,oro:3},1,'Los pueblos vecinos tocan su ropa y le miran los ojos. Todos prometen avisar si ven otra vela.','unió a las aldeas vecinas con un aviso'],
+      [2,'Su hermana lo cura y lo cría como a un hermano',{maiz:-12},-3,'El día que se ríe por primera vez, los chicos dejan de tenerle miedo.','crió como hermano al que no era de acá']],
   h:'Francisco del Puerto fue el único sobreviviente del grupo que bajó a tierra. Vivió con los guaraníes y años después fue intérprete de Gaboto.'},
- {y:1519,g:0,t:'La creciente',l:'Chacras de la costa',im:'aldea',v:'inv',
-  x:['El río sube tres días seguidos. Se lleva el maíz maduro y la mitad de la semilla.','Arandu ya no puede caminar hasta la chacra. Habla desde la hamaca.'],q:'¿Quién sale a resolverlo?',
-  op:[[0,'Arasy negocia semilla con las aldeas del norte',{oro:-4,maiz:15},-1,'Vuelve con diez bolsas y con una promesa que algún día habrá que cumplir.','consiguió semilla con su palabra'],
-      [1,'Tatarendy lleva a los jóvenes a cazar río arriba',{pieles:8,maiz:-5},1,'Traen carpincho y tatú para todos. Falta uno: se lo llevó la corriente.','dio de comer con la caza'],
-      [2,'Jeruti junta todo lo que hay y lo reparte igual',{maiz:-15},-4,'Es poco, pero nadie comió más que nadie. El cacique come último.','repartió la comida igual para todos']],
+ {y:1519,g:0,t:'La creciente',l:'Chacras de Tapuá',im:'aldea',v:'inv',
+  x:['El río sube tres días seguidos. Se lleva el maíz maduro y la mitad de la semilla.','El viejo cacique ya no puede caminar hasta la chacra. Habla desde la hamaca.'],q:'¿Quién sale a resolverlo?',
+  op:[[0,'Moquiracé negocia semilla con las aldeas del norte',{oro:-4,maiz:15},-1,'Vuelve con diez bolsas y con una promesa que algún día habrá que cumplir.','consiguió semilla con su palabra'],
+      [1,'Su hermano lleva a los jóvenes a cazar río arriba',{pieles:8,maiz:-5},1,'Traen carpincho y tatú para todos. Falta uno: se lo llevó la corriente.','dio de comer con la caza'],
+      [2,'Su hermana junta todo lo que hay y lo reparte igual',{maiz:-15},-4,'Es poco, pero nadie comió más que nadie. El cacique come último.','repartió la comida igual para todos']],
   h:'Esta creciente es inventada. Las inundaciones del Paraná y el Uruguay son reales y frecuentes.'},
- {as:1,y:1521,muere:'Arandu',edad:'62',x:['Arandu pidió que lo sacaran a la puerta para ver el fuego. Antes de que se hiciera de día, partió al mejor mundo.','No nombró a nadie. «Eso no me toca a mí», había dicho. «Le toca al pueblo».']},
+ {as:1,y:1521,muere:1,x:['El viejo cacique pidió que lo sacaran a la puerta para ver el fuego. Antes de que se hiciera de día, partió al mejor mundo.','No nombró a nadie. «Eso no me toca a mí», había dicho. «Le toca al pueblo».']},
  {y:1524,g:1,t:'El que busca la montaña de plata',l:'Camino del Peabirú',im:'mapa',v:'doc',
-  x:['Llega Aleixo García, un náufrago que ya habla como nosotros. Junta gente para caminar hacia donde se pone el sol: dice que allá hay un rey blanco y una montaña de plata.','{C} mira a sus tres hijos.'],q:'¿Qué contesta la aldea?',
-  op:[[0,'Yvoty le da guías, a cambio de saber todo lo que vean',{maiz:-10,oro:3},-1,'Los guías se van con un encargo: contar los ríos, los pueblos y los días.','cambió guías por conocimiento'],
-      [1,'Taguató se suma con veinte guerreros',{maiz:-20,pieles:-5},2,'Se van cantando. Es la fila más larga que se haya visto salir de la aldea.','caminó hasta donde se pone el sol'],
-      [2,'Ysapy le da comida, pero no gente',{maiz:-15},-1,'«Plata no se come», le dice. García se ríe. Los que se quedaron, también.','no arriesgó a nadie por la plata']],
+  x:['Llega Aleixo García, un náufrago que ya habla como nosotros. Junta gente para caminar hacia donde se pone el sol: dice que allá hay un rey blanco y una montaña de plata.','{C} mira a las tres hijas de la casa.'],q:'¿Qué contesta la aldea?',
+  op:[[0,'Yvoty Sa\'yju le da guías, a cambio de saber todo lo que vean',{maiz:-10,oro:3},-1,'Los guías se van con un encargo: contar los ríos, los pueblos y los días.','cambió guías por conocimiento'],
+      [1,'La segunda hija se suma con veinte guerreros',{maiz:-20,pieles:-5},2,'Se van cantando. Es la fila más larga que se haya visto salir de la aldea.','caminó hasta donde se pone el sol'],
+      [2,'La tercera hija le da comida, pero no gente',{maiz:-15},-1,'«Plata no se come», le dice. García se ríe. Los que se quedaron, también.','no arriesgó a nadie por la plata']],
   h:'Aleixo García, náufrago de la expedición de Solís, cruzó hacia los Andes con una gran comitiva indígena. La fecha exacta no es segura: se suele dar 1524.'},
  {y:1525,g:1,t:'Los que volvieron',l:'Orillas del río Paraguay',im:'aldea',no:1,v:'doc',
   x:['Vuelven pocos. A García lo mataron en una emboscada de los payaguás.','Los que llegan traen plata: vasos, placas, un collar. Pesa poco para lo que costó.'],q:'¿Qué se hace con la plata?',
-  op:[[0,'Yvoty manda las piezas a los pueblos aliados, con la noticia',{oro:2},-3,'Cada pueblo recibe un pedazo y la misma advertencia: detrás de esto van a venir.','avisó a todos lo que se venía'],
-      [1,'Taguató la guarda para comprar hierro',{oro:10},2,'La entierra bajo el piso de las barracas. Solo tres personas saben dónde.','guardó la plata para la defensa'],
-      [2,'Ysapy se la da a las familias de los que no volvieron',{oro:1},-4,'Una madre la tira al río. Nadie le dice nada.','acompañó a las familias de los muertos']],
+  op:[[0,'Yvoty Sa\'yju manda las piezas a los pueblos aliados, con la noticia',{oro:2},-3,'Cada pueblo recibe un pedazo y la misma advertencia: detrás de esto van a venir.','avisó a todos lo que se venía'],
+      [1,'La segunda hija la guarda para comprar hierro',{oro:10},2,'La entierra bajo el piso de las barracas. Solo tres personas saben dónde.','guardó la plata para la defensa'],
+      [2,'La tercera hija se la da a las familias de los que no volvieron',{oro:1},-4,'Una madre la tira al río. Nadie le dice nada.','acompañó a las familias de los muertos']],
   h:'García murió al volver, en una emboscada payaguá. Unos pocos escaparon con piezas de plata, y esa noticia atrajo a otros europeos.'},
  {y:1527,g:1,t:'El fuerte de Gaboto',l:'Donde el Carcarañá entra al Paraná',im:'fuerte',v:'doc',
   x:['Esta vez no están de paso. Cortan árboles, clavan una empalizada y levantan una torre. Lo llaman Sancti Spiritus.','Con ellos viene Francisco, el grumete, ya hombre. Traduce sin mirar a nadie a los ojos.'],q:'¿Cómo se acerca la aldea?',
-  op:[[0,'Yvoty va con Francisco a poner condiciones',{maiz:-10,piedra:8},-2,'Consigue hachas de hierro por maíz y una regla: nadie entra a la aldea con armas.','les puso condiciones a los del fuerte'],
-      [1,'Taguató estudia la empalizada desde el monte',{madera:12},2,'Copia los nudos, las estacas y el foso. También aprende por dónde se rompe.','aprendió cómo se rompe un fuerte'],
-      [2,'Ysapy cura a los enfermos del fuerte',{maiz:-5,oro:3},-3,'Vuelve preocupada: tienen una fiebre que ella no conoce. Quema la ropa antes de entrar a casa.','curó sin preguntar de quién eran']],
+  op:[[0,'Yvoty Sa\'yju va con Francisco a poner condiciones',{maiz:-10,piedra:8},-2,'Consigue hachas de hierro por maíz y una regla: nadie entra a la aldea con armas.','les puso condiciones a los del fuerte'],
+      [1,'La segunda hija estudia la empalizada desde el monte',{madera:12},2,'Copia los nudos, las estacas y el foso. También aprende por dónde se rompe.','aprendió cómo se rompe un fuerte'],
+      [2,'La tercera hija cura a los enfermos del fuerte',{maiz:-5,oro:3},-3,'Vuelve preocupada: tienen una fiebre que ella no conoce. Quema la ropa antes de entrar a casa.','curó sin preguntar de quién eran']],
   h:'En 1527 Sebastián Gaboto levantó el fuerte Sancti Spiritus en la unión del Paraná y el Carcarañá.'},
  {y:1529,g:1,t:'Humo sobre el Carcarañá',l:'Camino al fuerte',im:'fuerte',no:2,v:'doc',
   x:['Se terminó la paciencia. Los pueblos de la zona se juntan para quemar el fuerte.','Esta noche mandan preguntar de qué lado está la aldea.'],q:'¿Quién lleva la respuesta?',
-  op:[[0,'Yvoty avisa a los dos lados y saca a los que se quieran ir',{},-1,'Salen once personas en dos canoas. Algunos la llaman traidora. Los once, no.','salvó gente de los dos lados'],
-      [1,'Taguató va con sus guerreros',{maiz:-10,oro:6},4,'Entran por donde él había marcado. Al amanecer, de la torre quedan cuatro palos negros.','peleó en la toma del fuerte'],
-      [2,'Ysapy cierra la aldea y no deja salir a nadie',{maiz:-5},-2,'Se escucha todo, pero no entra nadie y no falta nadie.','no perdió a nadie esa noche']],
+  op:[[0,'Yvoty Sa\'yju avisa a los dos lados y saca a los que se quieran ir',{},-1,'Salen once personas en dos canoas. Algunos la llaman traidora. Los once, no.','salvó gente de los dos lados'],
+      [1,'La segunda hija va con sus guerreros',{maiz:-10,oro:6},4,'Entran por donde él había marcado. Al amanecer, de la torre quedan cuatro palos negros.','peleó en la toma del fuerte'],
+      [2,'La tercera hija cierra la aldea y no deja salir a nadie',{maiz:-5},-2,'Se escucha todo, pero no entra nadie y no falta nadie.','no perdió a nadie esa noche']],
   h:'El fuerte fue destruido por los pueblos indígenas en 1529, y Gaboto volvió a Europa.'},
- {as:1,y:1535,x:['{C} se sentó junto al fuego como todas las tardes y ya no se levantó. Partió al mejor mundo sin ruido.','Dicen que hay barcos otra vez, y que son muchos más. La aldea necesita un cacique antes de que lleguen.']},
  {fin:1,y:1535}];
 const VER={doc:['Documentado','#7fb07a'],dis:['Discutido','#d9a23a'],inv:['Inventado para el juego','#8fb0c4']};
 const ESPERA=3;   // turnos de juego entre una escena y la siguiente
 
 // ---- estado ----
-function nueva(){return {e:0,cac:{n:'Arandu',k:''},prox:0,ap:[[{},{},{}],[{},{},{}]],hechos:[[[],[],[]],[[],[],[]]],arbol:['Arandu'],gen:0};}
-function H(){return S.hist;}
+function nueva(){return {e:0,v:2,cac:{n:'El viejo cacique',k:''},prox:0,ap:[[{},{},{}],[{},{},{}]],hechos:[[[],[],[]],[[],[],[]]],arbol:['el viejo cacique'],gen:0};}
+// partidas empezadas con los nombres inventados de la 0.22: pasan a los nuevos
+function mudar(h){const N={Arandu:'El viejo cacique',Arasy:'Moquiracé',Tatarendy:'Su hermano',Jeruti:'Su hermana',Yvoty:"Yvoty Sa'yju",'Taguató':'La segunda hija',Ysapy:'La tercera hija'},c=x=>N[x]||x;
+  h.v=2;h.cac.n=c(h.cac.n);h.arbol=h.arbol.map(c).map(x=>/^(El|Su|La) /.test(x)?x.charAt(0).toLowerCase()+x.slice(1):x);(h.fuera||[]).forEach(f=>f.n=c(f.n));if(S.cit)S.cit.forEach(x=>{if(String(x.id).charAt(0)==='h')x.n=c(x.n);});h.e=Math.min(h.e,ESC.length-1);}
+function H(){if(S.hist&&S.hist.v!==2)mudar(S.hist);return S.hist;}
 function arrancar(){S.hist=nueva();if(S.cab&&S.cab.cac){const k=S.cab.cac;S.cab.cac=null;if(S.cab.seats.length<4)S.cab.seats.push(k);}save();}
 const yr=()=>1516+(S.salto||0)+Math.floor((S.turn-1)/4);
 function irA(y){if(yr()<y)S.salto=(S.salto||0)+y-yr();}
@@ -1692,7 +1697,7 @@ function elegir(i){const h=H(),E=ESC[h.e],o=E.op[i],q=o[0],k=el(E.g)[q].k;
   Object.keys(o[2]).forEach(r=>S.stock[r]=Math.max(0,S.stock[r]+o[2][r]));S.tension=Math.max(0,Math.min(100,S.tension+o[3]));
   const a=h.ap[E.g][q];a[k]=(a[k]||0)+2;h.hechos[E.g][q].push(o[5]);h.e++;h.prox=S.turn+ESPERA;save();renderTop();
   const v=VER[E.v];
-  ui.innerHTML=marco(E.im,E.no,E.y,E.l,'<h3>'+E.t+'</h3><p>'+o[4]+'</p><div class="cand"><small style="color:#f6cf7e;font-weight:800">La asamblea va a recordar que '+el(E.g)[q].n+' '+o[5]+'.</small></div><div class="cand"><span class="sello" style="color:'+v[1]+'">'+v[0]+'</span><small style="color:#f3e6c8;font-size:13px">'+E.h+'</small></div>'+
+  ui.innerHTML=marco(E.im,E.no,E.y,E.l,'<h3>'+E.t+'</h3><p>'+o[4]+'</p><div class="cand"><small style="color:#f6cf7e;font-weight:800">La asamblea va a recordar que '+nm(el(E.g)[q])+' '+o[5]+'.</small></div><div class="cand"><span class="sello" style="color:'+v[1]+'">'+v[0]+'</span><small style="color:#f3e6c8;font-size:13px">'+E.h+'</small></div>'+
     '<div style="margin-top:auto;display:flex;flex-direction:column;gap:6px"><button class="ir btn-red" data-h="sigue">Seguir la historia</button><button class="ir btn-wood" data-h="salir">Volver a la aldea por ahora</button></div>');
   abrir();}
 
@@ -1704,9 +1709,9 @@ function animo(){if(S.stock.maiz<60)return ['c','Hubo hambre: pesa más quien cu
 function duelo(o){A=Object.assign({cand:cands3(o),an:animo(),apoyo:-1,voz:null},o);
   ui.innerHTML=marco('aldea',1,yr(),'La casa del cacique','<div class="sello" style="color:#c9ab7c">Murió '+o.n+'</div><h3>El fuego pide otra mano</h3>'+o.x.map(x=>'<p>'+x+'</p>').join('')+'<p>El pueblo se junta en la plaza. No hereda el mayor: hereda quien la gente crea más apto.</p><button class="ir btn-red" data-h="plaza" style="margin-top:auto">Ir a la asamblea</button>');abrir();}
 function cands3(o){const h=H();if(o.gen<2)return GEN[o.gen].map((c,i)=>Object.assign({},c,{ap:Object.assign({[c.k]:1},sum(h.ap[o.gen][i],c.k)),he:h.hechos[o.gen][i]}));
-  // más allá del acto 1: los hijos del último cacique, con lo que hicieron en estos años
-  const N=[['Kuarahy','p'],['Aratirí','g'],['Ka\'aru','c'],['Mborayhu','c'],['Jaguarete','g'],['Ñe\'ẽngatu','p'],['Itá','g'],['Amambay','c'],['Yvytu','p']],b=((o.gen-2)*3)%9;
-  return N.slice(b,b+3).map(x=>{const r=1+Math.floor(Math.random()*4);return {n:x[0]+(o.gen>4?' '+'II III IV V VI'.split(' ')[Math.min(4,Math.floor((o.gen-2)/3)-1)]:''),k:x[1],s:'de la casa de '+o.n,ap:{[x[1]]:1+r},he:r>2?['se ganó el respeto de la aldea']:[]};});}
+  // más allá de lo documentado: sin nombres inventados
+  const N=[['El mayor de la casa','g'],['La del medio','p'],['La menor de la casa','c']];
+  return N.map(x=>{const q=1+Math.floor(Math.random()*4);return {n:x[0],m:x[0].charAt(0).toLowerCase()+x[0].slice(1),k:x[1],s:'de la familia de Moquiracé',ap:{[x[1]]:1+q},he:q>2?['se ganó el respeto de la aldea']:[]};});}
 function sum(a,k){const r=Object.assign({},a);r[k]=(r[k]||0)+1;return r;}
 const LUG=[[92,214],[235,128],[378,214]];
 function puntos(i,j){const c=(j%5)-2,f=Math.floor(j/5);return i===1?[LUG[1][0]-24+c*25+(f%2)*10,LUG[1][1]+6-f*15]:[LUG[i][0]-24+c*24+(f%2)*10,LUG[i][1]+22+f*16];}
@@ -1738,7 +1743,7 @@ function votar(){const R=votos();A.R=R;const cu=[0,0,0],lista=[];R.det.forEach((
   GRUPO.forEach((G,gi)=>A.tm=setTimeout(()=>{if(!A||A.R!==R||!$('asG'))return;
     lista.forEach((l,j)=>{if(l[1]!==gi)return;const v=$('asG').querySelector('[data-id=v'+j+']'),q=puntos(l[0],cu[l[0]]++),d=q[0]>A.pv[j][0]?0:2;
       v.style.setProperty('--a',(-d*192)+'px');v.style.setProperty('--b',(-d*192-192)+'px');v.style.backgroundPositionX=(-d*192)+'px';v.classList.add('anda');v.style.zIndex=Math.round(q[1]-34);v.style.transform='translate('+q[0]+'px,'+(q[1]-34)+'px)';setTimeout(()=>v.classList.remove('anda'),1500*lento);});
-    nombres(cu);$('asD').insertAdjacentHTML('beforeend','<div class="cand"><small style="color:#f3e6c8;font-size:13px"><b style="font:800 13px Alegreya Sans,sans-serif">'+G[0]+'</b> · '+R.det[gi].map((n,i)=>n?n+' con '+A.cand[i].n:'').filter(Boolean).join(', ')+'</small></div>');
+    nombres(cu);$('asD').insertAdjacentHTML('beforeend','<div class="cand"><small style="color:#f3e6c8;font-size:13px"><b style="font:800 13px Alegreya Sans,sans-serif">'+G[0]+'</b> · '+R.det[gi].map((n,i)=>n?n+' con '+nm(A.cand[i]):'').filter(Boolean).join(', ')+'</small></div>');
     if(gi===4)setTimeout(()=>{if(A&&A.R===R)resultado(R.g,false);},1700*lento);
   },lento*(250+gi*1150)));}
 function destino(c,i,g){const ap=(c.ap.g||0)+(c.ap.p||0)+(c.ap.c||0);if(ap>=5)return [c.n+' no lo acepta y se va con los suyos. Puede volver como rival.',4,'rival'];if(ap>=3)return [c.n+' se queda: aspira a una banca en el cabildo.',0,'cabildo'];return [c.n+' se va a vivir a una aldea vecina.',1,'aldea'];}
@@ -1747,10 +1752,10 @@ function resultado(g,forz){const c=A.cand[g],R=A.R,h=H();A.g=g;A.forz=forz;
   const v=$('asG').querySelector('[data-id=c'+g+']');if(v){v.style.transform='translate(211px,150px)';v.style.zIndex=150;}nombres(R.V);
   $('asH').innerHTML='<div class="sello" style="color:#c9ab7c">'+(forz?'Elección forzada':'Eligió el pueblo')+'</div><h3>'+c.n+' recibe la brasa</h3><p>'+(forz?'Impusiste tu voluntad. Algunos se levantan y se van antes de que termine.':R.des?'Hubo empate. Decidieron los ancianos.':'Con '+R.V[g]+' de 20 voces.')+'</p><div class="cand gana"><small style="color:#f6cf7e;font-weight:800">Mientras sea cacique: '+window.dote(c)+'.</small></div>'+
     A.des.filter(Boolean).map(d=>'<p style="font-size:14px">'+d[0]+'</p>').join('')+
-    '<div style="margin-top:auto;display:flex;flex-direction:column;gap:6px"><button class="ir btn-red" data-h="brasa">Entregar el fuego</button>'+(forz?'':A.cand.map((x,i)=>i!==g&&A.apoyo===i?'<button class="ir btn-wood" data-fz="'+i+'">Imponer a '+x.n+' (+12 tensión)</button>':'').join(''))+'</div>';
+    '<div style="margin-top:auto;display:flex;flex-direction:column;gap:6px"><button class="ir btn-red" data-h="brasa">Entregar el fuego</button>'+(forz?'':A.cand.map((x,i)=>i!==g&&A.apoyo===i?'<button class="ir btn-wood" data-fz="'+i+'">Imponer '+alt(x)+' (+12 tensión)</button>':'').join(''))+'</div>';
   const h3=$('asH').querySelector('h3');h3.tabIndex=-1;h3.style.outline='none';h3.focus({preventScroll:true});}
 function brasa(){const h=H(),c=A.cand[A.g];
-  h.cac={n:c.n,k:c.k,desde:yr(),muere:yr()+24+Math.floor(Math.random()*14)};h.arbol.push(c.n);h.gen++;
+  h.cac={n:c.n,k:c.k,desde:yr(),muere:Math.max(1545,yr()+24+Math.floor(Math.random()*14))};h.arbol.push(nm(c));h.gen++;
   if(A.forz)S.tension+=12;h.fuera=h.fuera||[];
   A.des.forEach((d,i)=>{if(!d)return;S.tension+=d[1];h.fuera.push({n:A.cand[i].n,como:d[2],y:yr()});
     if(d[2]==='cabildo'){citInit();S.cit.push({id:'h'+h.gen+i,n:A.cand[i].n,k:{g:'nob',p:'com',c:'paj'}[A.cand[i].k],xp:52});}});
@@ -1761,7 +1766,7 @@ function brasa(){const h=H(),c=A.cand[A.g];
 // ---- cierre del acto ----
 function cierre(){const h=H();h.acto1=1;save();
   const li=v=>ESC.filter(e=>e.v===v).map(e=>'<div class="cand"><span class="sello" style="color:'+VER[v][1]+'">'+VER[v][0]+' · '+e.y+'</span><small style="color:#f3e6c8;font-size:13px">'+e.h+'</small></div>').join('');
-  ui.innerHTML=marco('velas',0,'1516–1535','Fin del acto 1','<h3>Qué pasó de verdad</h3><p>El fuego pasó por '+h.arbol.join(', ').replace(/, ([^,]*)$/,' y $1')+'. La familia es inventada. De lo demás, esto es lo que se sabe.</p>'+li('doc')+li('dis')+li('inv')+
+  ui.innerHTML=marco('velas',0,'1516–1529','Fin del acto 1','<h3>Qué pasó de verdad</h3><p>El fuego pasó por '+h.arbol.join(', ').replace(/, ([^,]*)$/,' y $1')+'. </p><div class="cand"><span class="sello" style="color:#7fb07a">Documentado · la familia</span><small style="color:#f3e6c8;font-size:13px">Moquiracé fue cacique de Tapuá, al norte de donde se fundó Asunción. Algunas de sus hijas se unieron con capitanes españoles, entre ellos Irala.</small></div><div class="cand"><span class="sello" style="color:#d9a23a">Discutido · la familia</span><small style="color:#f3e6c8;font-size:13px">Se cuenta que una de ellas era Yvoty Sa\'yju, «flor amarilla», bautizada Leonor.</small></div><div class="cand"><span class="sello" style="color:#8fb0c4">Inventado para el juego · la familia</span><small style="color:#f3e6c8;font-size:13px">No encontramos registros de su vida antes de 1536, ni los nombres de sus hermanos y sus otras hijas. Lo que hacen en este acto es ficción.</small></div>'+li('doc')+li('dis')+li('inv')+
    '<p style="font-size:14px;color:#c9ab7c">Acto 2, «Los cuñados» (1536–1543): próximamente. Podés seguir jugando con tu cacique; cuando muera, habrá otra asamblea.</p><button class="ir btn-red" data-h="salir">Volver a la aldea</button>');abrir();}
 
 // ---- botón en la barra del mapa y avance por turnos ----
