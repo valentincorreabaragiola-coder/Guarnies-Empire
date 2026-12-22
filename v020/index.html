@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#20140c">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Guaraní isométrico · 0.20.1</title>
+<title>Guaraní isométrico · 0.21</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -96,7 +96,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.20.1 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.21 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -742,7 +742,7 @@ const ACT={
  comer:{n:'Comer',t:4,e:0,need:L=>L.inv.com>=1,nd:'1 comida',d:'+35 saciedad',run:L=>{L.inv.com--;L.ham=Math.min(100,L.ham+35);return 'Comés con tu familia.';}},
  descansar:{n:'Descansar',t:15,e:0,d:'+45 energía',run:L=>{L.en=Math.min(100,L.en+45);return 'Dormís en la hamaca.';}},
  curandero:{n:'Ir al curandero',t:8,e:0,need:L=>L.inv.oro>=2,nd:'2 oro',d:'+25 salud y alarga la vida',run:L=>{L.inv.oro-=2;L.sal=Math.min(100,L.sal+25);L.loss=Math.max(0,L.loss-2);return 'El curandero te cuida con hierbas.';}},
- casarse:{n:'Casarse',t:10,e:10,need:L=>!L.mar&&L.pr>=30,nd:'prestigio 30',d:'+10 prestigio; más adelante, hijos',run:L=>{L.mar=1;L.pr+=10;L.sal=Math.min(100,L.sal+10);return 'Te casás en una fiesta de toda la aldea.';}},
+ casarse:{n:'Casarse',t:10,e:10,need:L=>!L.mar&&age(L)>=18&&L.pr>=30,nd:'18 años y prestigio 30',d:'+10 prestigio; más adelante, hijos',run:L=>{L.mar=1;L.pr+=10;L.sal=Math.min(100,L.sal+10);return 'Te casás en una fiesta de toda la aldea.';}},
  entrenar:{n:'Entrenar',t:8,e:15,d:'+1 fuerza, +2 prestigio',run:L=>{L.fue++;L.pr+=2;return 'Entrenás con la macana.';}},
  patrullar:{n:'Patrullar el monte',t:10,e:20,d:'+5 prestigio; riesgo de herida',run:L=>{if(rnd()<.25-L.fue*.02){hurt(L,15,4);return 'Una emboscada: volvés herido.';}L.pr+=5;L.inv.com+=1;return 'La patrulla vuelve sin novedad.';}},
  lucha:{n:'Competir en lucha',t:10,e:20,d:'ganar da +10 prestigio',run:L=>{if(rnd()<.3+L.fue*.08){L.pr+=10;L.fit=1;return 'Ganás la lucha: la aldea te aclama.';}if(rnd()<.1)hurt(L,10,2);L.pr+=3;return 'Perdés con honor.';}},
@@ -1456,7 +1456,7 @@ const MENU=[
  {n:'One Life',i:'life',go:()=>$('bLife').click()},
  {n:'Batalla rápida',i:'war',go:()=>soon('Batalla rápida').click()},
  {n:'Crónicas y extras',i:'book',sub:[['Crónicas','book',()=>soon('Crónicas').click()],['Galería','img',()=>location.href='../galeria.html'],['Demo anterior','old',()=>location.href='../dos-eras.html']]},
- {n:'Ajustes',i:'gear',sub:[['Ajustes','gear',()=>soon('Ajustes').click()],['Pantalla completa','full',()=>$('bFull').click()],['Cuenta de jugador','user',()=>soon('Cuentas de jugador').click()]]}];
+ {n:'Ajustes',i:'gear',sub:[['Ajustes','gear',()=>soon('Ajustes').click()],['Música: sí / no','gear',()=>$('bMus').click()],['Pantalla completa','full',()=>$('bFull').click()],['Cuenta de jugador','user',()=>soon('Cuentas de jugador').click()]]}];
 const css=document.createElement('style');css.textContent=
  '#mIcon{position:absolute;right:16px;top:16px;z-index:6;width:56px;height:56px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#f6cf7e;font:800 9px "Alegreya Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:transform .25s,opacity .25s}'+
  '#mIcon.hide{transform:scale(.6);opacity:0;pointer-events:none}'+
@@ -1478,7 +1478,7 @@ let cur=null;
 function head(t,back){return '<div class="mHead">'+(back?'<button data-back aria-label="Volver al menú principal">'+'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>':'')+'<span style="flex:1;padding:0 8px;font:400 16px Marcellus SC,serif;color:#fbf1dc;letter-spacing:0">'+t+'</span><button data-close aria-label="Plegar el menú"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';}
 function stagger(box){[...box.querySelectorAll('.mItem')].forEach((b,k)=>b.style.animationDelay=(.06+k*.055)+'s');}
 function main(){$('mMain').innerHTML=head('Imperio Guaraní')+MENU.map((m,k)=>'<button class="mItem '+(m.red?'btn-red':'btn-wood')+'" data-m="'+k+'">'+ico(m.i)+m.n+(m.sub?'<span class="ch">›</span>':'')+'</button>').join('')+
-  '<div style="font-size:11px;color:#c9ab7c;padding:2px 4px 0">Versión 0.20.1 · demo</div>';stagger($('mMain'));}
+  '<div style="font-size:11px;color:#c9ab7c;padding:2px 4px 0">Versión 0.21 · demo</div>';stagger($('mMain'));}
 function sub(k){cur=k;const m=MENU[k];$('mSub').innerHTML=head(m.n,1)+m.sub.map((s,j)=>'<button class="mItem btn-wood" data-s="'+j+'">'+ico(s[1])+s[0]+'</button>').join('');
   [...$('mSub').querySelectorAll('.mItem')].forEach(b=>{b.style.animation='none';b.offsetWidth;b.style.animation='';});stagger($('mSub'));$('mTrack').classList.add('sub');}
 function open(){main();$('mTrack').classList.remove('sub');dr.classList.add('on');icon.classList.add('hide');icon.setAttribute('aria-expanded','true');}
@@ -1581,6 +1581,27 @@ addEventListener('load',()=>setTimeout(()=>{pic('gente');pic('muro_frente');pic(
 villSvg=function(){villInit();return S.vill.map(v=>{const d=V0(v),l=LVL[lvl(v)],fx=d.x+44,fy=d.y+6;
   return '<g>'+img('aldea_vecina',d.x,d.y,256,224,128,144,.85)+'<path d="M'+fx+' '+fy+' V'+(fy-46)+'" stroke="#3e2614" stroke-width="2.4"/><path d="M'+fx+' '+(fy-46)+' h16 l-4 6 l4 6 h-16z" fill="'+l.c+'" stroke="#20140c" stroke-width="1"/>'+
    '<text x="'+d.x+'" y="'+(d.y+(d.y>640?18:44))+'" text-anchor="middle" font-family="Marcellus SC, serif" font-size="14" fill="#fbf1dc" stroke="#1a1209" stroke-width="3" paint-order="stroke">'+d.n+'</text><text x="'+d.x+'" y="'+(d.y+(d.y>640?31:57))+'" text-anchor="middle" font-size="10" font-weight="800" fill="'+l.c+'" stroke="#1a1209" stroke-width="3" paint-order="stroke">'+l.n.toUpperCase()+'</text></g>';}).join('');};
+})();
+// ===== Música: tema en el menú y una pieza calma en el resto del juego =====
+// Las dos son originales (se componen en tools/musica/componer.py). El navegador deja sonar recién con el primer toque.
+(function(){
+const MK='imperio-musica',VOL={tema:.55,aldea:.26},A={};let on=true,now='',wish='tema';
+try{on=localStorage.getItem(MK)!=='0';}catch(e){}
+const b=document.createElement('button');b.id='bMus';b.className='round';b.style.cssText='position:absolute;left:32px;bottom:20px;z-index:5';$('menu').appendChild(b);
+function face(){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Apagar la música':'Encender la música');
+  b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'+(on?'':'<path d="M3 3l18 18"/>')+'</svg>';}
+face();
+// se baja entera una vez y queda guardada, igual que las imágenes
+function get(n){return A[n]||(A[n]=fetch('assets/musica/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(x=>{const a=new Audio(URL.createObjectURL(x));a.loop=true;a.volume=0;return a;}).catch(e=>{delete A[n];throw e;}));}
+function fade(a,to){clearInterval(a._f);a._f=setInterval(()=>{const d=to-a.volume;if(Math.abs(d)<.03){a.volume=to;clearInterval(a._f);if(!to)a.pause();}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.025));},50);}
+function sync(){const n=on&&!document.hidden?wish:'';
+  Object.keys(A).forEach(k=>{if(k!==n)A[k].then(a=>{if(!a.paused)fade(a,0);}).catch(()=>{});});
+  if(!n)return;get(n).then(a=>{if(!on||document.hidden||wish!==n)return;return a.play().then(()=>{now=n;fade(a,VOL[n]);});}).catch(()=>{});}   // sin permiso todavía: suena con el próximo toque
+b.addEventListener('click',()=>{on=!on;try{localStorage.setItem(MK,on?'1':'0');}catch(e){}face();sync();toast(on?'Música encendida':'Música apagada');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(A).forEach(k=>A[k].then(a=>{clearInterval(a._f);a.pause();}).catch(()=>{}));else sync();});
+document.addEventListener('click',e=>{if(on&&!e.target.closest('#bMus'))get(wish).then(a=>{if(a.paused)sync();}).catch(()=>{});});
+const _s=show;show=function(id){_s(id);const w=id==='menu'?'tema':'aldea';if(w!==wish){wish=w;sync();}};
+addEventListener('load',()=>setTimeout(sync,600));
 })();
 })();
 </script>
