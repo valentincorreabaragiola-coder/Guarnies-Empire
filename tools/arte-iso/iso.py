@@ -79,9 +79,9 @@ def mats():
 
 # ---- mallas ----
 def mesh(name, v, f, m, smooth=False, link=True):
-    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.materials.append(m)
+    me = bpy.data.meshes.new('%s%06d' % (name, len(bpy.data.meshes))); me.from_pydata(v, [], f); me.materials.append(m)
     if smooth: me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
-    me.update(); o = bpy.data.objects.new(name, me)
+    me.update(); o = bpy.data.objects.new(me.name, me)
     if link: sc.collection.objects.link(o)
     return o
 
@@ -99,8 +99,15 @@ def pole(p, q, r, m, r2=None, n=8):
     f = [(k,(k+1)%n,n+(k+1)%n,n+k) for k in range(n)] + [tuple(range(n))[::-1], tuple(range(n,2*n))]
     return mesh('palo', v, f, m, True)
 
+_ico = {}
 def ball(c, s, m, sub=2, rough=0, seed=0):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, location=B(*c)); o = bpy.context.object
+    # la esfera se arma una sola vez por cada nivel de detalle: los operadores de Blender se arrastran con miles de objetos
+    if sub not in _ico:
+        import bmesh
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1); bm.verts.index_update()
+        _ico[sub] = ([tuple(v.co) for v in bm.verts], [tuple(v.index for v in f.verts) for f in bm.faces]); bm.free()
+    me = bpy.data.meshes.new('bola%06d' % len(bpy.data.meshes)); me.from_pydata(_ico[sub][0], [], _ico[sub][1]); me.update()
+    o = bpy.data.objects.new(me.name, me); o.location = B(*c); sc.collection.objects.link(o)
     o.scale = s if hasattr(s, '__len__') else (s, s, s)
     if rough:
         for v in o.data.vertices: v.co *= 1 + rough * noise.noise(v.co * 1.7 + Vector((seed*3.1, seed, 0)))

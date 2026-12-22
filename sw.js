@@ -1,23 +1,16 @@
-// Guarda el juego para que abra sin internet. Cambiá VERSION en cada actualización.
-const VERSION = 'imperio-raiz-25';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', 'v020/index.html', 'v020/assets/fondos/aldea.jpg', 'v020/assets/fondos/aldea-mini.jpg', 'v020/assets/fondos/territorios.jpg', 'v020/assets/fondos/menu.jpg', 'v020/assets/aldea/cabildo.webp', 'v020/assets/aldea/templo.webp', 'v020/assets/aldea/universidad.webp', 'v020/assets/aldea/casa_comunal.webp', 'v020/assets/aldea/barracas.webp', 'v020/assets/aldea/arqueros.webp', 'v020/assets/aldea/curacion.webp', 'v020/assets/aldea/torre.webp', 'v020/assets/aldea/puerto.webp', 'v020/assets/aldea/aldea_vecina.webp', 'v020/assets/aldea/muro_fondo.webp', 'v020/assets/aldea/muro_frente.webp', 'v020/assets/aldea/gente.webp', 'v020/assets/historia/velas.jpg', 'v020/assets/historia/fuerte.jpg', 'v020/assets/musica/tema.mp3', 'v020/assets/musica/aldea.mp3'];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && (k.startsWith('imperio-raiz-') || k.startsWith('imperio-v0.'))).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  const net = () => fetch(e.request).then(r => {
-    if (r.ok || r.type === 'opaque') { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)).catch(() => {}); }
-    return r;
-  });
-  // Imágenes y música: primero la copia guardada, así no se vuelven a bajar cada vez (se renuevan al cambiar VERSION).
-  if (/\.(webp|jpg|png|svg|woff2|mp3)$/.test(new URL(e.request.url).pathname)) {
-    e.respondWith(caches.open(VERSION).then(c => c.match(e.request)).then(r => r || net()));
-    return;
-  }
-  // El resto: primero la red (para recibir actualizaciones), y si no hay conexión, la copia guardada.
-  e.respondWith(net().catch(() => caches.match(e.request)));
-});
+// Guarda el juego para que abra sin internet. Este archivo lo arma tools/sw.py: no se edita a mano.
+const VERSION='imperio-raiz-63ca42bf',ARTE='imperio-arte',JUEGO=new URL('v020/',self.registration.scope).href;
+const BASE=["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "v020/index.html", "v020/campana.js"];
+const A={"assets/aldea/aldea_vecina.webp":"5af8361c46","assets/aldea/arqueros.webp":"e8ada3d56d","assets/aldea/barracas.webp":"a49c0f5cd2","assets/aldea/cabildo.webp":"ad53ace414","assets/aldea/casa_comunal.webp":"b0783c38c4","assets/aldea/curacion.webp":"c8baaa5733","assets/aldea/gente.webp":"8d85f81140","assets/aldea/muro_fondo.webp":"564e32e99c","assets/aldea/muro_frente.webp":"87b65f5873","assets/aldea/puerto.webp":"2b3560572f","assets/aldea/templo.webp":"ff1593bf86","assets/aldea/torre.webp":"e7cfd315b0","assets/aldea/universidad.webp":"69de03ec36","assets/campana/borja.json":"c6a8621f73","assets/campana/borja.webp":"f96b8554c5","assets/campana/costa.json":"e94163d0fc","assets/campana/costa.webp":"c9ae1f1062","assets/campana/guaranies.webp":"b1af317fc6","assets/campana/mborore.json":"e976ea033f","assets/campana/mborore.webp":"044cc20f76","assets/campana/piedras.json":"8299f64c2f","assets/campana/piedras.webp":"13e04b40c5","assets/campana/purificacion.json":"1516b5a113","assets/campana/purificacion.webp":"216a34c3d9","assets/campana/siglo16.webp":"f0987acb39","assets/campana/siglo19.webp":"d8912d88e2","assets/campana/tropas.webp":"a0ff162ccd","assets/fondos/aldea-mini.jpg":"243f13dde6","assets/fondos/aldea.jpg":"1e5dfd4562","assets/fondos/menu.jpg":"791bd3c325","assets/fondos/territorios-mini.jpg":"b22d852066","assets/fondos/territorios.jpg":"f898e1ea4e","assets/historia/fuerte.jpg":"13d1311f85","assets/historia/velas.jpg":"aef5d95a9b","assets/musica/aldea.mp3":"fdd612166c","assets/musica/aldea.ogg":"c3debeddec","assets/musica/tema.mp3":"847baa7b4a","assets/musica/tema.ogg":"bcb5dfaada","assets/vida/aldea.jpg":"378051419e","assets/vida/aldea_vecina.webp":"fd61724797","assets/vida/arqueros.webp":"e6100cef83","assets/vida/barraca_e1.webp":"60446f27e6","assets/vida/barraca_e2.webp":"c4230cdded","assets/vida/barraca_e3.webp":"02fa4df968","assets/vida/barraca_g1.webp":"96ef711d18","assets/vida/barraca_g2.webp":"02ffbcf6ab","assets/vida/barraca_g3.webp":"200d285189","assets/vida/barracas.webp":"328a0f6bde","assets/vida/cabildo.webp":"ea64dbdbb6","assets/vida/canoa.webp":"25167c69ca","assets/vida/carabela.webp":"df3e7cac62","assets/vida/casa_comunal.webp":"1b5b139dad","assets/vida/casa_e.webp":"655febd5cd","assets/vida/casa_g.webp":"30257f1586","assets/vida/centro_e1.webp":"6635682d8b","assets/vida/centro_e2.webp":"7b0908561a","assets/vida/centro_e3.webp":"ba2c4d4a90","assets/vida/centro_g1.webp":"05579aa3eb","assets/vida/centro_g2.webp":"8ac3e28980","assets/vida/centro_g3.webp":"f9a7444811","assets/vida/cosas.webp":"5ba7f95fc0","assets/vida/curacion.webp":"d58fda6df0","assets/vida/fogata.webp":"a2709ae785","assets/vida/gente.webp":"b548f30f6f","assets/vida/muro2_fondo.webp":"803ece2f9e","assets/vida/muro2_frente.webp":"47c34c5cf9","assets/vida/muro_fondo.webp":"9491e8fb22","assets/vida/muro_frente.webp":"00ed788c5a","assets/vida/pampa.jpg":"e427d562e5","assets/vida/personajes.webp":"63ee343e69","assets/vida/plata.jpg":"68a855e3fe","assets/vida/puerto.webp":"6c8f4c7f54","assets/vida/rio.jpg":"929ae9b4ca","assets/vida/selva.jpg":"2b9e66f663","assets/vida/templo.webp":"f214dce83b","assets/vida/templo_e1.webp":"7d541ed659","assets/vida/templo_e2.webp":"7706d3f894","assets/vida/templo_g1.webp":"cb775f919f","assets/vida/torre.webp":"fb0d38b71d","assets/vida/tropas.webp":"4c02dd7e12","assets/vida/universidad.webp":"333c5bf5f9"};
+const YA=["assets/aldea/aldea_vecina.webp","assets/aldea/arqueros.webp","assets/aldea/barracas.webp","assets/aldea/cabildo.webp","assets/aldea/casa_comunal.webp","assets/aldea/curacion.webp","assets/aldea/gente.webp","assets/aldea/muro_fondo.webp","assets/aldea/muro_frente.webp","assets/aldea/puerto.webp","assets/aldea/templo.webp","assets/aldea/torre.webp","assets/aldea/universidad.webp","assets/fondos/aldea-mini.jpg","assets/fondos/aldea.jpg","assets/fondos/menu.jpg","assets/fondos/territorios.jpg","assets/historia/fuerte.jpg","assets/historia/velas.jpg","assets/musica/aldea.ogg","assets/musica/tema.ogg"];
+const llave=k=>JUEGO+k+'?h='+A[k];
+async function trae(k){const c=await caches.open(ARTE),v=await c.match(llave(k));if(v)return v;const r=await fetch(JUEGO+k,{cache:'no-cache'});if(r.ok)await c.put(llave(k),r.clone()).catch(()=>{});return r;}
+self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:'no-cache'})))).then(async()=>{for(let i=0;i<YA.length;i+=4)await Promise.all(YA.slice(i,i+4).map(k=>trae(k).catch(()=>{})));}).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{
+  for(const k of await caches.keys())if(k!==VERSION&&(k.startsWith('imperio-raiz-')||k.startsWith('imperio-v0.')))await caches.delete(k);
+  const c=await caches.open(ARTE),ok=new Set(Object.keys(A).map(llave));for(const r of await c.keys())if(!ok.has(r.url))await c.delete(r);   // arte viejo
+  await self.clients.claim();})());});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=e.request.url.split(/[?#]/)[0],k=u.startsWith(JUEGO)?decodeURI(u.slice(JUEGO.length)):'';
+  if(A[k]){e.respondWith(trae(k));return;}
+  // el resto: primero la red (para recibir actualizaciones) y, si no hay conexión, la copia guardada
+  e.respondWith(fetch(e.request).then(r=>{if(r.ok||r.type==='opaque'){const x=r.clone();caches.open(VERSION).then(c=>c.put(e.request,x)).catch(()=>{});}return r;}).catch(()=>caches.match(e.request)));});
