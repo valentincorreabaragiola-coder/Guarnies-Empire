@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reparar · Imperio Guaraní</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#120c08;color:#f3e6c8;font:18px/1.45 sans-serif;text-align:center}main{padding:24px;max-width:440px}a{display:inline-block;margin-top:14px;padding:14px 26px;border-radius:9px;background:#a8321e;color:#fbf1dc;font-weight:700;text-decoration:none}</style></head>
+<body><main><p id="m">Reparando el juego…</p><a id="a" href="./index.html" hidden>Abrir el juego</a></main>
+<script>
+// Borra solo las copias de archivos del juego. Las partidas están en otro lado (localStorage) y no se tocan.
+(async()=>{let ok=true;try{for(const k of await caches.keys())if(k.startsWith('imperio-')&&k!=='imperio-musica')await caches.delete(k);for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();await fetch('./index.html',{cache:'reload'});}catch(e){ok=false;}
+document.getElementById('m').textContent=ok?'Listo. Tus partidas siguen guardadas.':'No se pudo completar. Revisá la conexión y recargá esta página.';document.getElementById('a').hidden=false;})();
+</script></body></html>

@@ -1,4 +1,4 @@
-# Arma los dos sw.js (el de la raíz y el de v020) que guardan el juego en el celular.
+# Arma los tres sw.js (raíz, v019 y v020) que guardan el juego en el celular.
 # Cada imagen y cada música lleva la huella de su contenido: al actualizar, el celular baja solo lo que cambió.
 # uso: python3 tools/sw.py      (correrlo antes de subir cada versión)
 import os, hashlib, json
@@ -10,7 +10,7 @@ for d,_,fs in os.walk(os.path.join(V,'assets')):
         p=os.path.join(d,f); A[os.path.relpath(p,V).replace(os.sep,'/')]=hashlib.sha1(open(p,'rb').read()).hexdigest()[:10]
 A=dict(sorted(A.items()))
 # lo que se baja de entrada para jugar sin internet; el resto se guarda la primera vez que se usa
-YA=[k for k in A if k.split('/')[1] in('aldea','historia') or k in('assets/fondos/aldea.jpg','assets/fondos/aldea-mini.jpg','assets/fondos/territorios.jpg','assets/fondos/menu.jpg','assets/musica/tema.ogg','assets/musica/aldea.ogg')]
+YA=[k for k in A if k.split('/')[1] in('aldea','historia','letras') or k in('assets/fondos/aldea.jpg','assets/fondos/aldea-mini.jpg','assets/fondos/territorios.jpg','assets/fondos/menu.jpg','assets/musica/tema.ogg','assets/musica/aldea.ogg')]
 cod=hashlib.sha1((json.dumps(A)+''.join(open(os.path.join(V,f),encoding='utf8').read() for f in('index.html','campana.js'))).encode()).hexdigest()[:8]
 T='''// Guarda el juego para que abra sin internet. Este archivo lo arma tools/sw.py: no se edita a mano.
 const VERSION='@P@@C@',ARTE='imperio-arte',JUEGO=new URL('@J@',self.registration.scope).href;
@@ -26,11 +26,19 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
   await self.clients.claim();})());});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=e.request.url.split(/[?#]/)[0],k=u.startsWith(JUEGO)?decodeURI(u.slice(JUEGO.length)):'';
   if(A[k]){e.respondWith(trae(k));return;}
-  // el resto: primero la red (para recibir actualizaciones) y, si no hay conexión, la copia guardada
-  e.respondWith(fetch(e.request).then(r=>{if(r.ok||r.type==='opaque'){const x=r.clone();caches.open(VERSION).then(c=>c.put(e.request,x)).catch(()=>{});}return r;}).catch(()=>caches.match(e.request)));});
+  if(new URL(u).origin!==location.origin)return;
+  e.respondWith(primero(e));});
+// El juego: se pide lo último, pero si la red falla o tarda más de 2,5 segundos se abre la copia guardada (y lo nuevo queda para la próxima).
+let flojo=0;      // cuándo falló la red por última vez: si fue recién, ya no se la espera
+async function primero(e){const v=await caches.match(e.request,{ignoreSearch:true});
+  if(!v){const r=await fetch(e.request);if(r.ok){const c=await caches.open(VERSION);await c.put(e.request,r.clone()).catch(()=>{});}return r;}
+  const red=fetch(e.request.url,{cache:'no-cache',signal:AbortSignal.timeout(20000)}).then(async r=>{if(r.ok){const c=await caches.open(VERSION);await c.put(e.request,r.clone()).catch(()=>{});}return r;});
+  e.waitUntil(red.catch(()=>{}));
+  return Promise.race([red.then(r=>r.ok?r:v).catch(()=>v),new Promise(y=>setTimeout(()=>{flojo=Date.now();y(v);},Date.now()-flojo<20000?0:2500))]);}
 '''
 for dest,pre,j,base,d in((os.path.join(R,'sw.js'),'imperio-raiz-','v020/',['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','v020/index.html','v020/campana.js'],"(k.startsWith('imperio-raiz-')||k.startsWith('imperio-v0.'))"),
-                      (os.path.join(V,'sw.js'),'imperio-v020-','./',['./','./index.html','./campana.js','./manifest.json','./icon-192.png','./icon-512.png'],"k.startsWith('imperio-v020')")):
+                      (os.path.join(V,'sw.js'),'imperio-v020-','./',['./','./index.html','./campana.js','./manifest.json','./icon-192.png','./icon-512.png'],"k.startsWith('imperio-v020')"),
+                      (os.path.join(R,'v019','sw.js'),'imperio-v019-','../v020/',['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','../v020/index.html','../v020/campana.js'],"k.startsWith('imperio-v019')")):
     s=T
     for a,b in(('@P@',pre),('@C@',cod),('@J@',j),('@B@',json.dumps(base)),('@A@',json.dumps(A,separators=(',',':'))),('@Y@',json.dumps(YA,separators=(',',':'))),('@D@',d)): s=s.replace(a,b)
     open(dest,'w',encoding='utf8').write(s)
