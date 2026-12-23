@@ -11,7 +11,7 @@
 setTimeout(()=>{if(document.getElementById('mpBar'))return;const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:#120c08;color:#f3e6c8;font:17px/1.4 sans-serif;text-align:center';
  const t=document.createElement('div');t.textContent='El juego no terminó de abrir.'+(er?' Detalle: '+er:'');const a=document.createElement('a');a.href='reparar.html';a.textContent='Reparar el juego';a.style.cssText='padding:14px 26px;border-radius:9px;background:#a8321e;color:#fbf1dc;font-weight:700;text-decoration:none';const n=document.createElement('small');n.textContent='Tus partidas no se borran.';d.append(t,a,n);(document.body||document.documentElement).appendChild(d);},9000);})();
 </script>
-<title>Imperio Guaraní · 0.30</title>
+<title>Imperio Guaraní · 0.31</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -111,7 +111,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.30 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.31 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1835,13 +1835,14 @@ const I={play:'<path d="M7 4l12 8-12 8z"/>',cont:'<path d="M4 6h16M4 12h10M4 18h
  mus:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'};
 const ico=(k,z)=>'<svg aria-hidden="true" width="'+(z||18)+'" height="'+(z||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
 // la Campaña se baja recién cuando se abre, así el juego arranca igual de rápido
-window.__juego={$,put,show,toast,get SC(){return SC;}};
+window.__juego={$,put,show:id=>show(id),toast,get SC(){return SC;}};
 let cargaC=null;function campana(f){if(!cargaC){toast('Preparando el campo de batalla…');cargaC=new Promise((y,n)=>{const e=document.createElement('script');e.src='campana.js';e.onload=y;e.onerror=()=>{cargaC=null;e.remove();n();};document.head.appendChild(e);});}cargaC.then(()=>f(window.campana)).catch(e=>{console.error(e);toast('No se pudo abrir. Revisá la conexión');});}
 window.abreCampana=campana;
 // hojas del menú: crónicas (lo que pasó en cada modo) y partidas guardadas en este celular
 const lee=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},limpio=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const hj=document.createElement('div');hj.id='mpHoja';hj.setAttribute('role','dialog');hj.style.cssText='position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(18,12,8,.72)';menu.append(hj);
 function hoja(t,h){hj.innerHTML='<div class="panel" style="width:600px;max-height:350px;padding:14px 18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center"><h2 style="margin:0;flex:1;font:400 24px Marcellus SC,serif;color:#fbf1dc">'+t+'</h2><button class="cuad panel" style="position:static" data-hx="1" aria-label="Cerrar">✕</button></div><div class="scroll" style="display:flex;flex-direction:column;gap:7px;min-height:0">'+h+'</div></div>';hj.style.display='flex';}
+window.hojaMenu=hoja;
 const ficha=(t,d,x)=>'<div style="background:#3b2616;border:1px solid #5a3c20;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:10px"><div style="flex:1"><b style="font-size:15px;color:#fbf1dc">'+t+'</b><div style="font-size:13px;line-height:1.35;color:#d9c39a">'+d+'</div></div>'+(x||'')+'</div>';
 function resumen(){const c=lee(KEY),d=lee('imperio-desembarco'),v=lee('imperio-onelife'),R=[];
   if(c&&c.stock&&(c.turn>1||c.hist)){const y=1516+(c.salto||0)+Math.floor((c.turn-1)/4),h=c.hist;R.push(['camp','Campaña · año '+y,'Turno '+c.turn+', tensión '+Math.round(c.tension)+'%.'+(h&&h.arbol&&h.arbol.length?' El fuego pasó por '+limpio(h.arbol.join(', '))+'.':''),KEY]);}
@@ -1858,7 +1859,7 @@ let borra='';hj.addEventListener('click',e=>{if(e.target===hj||e.target.closest(
 DIB.bandera='<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M6 3v27" stroke="#c9955a" stroke-width="2.6" stroke-linecap="round"/><g stroke="#2a170b" stroke-width="1.3" stroke-linejoin="round"><path d="M7 5h20v5.300H7zM7 15.700h20V21H7z" fill="#4f8fcf"/><path d="M7 10.300h20v5.400H7z" fill="#f6f1e2"/><path d="M7 5h4.500L27 17.500V21h-4.500L7 8.500z" fill="#c8402c"/></g></svg>';
 const MENU=[
  {c:'barco',n:'Desembarco',i:'play',q:'Juego libre|Campamento|Murallas|Defensa',d:'Versión alfa, juego libre: llegá al Río de la Plata, armá tu campamento, amurallalo y defendelo.',sub:[['Jugar Desembarco','play',()=>window.abreDesembarco(),1]]},
- {c:'choza',n:'Campaña',i:'play',q:'La historia|principal|Desde 1516',sub:[['Nueva campaña','play',()=>$('bNueva').click(),1],['Continuar','cont',()=>$('bCont').click()]]},
+ {c:'choza',n:'Campaña',i:'play',q:'La historia|principal|Desde 1516',sub:[['Nueva campaña','play',()=>$('bNueva').click(),1],['Continuar','cont',()=>$('bCont').click()],['Escenas','img',()=>window.escenas()]]},
  {c:'persona',n:'One Life',i:'life',q:'Una vida|entera|Un personaje',d:'Elegí un personaje y viví su vida entera: caminá por la aldea, salí al campo y viajá a otros pueblos.',sub:[['Jugar One Life','life',()=>$('bLife').click(),1]]},
  {c:'lanzas',n:'Batallas',i:'war',q:'Por turnos|Fuera de|la aldea',d:'Combate por turnos fuera de la aldea: cada tropa se mueve según su peso y el terreno.',sub:[['Elegir una batalla','war',()=>campana(c=>c.batallas()),1]]},
  {c:'bandera',n:'Parte II: Los Pueblos Libres',i:'play',q:'1811|Artigas|Banda Oriental',d:'1811. Artigas, los charrúas y los guaraníes en la Banda Oriental. Una historia imaginada con tres batallas y cuatro finales.',sub:[['Seguir o empezar','play',()=>campana(c=>c.artigas()),1],['Empezar de nuevo','cont',()=>campana(c=>c.artigas(1))]]},
@@ -1883,7 +1884,7 @@ document.head.appendChild(css);
 const bar=document.createElement('div');bar.id='mpBar';
 bar.innerHTML=MENU.map((m,k)=>'<button class="mpSq panel" data-m="'+k+'" aria-expanded="false" aria-controls="mpDrop" aria-label="'+m.n+'">'+DIB[m.c]+'</button>').join('');
 const dr=document.createElement('div');dr.id='mpDrop';dr.className='panel';
-const ver=document.createElement('div');ver.textContent='© 2026 Valentín Correa · Versión 0.30 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:12px;color:#e6d3ac;text-shadow:0 1px 4px #000';
+const ver=document.createElement('div');ver.textContent='© 2026 Valentín Correa · Versión 0.31 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:12px;color:#e6d3ac;text-shadow:0 1px 4px #000';
 menu.append(ver,bar,dr);
 let cur=-1;
 const mark=()=>[...bar.children].forEach((b,k)=>b.setAttribute('aria-expanded',k===cur));
@@ -2103,7 +2104,7 @@ const GEN=[
  [{n:'Moquiracé',s:'habla con todos',k:'p'},{n:'Su hermano',m:'su hermano',s:'el que no duerme',k:'g'},{n:'Su hermana',m:'su hermana',s:'la que cura',k:'c',f:1}],
  [{n:"Yvoty Sa'yju",s:'la flor amarilla',k:'p',f:1},{n:'La segunda hija',m:'la segunda hija',s:'conoce el monte de noche',k:'g',f:1},{n:'La tercera hija',m:'la tercera hija',s:'nadie come antes que los chicos',k:'c',f:1}]];
 const nm=c=>c.m||c.n,alt=c=>('a '+nm(c)).replace(/^a el /,'al ');   // el nombre en medio de una frase
-const IMG={velas:'assets/historia/velas.jpg',fuerte:'assets/historia/fuerte.jpg',aldea:'assets/fondos/menu.jpg',mapa:'assets/fondos/territorios.jpg'};
+const IMG={velas:'assets/historia/velas.jpg',fuerte:'assets/historia/fuerte.jpg',rey:'assets/historia/rey.webp',carabelas:'assets/historia/carabelas.webp',aldea:'assets/fondos/menu.jpg',mapa:'assets/fondos/territorios.jpg'};
 // op: [candidato, qué hace, efecto en recursos, tensión, lo que pasa después, lo que la asamblea va a recordar]
 const ESC=[
  {y:1516,g:0,t:'Las velas',l:'Costa del Río de la Plata',im:'velas',v:'doc',
@@ -2189,12 +2190,12 @@ const st=document.createElement('style');st.textContent=
 document.head.appendChild(st);
 let foco=null;
 function abrir(){if(ui.style.display==='none')foco=document.activeElement;ui.style.display='block';const h=ui.querySelector('h3');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});}}
-function cerrar(){ui.style.display='none';ui.innerHTML='';save();renderAll();if(townOn)renderTown();boton();if(foco&&foco.isConnected)foco.focus({preventScroll:true});}
+function cerrar(){if(copia){finEnsayo();return;}ui.style.display='none';ui.innerHTML='';save();renderAll();if(townOn)renderTown();boton();if(foco&&foco.isConnected)foco.focus({preventScroll:true});}
 const marco=(im,no,y,l,hoja,salir)=>'<div class="foto'+(no===1?' n':'')+'" style="background-image:url('+IMG[im]+')"></div>'+(no===1?'<div class="noche"></div>':no===2?'<div class="humo"></div>':'')+'<div class="velo"></div><div class="lugar"><b>'+y+'</b><span>'+l+'</span></div><div class="panel hoja">'+(salir?'<button class="x" data-h="salir" aria-label="Volver al mapa"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>':'')+hoja+'</div>';
 function precio(o){const a=[];Object.keys(o[2]).forEach(k=>a.push((o[2][k]>0?'+':'−')+Math.abs(o[2][k])+' '+RES.find(r=>r[0]===k)[1].toLowerCase()));if(o[3])a.push((o[3]>0?'+':'−')+Math.abs(o[3])+' tensión');return a.join(' · ');}
 const falta=o=>Object.keys(o[2]).some(k=>o[2][k]<0&&S.stock[k]+o[2][k]<0);
 
-function escena(){const h=H(),E=ESC[h.e];if(!E)return;irA(E.y);save();
+function escena(){const h=H(),E=ESC[h.e];if(!E)return;irA(E.y);save();vista('s'+h.e);
   if(E.fin){cierre();return;}
   if(E.as){duelo({x:E.x.map(txt),n:h.cac.n,gen:h.gen,sigue:true});return;}
   const algo=E.op.some(o=>!falta(o));
@@ -2268,25 +2269,112 @@ function brasa(){const h=H(),c=A.cand[A.g];
   A.des.forEach((d,i)=>{if(!d)return;S.tension+=d[1];h.fuera.push({n:A.cand[i].n,como:d[2],y:yr()});
     if(d[2]==='cabildo'){citInit();S.cit.push({id:'h'+h.gen+i,n:A.cand[i].n,k:{g:'nob',p:'com',c:'paj'}[A.cand[i].k],xp:52});}});
   S.tension=Math.max(0,Math.min(100,S.tension));const sig=A.sigue;A=null;
-  if(sig){h.e++;h.prox=S.turn+ESPERA;save();renderTop();if(ESC[h.e]&&ESC[h.e].fin)cierre();else{cerrar();toast(c.n+' es cacique. La historia sigue en '+ESPERA+' turnos.');}}
+  if(sig){h.e++;h.prox=S.turn+ESPERA;save();renderTop();if(ESC[h.e]&&ESC[h.e].fin)cierre();else if(copia)escena();else{cerrar();toast(c.n+' es cacique. La historia sigue en '+ESPERA+' turnos.');}}
   else{cerrar();toast(c.n+' es cacique');}}
 
 // ---- cierre del acto ----
 function cierre(){const h=H();h.acto1=1;save();
   const li=v=>ESC.filter(e=>e.v===v).map(e=>'<div class="cand"><span class="sello" style="color:'+VER[v][1]+'">'+VER[v][0]+' · '+e.y+'</span><small style="color:#f3e6c8;font-size:13px">'+e.h+'</small></div>').join('');
   ui.innerHTML=marco('velas',0,'1516–1529','Fin del acto 1','<h3>Qué pasó de verdad</h3><p>El fuego pasó por '+h.arbol.join(', ').replace(/, ([^,]*)$/,' y $1')+'. </p><div class="cand"><span class="sello" style="color:#7fb07a">Documentado · la familia</span><small style="color:#f3e6c8;font-size:13px">Moquiracé fue cacique de Tapuá, al norte de donde se fundó Asunción. Algunas de sus hijas se unieron con capitanes españoles, entre ellos Irala.</small></div><div class="cand"><span class="sello" style="color:#d9a23a">Discutido · la familia</span><small style="color:#f3e6c8;font-size:13px">Se cuenta que una de ellas era Yvoty Sa\'yju, «flor amarilla», bautizada Leonor.</small></div><div class="cand"><span class="sello" style="color:#8fb0c4">Inventado para el juego · la familia</span><small style="color:#f3e6c8;font-size:13px">No encontramos registros de su vida antes de 1536, ni los nombres de sus hermanos y sus otras hijas. Lo que hacen en este acto es ficción.</small></div>'+li('doc')+li('dis')+li('inv')+
-   '<p style="font-size:14px;color:#c9ab7c">Acto 2, «Los cuñados» (1536–1543): próximamente. Podés seguir jugando con tu cacique; cuando muera, habrá otra asamblea.</p><button class="ir btn-red" data-h="salir">Volver a la aldea</button>');abrir();}
+   '<p style="font-size:14px;color:#c9ab7c">Acto 2, «Los cuñados» (1536–1543): próximamente. Seguí jugando: el desenlace depende de la tensión. Si baja a 0%, los barcos traen al rey. Si llega a 85%, traen guerra. Hoy está en '+Math.round(S.tension)+'%.</p><button class="ir btn-red" data-h="salir">Volver a la aldea</button>');abrir();}
+
+// ===== Versión 0.31 · El desenlace =====
+// Después del acto 1, la tensión decide: en 0% llega el rey con la princesa; en 85%, cuatro carabelas.
+// Si pasan PLAZO turnos sin llegar a ninguna punta, decide de qué lado de la mitad quedó. Todo el desenlace es inventado.
+const PLAZO=24,MINIMO=3;
+const FINAL={
+ rey1:{im:'rey',l:'Costa del Río de la Plata',t:'El rey baja del barco',
+  x:['De la nave grande bajan un hombre y una mujer con corona.','«Soy el rey de España y esta es mi hija, la princesa. Si ella y alguien de tu casa se quieren casar, hagamos el virreinato guaraní».','La princesa tiene veintitrés años y habla por ella: «Primero los quiero conocer».'],q:'¿Qué pide {C} antes de decir que sí?',
+  op:[['Que gobierne la asamblea y el rey firme','Palabra'],['Que la tierra, la lengua y los ritos no se toquen','Cuidado'],['Que las armas de esta tierra queden en manos de la aldea','Guerra']],sig:'rey2'},
+ rey2:{im:'aldea',l:'La plaza, junto al fuego',t:'El casamiento',
+  x:['La princesa se quedó dos lunas. Aprendió a preguntar en guaraní y, lo que es más difícil, a escuchar la respuesta.','Cuando los dos dijeron que sí, la aldea cocinó tres días. Hubo chipá, pescado y un barril que el rey traía escondido.','El rey bailó mal. Nadie se lo dijo.'],bt:['Ver qué nació de ahí','rey3']},
+ rey3:{im:'rey',l:'Final · El virreinato guaraní',t:'El virreinato guaraní',fin:1,
+  x:h=>[['El rey firmó. En el virreinato guaraní, el virrey no llega en barco: lo elige la asamblea, alrededor del fuego.','El rey firmó. En el virreinato guaraní las leyes se escriben en dos lenguas, y la tierra no se compra ni se vende.','El rey firmó. Al virreinato guaraní lo cuidan sus propios guerreros, y ningún barco baja gente armada sin permiso.'][h.eli||0],'{C} volvió a sentarse junto al fuego de siempre. El fuego pasó por '+linaje(h)+'.'],
+  h:'El rey de esos años, Carlos I, nunca cruzó el Atlántico, y no existió un virreinato guaraní. El del Río de la Plata se creó en 1776. Sí hubo uniones entre españoles y mujeres guaraníes, y muchas veces ellas no pudieron elegir.'},
+ car1:{im:'carabelas',l:'Costa del Río de la Plata',t:'Cuatro carabelas',
+  x:['Se acabaron las palabras. Cuatro carabelas tapan la boca del río, y un capitán grita desde la borda: «¡Prepárense, que los vamos a achurar!».','En la orilla alguien se ríe. Hace años que la aldea se queda con todo lo que los europeos descuidan: hierro, caballos, pólvora.','{C} contesta: «A ver quién achura a quién».'],q:'¿Con qué los esperan?',
+  op:[['Con los falconetes que les sacamos','Dos cañones: pegan de lejos y se mueven poco'],['Con sus propios caballos','Dos grupos de jinetes: rápidos y fuertes'],['Con espadas y petos de hierro','Tres grupos de guerreros con hierro']],sig:'car2'},
+ car2:{im:'carabelas',l:'La batalla final',t:'¿Quién achura a quién?',pel:1,
+  x:h=>['Las carabelas no llegan juntas: cada una baja su gente en un turno distinto. Pegá antes de que se junten.','<b>Que la aldea siga en pie hasta el turno 14, o vencé a los cuatro desembarcos.</b>',refuerzo().t]},
+ car3:{im:'carabelas',l:'Final · A ver quién achura a quién',t:'Se vuelven tres botes',fin:1,
+  x:h=>['De cuatro carabelas quedan tres botes, y reman para el lado de España. El capitán ya no grita.','La aldea junta lo que quedó en la playa: más hierro, más velas, más pólvora.','{C} manda decir: el que venga a hablar, que venga; el que venga a achurar, que mire esta playa. El fuego pasó por '+linaje(h)+'.'],
+  h:'Esta batalla es inventada. Sí hubo levantamientos guaraníes contra los abusos de los conquistadores cerca de Asunción, en la década de 1540, y fueron reprimidos.'},
+ car4:{im:'fuerte',no:2,l:'Final · Las brasas',t:'Las brasas',fin:1,
+  x:h=>['Arden las casas. Los que quedan se van de noche por el monte, sin hablar.','{C} lleva las brasas en una vasija tapada. En cada parada, alguien sopla. El fuego había pasado por '+linaje(h)+', y no se apagó.','Los de los barcos escribieron que acá ya no quedaba nadie. Se equivocaron.'],
+  h:'La derrota es inventada, pero lo último es cierto: hoy el guaraní es lengua oficial en Paraguay, y hay pueblos guaraníes en Paraguay, Brasil, Argentina y Bolivia.'}};
+const linaje=h=>h.arbol.join(', ').replace(/, ([^,]*)$/,' y $1');
+function desenlace(){const h=H();if(h.hecho||!h.acto1)return;
+  if(h.fin){final(h.fin);return;}
+  if(!h.plazo){h.plazo=S.turn+PLAZO;h.desdeF=S.turn+MINIMO;save();}
+  if(S.turn<h.desdeF)return;
+  if(S.tension>=85)final('car1');else if(S.tension<=0)final('rey1');else if(S.turn>=h.plazo)final(S.tension>=50?'car1':'rey1');
+  else if(S.turn===h.plazo-8)toast(S.tension>=50?'Un náufrago avisa: en España arman barcos con cañones':'Un náufrago avisa: el rey de España pregunta por esta aldea');}
+function final(k){const h=H(),F=FINAL[k];if(!F)return;h.fin=k;if(F.fin)h.hecho=k;save();vista(k);
+  const X=(typeof F.x==='function'?F.x(h):F.x).map(p=>'<p>'+txt(p)+'</p>').join(''),b=(t,d,c)=>'<button class="ir btn-'+(c||'red')+'" '+d+'>'+t+'</button>';let q='';
+  if(F.op)q='<p class="q">'+txt(F.q)+'</p>'+F.op.map((o,i)=>'<button class="kopt" data-fi="'+i+'">'+o[0]+'<small>'+o[1]+'</small></button>').join('');
+  else if(F.bt)q='<div style="margin-top:auto">'+b(F.bt[0],'style="width:100%" data-h="final" data-k="'+F.bt[1]+'"')+'</div>';
+  else if(F.pel)q='<div style="margin-top:auto">'+b('Dar batalla','style="width:100%" data-h="pelea"')+'</div>';
+  else q='<div class="cand"><span class="sello" style="color:'+VER.inv[1]+'">Qué pasó de verdad</span><small style="color:#f3e6c8;font-size:13px">'+F.h+'</small></div><div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">'+(copia?b('Volver a las escenas','data-h="salir"'):b('Seguir en la aldea','data-h="salir"')+b('Volver al menú','data-h="menu"','wood'))+'</div>';
+  ui.innerHTML=marco(F.im,F.no||0,yr(),F.l,'<h3>'+F.t+'</h3>'+X+q,!F.fin);if(!F.fin)ui.querySelector('.hoja').classList.add('esc');abrir();}
+function eligeFinal(i){const h=H(),F=FINAL[h.fin];h.eli=i;final(F.sig);}
+// lo que construiste en la aldea pelea con vos en la batalla final
+function refuerzo(){const h=H(),l=S.lv,n=k=>Math.min(3,l[k]||0),ex=[],P=[[180,470],[250,520],[330,520],[160,380],[250,330],[370,360],[300,560],[390,470]],pon=(t,c)=>{for(let k=0;k<c&&P.length;k++)ex.push([t,...P.shift()]);};
+  pon(['g_can','g_jin','g_hie'][h.eli||0],h.eli===2?3:2);const la=n(3)>=2?1:0,ar=n(4)>=2?1:0,ve=Math.min(2,Math.floor(S.army.filter(u=>u.st==='idle').length/3)),mu=Math.min(.25,.05*(l[2]||0));
+  pon('g_lan',la);pon('g_arq',ar);pon('g_mac',ve);const t=[la&&'las barracas suman lanceros',ar&&'la casa de arqueros suma arqueros',ve&&'tu ejército suma '+(ve>1?'dos grupos':'un grupo')+' de macaneros',mu&&'las murallas quitan '+Math.round(mu*100)+'% del daño'].filter(Boolean);
+  return {ex,mur:1-mu,t:t.length?'Lo que construiste pelea con vos: '+t.join(', ')+'.':'Las barracas, los arqueros, las murallas y tu ejército ayudan en esta batalla.'};}
+function batallaFinal(){const r=refuerzo(),a=yr()+' · Río de la Plata';window.abreCampana(c=>{ui.style.display='none';ui.innerHTML='';
+  c.final({ex:r.ex,mur:r.mur,a},g=>{show('city');final(g?'car3':'car4');});});}
+
+// ===== Las escenas: cada una se abre cuando llegás jugando. Para el dueño del juego están todas abiertas =====
+// Mirar una escena desde acá es un ensayo: se juega sobre una copia y no toca la partida guardada.
+let copia='';const _save=save;save=function(){if(!copia)_save();};
+const VK='imperio-escenas',DK='imperio-dueno',HUELLA='3f820b90cf4dc2b7bbe0be39db3d53cd48b38147a181cfc589bab5cf4e42e72a';
+const vistas=()=>{try{return JSON.parse(localStorage.getItem(VK))||[];}catch(e){return [];}};
+function vista(k){if(copia)return;const v=vistas();if(!v.includes(k)){v.push(k);try{localStorage.setItem(VK,JSON.stringify(v));}catch(e){}}}
+window.vistaEscena=vista;
+// La llave del dueño no está escrita en el juego, solo su huella. Es un candado liviano: cuando esté Firebase lo reemplaza.
+let dueno=false;
+async function esLlave(k){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('imperio:'+k.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===HUELLA;}catch(e){return false;}}
+async function abreLlave(k){if(!await esLlave(k))return false;dueno=true;try{localStorage.setItem(DK,k.trim().toLowerCase());}catch(e){}return true;}
+async function porEnlace(){const m=/[#&]dueno=([\w-]+)/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname+location.search);toast(await abreLlave(m[1])?'Hola, Valentín. Todas las escenas están abiertas':'Esa llave no es la del dueño');}
+(async()=>{let k='';try{k=localStorage.getItem(DK)||'';}catch(e){}if(k)await abreLlave(k);porEnlace();})();addEventListener('hashchange',porEnlace);
+const P2=[['ini','Los Pueblos Libres','1811','piedras'],['car','La gente que se suma','1811','piedras'],['pie','Las Piedras','1811','piedras'],['cle','Los vencidos','1811','piedras'],['ins','Las Instrucciones','1813','purificacion'],['tie','El reparto de tierras','1815','purificacion'],['bor','Andresito cruza el Uruguay','1816','borja'],['rio','Una carta a Río de Janeiro','1816','borja'],['jun','Las coronas ceden','1820','purificacion'],['mes','La mesa larga','1820','purificacion'],
+ ['fin','La Comunidad Iberoamericana','Final','purificacion',{uni:8,nat:8}],['fin','Una silla vacía','Final','purificacion',{uni:8,nat:3}],['fin','La Liga de los Pueblos','Final','purificacion',{uni:3,nat:8}],['fin','Un tratado frágil','Final','purificacion',{uni:3,nat:3}]];
+const abierta=(k,v)=>dueno||k==='s0'||v.includes(k);
+function escenas(){const v=vistas(),h=H();if(h)for(let i=0;i<=h.e;i++)if(!v.includes('s'+i))v.push('s'+i);
+  const lock='<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8c77a" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2" fill="#3b2616"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+  const c=(k,t,y,im,d)=>{const a=abierta(k,v);return '<button class="lact" data-es="'+d+'"'+(a?'':' disabled aria-label="Escena cerrada"')+' style="width:176px;height:104px;padding:0;overflow:hidden;position:relative;opacity:1;flex:none"><span aria-hidden="true" style="position:absolute;inset:0;background:url('+im+') 20% 45%/cover;'+(a?'':'filter:brightness(.28) saturate(.3)')+'"></span>'+(a?'':'<span style="position:absolute;left:0;right:0;top:20px;text-align:center">'+lock+'</span>')+'<span style="position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;background:linear-gradient(0deg,rgba(14,8,4,.95) 40%,rgba(14,8,4,0));text-align:left"><small style="display:block;color:#f6cf7e;font-weight:800;font-size:12px">'+y+'</small><b style="display:block;font-size:14px;line-height:1.1;color:#fbf1dc">'+(a?t:'Se abre jugando')+'</b></span></button>';};
+  const fila=(t,L)=>'<h3 style="margin:4px 0 0;font:400 17px Marcellus SC,serif;color:#f6cf7e">'+t+'</h3><div style="display:flex;flex-wrap:wrap;gap:8px">'+L.join('')+'</div>',D=k=>c(k,FINAL[k].t,FINAL[k].fin?'Final':'Desenlace',IMG[FINAL[k].im],k);
+  window.hojaMenu('Escenas','<p style="margin:0;font-size:13px;line-height:1.35;color:#d9c39a">'+(dueno?'Modo dueño: están todas abiertas. ':'Cada escena se abre cuando llegás jugando. ')+'Mirarlas desde acá no cambia tu partida.</p>'+
+   fila('Principio',ESC.map((e,i)=>c('s'+i,e.fin?'Qué pasó de verdad':e.as?'La asamblea':e.t,e.y,IMG[e.im||(e.fin?'velas':'aldea')],'s'+i)))+
+   fila('Desenlace: el rey',['rey1','rey2','rey3'].map(D))+fila('Desenlace: las carabelas',['car1','car2','car3','car4'].map(D))+
+   fila('Parte II: Los Pueblos Libres',P2.map((p,i)=>c(p[4]?'p_fin'+i:'p_'+p[0],p[1],p[2],'assets/campana/'+p[3]+'.webp','p'+i)))+
+   '<div style="display:flex;gap:8px;margin-top:4px">'+(dueno?'<button class="btn-wood" data-es="cierrallave" style="min-height:44px;padding:0 14px;border-radius:8px;font:800 13px Alegreya Sans,sans-serif">Salir del modo dueño</button>':'<input id="esLl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Llave del dueño" placeholder="Llave del dueño" style="flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:8px;border:2px solid #7a5530;background:#20140c;color:#fbf1dc;font:700 16px Alegreya Sans,sans-serif"><button class="btn-wood" data-es="llave" style="min-height:44px;padding:0 16px;border-radius:8px;font:800 14px Alegreya Sans,sans-serif">Abrir</button>')+'</div>');}
+window.escenas=escenas;
+$('mpHoja').addEventListener('click',async e=>{const b=e.target.closest('[data-es]');if(!b||b.disabled)return;const k=b.dataset.es;
+  if(k==='llave'){if(await abreLlave($('esLl').value)){escenas();toast('Todas las escenas están abiertas');}else toast('Esa llave no es la del dueño');return;}
+  if(k==='cierrallave'){dueno=false;try{localStorage.removeItem(DK);}catch(_){}escenas();return;}
+  $('mpHoja').style.display='none';
+  if(/^p\d/.test(k)){const p=P2[+k.slice(1)];window.abreCampana(c=>c.ensayo(p[0],p[4],()=>{show('menu');escenas();}));return;}
+  ensayo(k);});
+function ensayo(k){copia=JSON.stringify(S);const h=nueva(),i=k[0]==='s'?+k.slice(1):9,sig=(n,q)=>{h.cac={n:n.n,k:n.k,desde:1521,muere:1560};h.arbol.push(nm(n));h.gen++;};
+  if(i>4)sig(GEN[0][0]);if(k[0]!=='s'){sig(GEN[1][0]);h.acto1=1;h.eli=0;S.tension=k[0]==='r'?0:90;S.salto=0;S.turn=81;}else{S.salto=0;S.turn=1;S.tension=50;}
+  h.e=i;S.hist=h;RES.forEach(r=>S.stock[r[0]]=Math.max(80,S.stock[r[0]]));
+  k[0]==='s'?escena():final(k);}
+function finEnsayo(){ui.style.display='none';ui.innerHTML='';A=null;S=JSON.parse(copia);copia='';renderAll();show('menu');escenas();}
+// si se sale de la batalla del ensayo hacia el menú, vuelve la partida de verdad
+const _shE=show;show=function(id){if(copia&&id==='menu'){finEnsayo();return;}_shE(id);};
 
 // ---- botón en la barra del mapa y avance por turnos ----
 const bh=document.createElement('button');bh.id='bHist';bh.style.cssText='height:36px;padding:0 12px;border:1px solid #e8c77a;border-radius:6px;background:#8a2a1a;color:#fbf1dc;font:800 12px "Alegreya Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap';$('bCorte').after(bh);$('turnTxt').style.whiteSpace='nowrap';$('turnTxt').style.marginLeft='0';$('tensBar').parentNode.style.width='54px';$('resBar').style.gap='10px';
 $('bTurn').textContent='Fin de turno';$('bTurn').style.padding='0 12px';$('bTurn').style.letterSpacing='.02em';$('mBar').style.left='306px';
-function boton(){const h=H();bh.innerHTML=DIB.fuego;bh.setAttribute('aria-label',!h?'Empezar la historia':h.acto1?'Repasar el acto 1':'Seguir la historia');bh.style.background=h&&h.acto1?'#3b2616':'#8a2a1a';}
-bh.addEventListener('click',()=>{if(!H())arrancar();escena();});
+function boton(){const h=H();bh.innerHTML=DIB.fuego;bh.setAttribute('aria-label',!h?'Empezar la historia':h.fin?(h.hecho?'Ver el final':'Seguir el desenlace'):h.acto1?'Repasar el acto 1':'Seguir la historia');bh.style.background=h&&h.acto1&&!(h.fin&&!h.hecho)?'#3b2616':'#8a2a1a';}
+bh.addEventListener('click',()=>{if(!H())arrancar();if(H().fin)final(H().fin);else escena();});
 $('bTurn').addEventListener('click',()=>{const h=H();if(!h)return;const k=h.cac.k;
   if(k==='p')S.tension=Math.max(0,S.tension-1);if(k==='c')S.stock.maiz+=4;save();renderTop();
   if(!h.acto1){if(S.turn>=h.prox)escena();return;}
   // después del acto: cada vez que muere un cacique, asamblea
-  if(h.cac.muere&&yr()>=h.cac.muere)duelo({x:[h.cac.n+' partió al mejor mundo. Cuidó el fuego durante '+(yr()-h.cac.desde)+' años.'],n:h.cac.n,gen:h.gen});});
+  if(h.cac.muere&&yr()>=h.cac.muere)duelo({x:[h.cac.n+' partió al mejor mundo. Cuidó el fuego durante '+(yr()-h.cac.desde)+' años.'],n:h.cac.n,gen:h.gen});else desenlace();});
 const _speed=speed;speed=function(){return Math.max(.3,_speed()*(H()&&H().cac.k==='g'?.9:1));};
 $('bNueva').addEventListener('click',()=>{if(S.turn===1&&!S.hist&&document.getElementById('city').classList.contains('on')){arrancar();escena();}});
 const _ra=renderAll;renderAll=function(){_ra();boton();};boton();
@@ -2294,8 +2382,9 @@ ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disa
   if(b.dataset.op){elegir(+b.dataset.op);return;}
   if(b.dataset.ap){A.apoyo=+b.dataset.ap;hojaPlaza();return;}
   if(b.dataset.fz){resultado(+b.dataset.fz,true);return;}
-  const a=b.dataset.h;if(a==='salir')cerrar();if(a==='sigue')escena();if(a==='plaza')plaza();if(a==='votar')votar();if(a==='brasa')brasa();});
-addEventListener('load',()=>setTimeout(()=>{['velas','fuerte'].forEach(k=>new Image().src=IMG[k]);},2500));
+  if(b.dataset.fi){eligeFinal(+b.dataset.fi);return;}
+  const a=b.dataset.h;if(a==='final')final(b.dataset.k);if(a==='pelea')batallaFinal();if(a==='menu'){cerrar();if($('menu').classList.contains('on'))return;show('menu');}if(a==='salir')cerrar();if(a==='sigue')escena();if(a==='plaza')plaza();if(a==='votar')votar();if(a==='brasa')brasa();});
+addEventListener('load',()=>setTimeout(()=>{['velas','fuerte','rey','carabelas'].forEach(k=>new Image().src=IMG[k]);},2500));
 })();
 
 // ===== Menús del juego: cada uno es un botoncito con un dibujo, en su lugar; al tocarlo se despliega =====

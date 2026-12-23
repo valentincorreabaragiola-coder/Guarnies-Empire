@@ -1,11 +1,11 @@
-# Escenas de la historia en 3D (Blender): python3 historia.py velas|fuerte SALIDA.png [ancho] [muestras]
+# Escenas de la historia en 3D (Blender): python3 historia.py velas|fuerte|carabelas|rey SALIDA.png [ancho] [muestras]
 import sys, os, math; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 import iso; from iso import *
 cual,out=sys.argv[1],sys.argv[2]; W=int(sys.argv[3]) if len(sys.argv)>3 else 1688; ms=int(sys.argv[4]) if len(sys.argv)>4 else 64
 iso.reset(); sc=iso.sc; g=mats(); R.seed(5)
 src=open(os.path.join(D,'terreno.py'),encoding='utf8').read()          # mismos árboles, palmeras y matas que la aldea
 exec(src[src.index('def leaves('):src.index('bush=[')])
-FU=cual=='fuerte'
+FU=cual=='fuerte'; CA=cual=='carabelas'; RE=cual=='rey'      # los dos finales usan la misma costa que las velas
 # acá x va a la derecha, y hacia el fondo y z hacia arriba (Blender directo)
 V3=lambda x,y,z:(x,-y,z)            # para las piezas de iso.py, que invierten y
 N=lambda x,y,s,o=0:noise.noise(Vector((x*s+o,y*s-o,o*1.3)))
@@ -62,7 +62,7 @@ def nave(cx,cy,s,rot,velas=True,tres=True):
     P((2.7,0,1.15),(4.1,0,1.9),.055,trim,.03)
     def cuadra(x,z0,z1,wd,b=.55):
         P((x+.1,-wd,z1),(x+.1,wd,z1),.045,trim)
-        if not velas: ball(V3(x+.12,0,z1-.1),(.11,wd*.9,.1),sail); parts.append(bpy.context.object); return
+        if not velas: parts.append(ball(V3(x+.12,0,z1-.1),(.11,wd*.9,.1),sail)); return
         n=12; vv=[]
         for j in range(n+1):
             v=j/n
@@ -89,10 +89,32 @@ def put(d,x,y,s):
     o=bpy.data.objects.new('i',d); o.location=(x,y,H(x,y)-.03); o.scale=(s,s,s*R.uniform(.9,1.12)); o.rotation_euler=(R.uniform(-.06,.06),R.uniform(-.06,.06),R.random()*6.28); sc.collection.objects.link(o)
 def gente(x,y,c,a,s=1.9,prop=None): person(g,x,-y,c,-a,s,prop=prop,z=H(x,y))
 if not FU:
-    nave(-3.4,33,1.5,-.5); nave(4.6,47,1.5,-.42); nave(-13,58,1.5,-.6)
+    if CA: nave(-4.6,25,1.5,-.62); nave(4.6,34,1.5,-.5); nave(-15,42,1.5,-.66); nave(-1.6,66,1.6,-.45)
+    elif RE: nave(-2.6,19.5,1.45,-.12,False); nave(-17,52,1.5,-.5); nave(2.5,60,1.5,-.5)
+    else: nave(-3.4,33,1.5,-.5); nave(4.6,47,1.5,-.42); nave(-13,58,1.5,-.6)
     for x,y,s in((-4.7,5.0,2.9),(-5.9,2.6,2.2),(-9.5,6.0,3.0),(11.8,3.8,2.7),(14,5,3)): put(R.choice(palms),x,y,s)
     for x,y,s in((-12.8,3.6,2.4),(-14.5,6.5,2.6),(12.8,2.6,2.6),(15,5.5,2.6)): put(R.choice(trees),x,y,s)
-    gente(-.2,3.2,g.white,1.5,2.3); gente(-1.5,2.7,g.red,1.35,2.4,prop='lanza'); gente(.8,2.6,g.gold,1.7,1.7)
+    hierro=mat('hierro',(.35,.36,.38),rough=.35,spec=.8)
+    def yelmo(x,y,s): z=H(x,y)+.435*s; ball(V3(x,y,z+.03),.071*s,hierro); pole(V3(x,y,z),V3(x,y,z+.035),.1*s,hierro,.08*s,14)
+    if CA:
+        # la aldea espera en fila; en el pasto, un falconete capturado
+        for x,y,c in((-2.3,3.5,g.red),(-1.3,3.7,g.white),(-.35,3.5,g.red),(.65,3.7,g.gold),(1.6,3.5,g.red)): gente(x,y,c,1.5,2.2,prop='lanza')
+        for x,y in((-1.3,3.7),(.65,3.7)): yelmo(x,y,2.2)
+        x,y=2.75,3.1; z=H(x,y); pole(V3(x+.45,y-.25,z+.42),V3(x-.75,y+.35,z+.82),.14,hierro,.10,14); pole(V3(x+1.1,y-.5,z+.05),V3(x,y,z+.45),.08,g.wood)
+        for a in(-.3,.3): pole(V3(x-.02,y+a-.04,z+.34),V3(x+.02,y+a+.04,z+.34),.34,g.wood,n=16)
+    elif RE:
+        oro=mat('oro',(.75,.48,.10),rough=.3,spec=.9); capa=mat('capa',(.30,.02,.03)); seda=mat('seda',(.62,.50,.62))
+        for i in range(16): box((-.6-i*.05,-(6.0+i*.62),-.08),(1.5,.5,.07),g.plank)
+        def corona(x,y,s,c):
+            z=H(x,y)+.50*s; pole(V3(x,y,z-.02*s),V3(x,y,z+.03*s),.062*s,c,.066*s,14)
+            for k in range(6): a=k*math.pi/3; pole(V3(x+.06*s*math.cos(a),y+.06*s*math.sin(a),z+.02*s),V3(x+.068*s*math.cos(a),y+.068*s*math.sin(a),z+.075*s),.014*s,c,.003)
+        def manto(x,y,s,c,r=.17): z=H(x,y); pole(V3(x,y+.03,z),V3(x,y+.03,z+.33*s),r*s,c,.06*s,16)
+        # llegan el rey y su hija; los recibe la casa del cacique
+        gente(-.75,5.0,g.dark,-1.5,2.4); manto(-.75,5.0,2.4,capa); corona(-.75,5.0,2.4,oro)
+        gente(.35,4.9,seda,-1.5,2.2); manto(.35,4.9,2.2,seda,.19); corona(.35,4.9,2.2,oro)
+        for x in(-2.2,1.7): gente(x,5.4,g.blue,-1.5,2.2,prop='lanza'); yelmo(x,5.4,2.2)
+        gente(-.6,2.7,g.red,1.5,2.3); gente(.45,2.6,g.white,1.55,2.2); gente(-1.7,2.3,g.gold,1.4,2.1,prop='cesto'); gente(1.4,2.2,g.gold,1.7,1.7)
+    else: gente(-.2,3.2,g.white,1.5,2.3); gente(-1.5,2.7,g.red,1.35,2.4,prop='lanza'); gente(.8,2.6,g.gold,1.7,1.7)
 else:
     nave(9.5,21,1.35,-.15,False)
     def pal(x,y,h=1.5): z=H(x,y); pole(V3(x,y,z-.2),V3(x,y,z+h),.13,g.wood,.12,7); pole(V3(x,y,z+h),V3(x,y,z+h+.28),.12,g.wood,.01,7)
@@ -126,14 +148,18 @@ for k in range(700 if FU else 0):
     x=R.uniform(-60,60); put(R.choice(trees),0,0,1); o=sc.collection.objects[-1]; o.location=(R.uniform(-75,75),56+R.uniform(0,14),-3.4+R.uniform(-.6,.6)); s=R.uniform(3,4.6); o.scale=(s,s,s)
 # luz: amanecer rasante en las velas, tarde en el fuerte
 s=bpy.data.lights.new('sol','SUN'); s.energy=3.6 if not FU else 4.4; s.angle=math.radians(1.5); s.color=(1,.66,.36) if not FU else (1,.80,.55)
+if CA: s.energy=2.6; s.color=(1,.42,.20)
+if RE: s.energy=4.2; s.color=(1,.86,.64)
 o=bpy.data.objects.new('sol',s); sc.collection.objects.link(o); o.rotation_euler=Vector((.75,.42,.32) if not FU else (-.8,-.35,.75)).to_track_quat('Z','Y').to_euler()
 wd=bpy.data.worlds.new('cielo'); sc.world=wd; wd.use_nodes=True; nt=wd.node_tree; bg=nt.nodes['Background']; tc=nt.nodes.new('ShaderNodeTexCoord'); se=nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'],se.inputs[0])
 nz=nt.nodes.new('ShaderNodeTexNoise'); mp=nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(2,2,13); nt.links.new(tc.outputs['Generated'],mp.inputs[0]); nt.links.new(mp.outputs[0],nz.inputs['Vector']); nz.inputs['Detail'].default_value=7
 rp=nt.nodes.new('ShaderNodeValToRGB'); el=rp.color_ramp.elements; stops=[(0,(.95,.50,.22)),(.07,(.98,.60,.32)),(.18,(.72,.46,.42)),(.42,(.26,.29,.44)),(1,(.09,.15,.32))] if not FU else [(0,(.86,.74,.56)),(.10,(.72,.74,.70)),(.35,(.36,.52,.68)),(1,(.13,.27,.50))]
+if CA: stops=[(0,(.62,.17,.07)),(.06,(.50,.15,.09)),(.16,(.22,.12,.13)),(.42,(.08,.08,.12)),(1,(.03,.04,.08))]
+if RE: stops=[(0,(.92,.80,.58)),(.08,(.80,.80,.72)),(.30,(.42,.60,.76)),(1,(.13,.30,.56))]; o.rotation_euler=Vector((-.55,-.6,.62)).to_track_quat('Z','Y').to_euler()
 while len(el)<len(stops): el.new(.5)
 for e,(a,cc) in zip(el,stops): e.position=a; e.color=(*cc,1)
 nt.links.new(se.outputs['Z'],rp.inputs[0]); r2=nt.nodes.new('ShaderNodeValToRGB'); r2.color_ramp.elements[0].position=.52; r2.color_ramp.elements[1].position=.72; nt.links.new(nz.outputs['Fac'],r2.inputs[0])
-mx=nt.nodes.new('ShaderNodeMixRGB'); nt.links.new(r2.outputs[0],mx.inputs[0]); nt.links.new(rp.outputs[0],mx.inputs[1]); mx.inputs[2].default_value=(1,.72,.52,1) if not FU else (.95,.90,.82,1); nt.links.new(mx.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=.75
+mx=nt.nodes.new('ShaderNodeMixRGB'); nt.links.new(r2.outputs[0],mx.inputs[0]); nt.links.new(rp.outputs[0],mx.inputs[1]); mx.inputs[2].default_value=(.10,.08,.09,1) if CA else (.97,.94,.88,1) if RE else (1,.72,.52,1) if not FU else (.95,.90,.82,1); nt.links.new(mx.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=.75
 cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); sc.collection.objects.link(cam); sc.camera=cam; cd.lens=34; cd.sensor_width=36; cd.clip_end=2000
 cam.location=(2.6,-9.5,4.3) if not FU else (1.6,-11,5.2); tg=Vector((3.2,30,1.5)) if not FU else Vector((.9,12,1.0)); cam.rotation_euler=(tg-cam.location).to_track_quat('-Z','Y').to_euler()
 sc.render.resolution_x=W; sc.render.resolution_y=int(W*780/1688); render(out,ms,False)

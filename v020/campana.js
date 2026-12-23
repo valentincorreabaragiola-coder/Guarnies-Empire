@@ -18,6 +18,10 @@ const T={
  g_arq:{n:'Arqueros guaraníes',h:'gua',f:1,k:'pie',p:1,m:4,hp:46,at:20,al:2,tag:'tiro',ar:'flecha',con:20},
  g_mac:{n:'Macaneros',h:'tro',f:5,k:'pie',p:1,m:4,hp:66,at:25,al:1,tag:'corte',con:22},
  g_jef:{n:'Cacique',h:'gua',f:7,k:'pie',p:1,m:4,hp:80,at:26,al:1,tag:'corte',gen:1},
+ // lo que los guaraníes les sacaron a los europeos
+ g_can:{n:'Falconete capturado',h:'s16',f:1,k:'art',p:3,m:2.6,hp:56,at:44,al:3,tag:'art',ar:'bala',con:50},
+ g_jin:{n:'Jinetes guaraníes',h:'s16',f:0,k:'cab',p:2,m:5.4,hp:80,at:31,al:1,tag:'cab',con:42},
+ g_hie:{n:'Guerreros con hierro',h:'tro',f:6,k:'pie',p:2,m:3.6,hp:82,at:28,al:1,tag:'corte',con:30},
  e_esp:{n:'Rodeleros',h:'tro',f:1,k:'pie',p:3,m:3,hp:84,at:26,al:1,tag:'corte',con:28},
  e_pic:{n:'Piqueros',h:'tro',f:2,k:'pie',p:2,m:3,hp:70,at:22,al:1,tag:'lanza',con:22},
  e_bal:{n:'Ballesteros',h:'tro',f:3,k:'pie',p:2,m:3,hp:52,at:25,al:2,tag:'tiro',ar:'flecha',con:26},
@@ -49,6 +53,10 @@ const BANDO={guarani:['#d9a02a','#7a3a12','Guaraníes'],espana:['#c4372a','#f0c2
 const VENT=(a,b,te)=>a.tag==='lanza'&&b.k==='cab'?1.5:a.k==='cab'&&b.k==='art'?1.6:a.k==='cab'&&b.tag==='tiro'&&(te===0||te===5)?1.3:a.k==='cab'&&te===1?.7:a.tag==='tiro'&&b.p===3&&b.k==='pie'?.85:a.k==='art'&&te===6?1.25:1;
 // ---- batallas ----
 const BAT={
+ carabelas:{mapa:'costa',t:'Las cuatro carabelas',a:'Río de la Plata',yo:'guarani',el:'espana',pla:65,pe:0,rin:1,max:9,lim:14,def:1,ob:[1,0,0],nota:'Batalla imaginada',
+  obj:'Que la aldea siga en pie hasta el turno 14',txt:'Cuatro carabelas, cuatro desembarcos.',
+  a_:[['g_jef',230,420],['g_lan',330,400],['g_lan',290,470],['g_arq',240,370],['g_arq',310,440],['g_mac',390,420]],b_:[['e_esp',800,230],['e_pic',760,260],['e_bal',850,250]],
+  llega:[{t:3,u:[['e_pic',830,480],['e_bal',870,470]],m:'Desembarca la segunda carabela, en el embarcadero'},{t:5,u:[['e_jin',850,230],['e_jin',890,220],['e_pic',820,250]],m:'Desembarca la tercera carabela: trae caballos'},{t:7,u:[['e_jef',850,480],['e_can',870,500],['e_esp',820,460]],m:'Desembarca la última carabela, con el capitán'}]},
  costa:{mapa:'costa',t:'La costa',a:'1516 · Río de la Plata',yo:'guarani',el:'espana',pla:50,pe:20,lim:25,nota:'Batalla imaginada',
   obj:'Tomá los dos campamentos españoles',txt:'Los españoles desembarcaron con hierro, caballos y un falconete. Pegan fuerte pero se mueven despacio: el monte y los pasos del río son tuyos.',
   a_:[['g_jef',210,440],['g_lan',330,400],['g_lan',280,480],['g_arq',240,360],['g_arq',330,470],['g_mac',400,420],['g_mac',300,350]],b_:[['e_jef',850,240],['e_esp',760,240],['e_pic',800,430],['e_bal',860,300],['e_jin',900,200],['e_can',850,470]]},
@@ -108,7 +116,7 @@ const libreEn=k=>{const [i,j]=k.split(',').map(Number);return !en(i,j);};
 function camino(P,i,j){const r=[];let k=[i,j];while(k){r.unshift(k);k=P[key(k[0],k[1])];}return r;}
 const jefe=u=>G.u.some(o=>o.hp>0&&o.l===u.l&&o!==u&&tipo(o).gen&&lejos(o,u)<=2);
 function danio(a,b,i,j){const A=tipo(a),Z=tipo(b),t=te(b.i,b.j),fl=G.u.filter(o=>o.hp>0&&o.l===a.l&&o!==a&&lejos(o,b)===1).length;
-  return A.at*(.45+.55*a.hp/A.hp)*TER[t].def*VENT(A,Z,t)*(1+.12*Math.min(3,fl))*(jefe(a)?1.2:1)*(1+.08*Math.min(5,a.xp))*(a.l?1:B.bon||1);}
+  return A.at*(.45+.55*a.hp/A.hp)*TER[t].def*VENT(A,Z,t)*(1+.12*Math.min(3,fl))*(jefe(a)?1.2:1)*(1+.08*Math.min(5,a.xp))*(a.l?B.mur||1:B.bon||1);}
 const cuenta=(a,b)=>{const d=Math.min(b.hp,Math.round(danio(a,b)));let r=0;if(b.hp-d>0&&lejos(a,b)<=tipo(b).al){const q=b.hp;b.hp-=d;r=Math.min(a.hp,Math.round(danio(b,a)*(tipo(b).k==='art'&&lejos(a,b)===1?.35:.65)));b.hp=q;}return [d,r];};
 
 // ---- acciones, con animación ----
@@ -135,13 +143,14 @@ async function pelea(a,b){const [d0,r0]=cuenta(a,b),az=()=>.9+rnd()*.2;a.at=1;a.
 // ---- turnos ----
 function renta(l){return G.p.filter(p=>p.l===l).length*(l?B.rin||6:7);}
 function cura(l){vivas(l).forEach(u=>{if(!u.mv&&!u.at){const m=tipo(u).hp,p=pue(u.i,u.j),n=Math.min(m-u.hp,p?16:6);if(n>0){u.hp+=n;const q=pos(u.i,u.j);flo.push({t:'+'+n,x:q[0],y:q[1]-46,c:'#a6e08a',v:1});}}u.mv=0;u.at=0;});G.p.forEach(p=>{if(p.l===l)p.lev=0;});}
+const olas=()=>[].concat(B.llega||[]);      // refuerzos del rival, una o varias tandas
 function fin(){if(fase==='fin')return true;const obj=G.p.filter(p=>p.ob),el=vivas(1).length,yo=vivas(0).length;let r=0;
-  if(!el&&!(B.llega&&G.t<B.llega.t))r=1;else if(!yo)r=-1;else if(B.def){if(obj.some(p=>p.l===1))r=-1;else if(G.t>B.lim)r=1;}else if(obj.length&&obj.every(p=>p.l===0))r=1;else if(G.t>B.lim)r=-1;
+  if(!el&&!olas().some(o=>G.t<o.t))r=1;else if(!yo)r=-1;else if(B.def){if(obj.some(p=>p.l===1))r=-1;else if(G.t>B.lim)r=1;}else if(obj.length&&obj.every(p=>p.l===0))r=1;else if(G.t>B.lim)r=-1;
   if(r){fase='fin';guarda(1);setTimeout(()=>cierre(r>0),500);return true;}return false;}
 async function terminar(){if(ocupado||fase!=='yo'||hist)return;elige(null);ocupado=true;cura(0);fase='el';pinta();
   try{await turnoRival();}catch(e){console.error(e);}
   cura(1);G.t++;if(!fin()){G.pl[0]+=renta(0);G.pl[1]+=renta(1);
-    if(B.llega&&G.t===B.llega.t){B.llega.u.forEach(q=>pone(q[0],1,q[1],q[2]));toast(B.llega.m);}
+    olas().forEach(o=>{if(G.t!==o.t)return;o.u.forEach(q=>pone(q[0],1,q[1],q[2]));toast(o.m);});
     fase='yo';guarda();}
   ocupado=false;pinta();pide();}
 // el rival: cada tropa elige el ataque que más le conviene, y si no puede atacar avanza hacia un pueblo o hacia el jugador
@@ -186,11 +195,12 @@ function abrePue(p){const P=$('kPue'),lib=!en(p.i,p.j);let h='<h3>'+p.n+'</h3>';
 const leva=()=>LEVA[B.yo].concat(B.mas||[]);
 $('kPue').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b||b.disabled||ocupado)return;const p=$('kPue')._p,t=T[b.dataset.lv];if(G.pl[0]<t.con||en(p.i,p.j))return;G.pl[0]-=t.con;const u=pone(b.dataset.lv,0,...pos(p.i,p.j));if(u){u.mv=u.at=1;p.lev=1;toast(t.n+': listos para el próximo turno');}$('kPue').style.display='none';guarda();pinta();pide();});
 $('kFin').addEventListener('click',terminar);
-$('kSal').addEventListener('click',()=>{if(ocupado){toast('Esperá a que termine el movimiento');return;}if(G&&fase==='yo')guarda();cierra();show('menu');});
+$('kSal').addEventListener('click',()=>{if(ocupado){toast('Esperá a que termine el movimiento');return;}if(G&&fase==='yo')guarda();alMenu();});
 
 // ---- guardar ----
 const KS='imperio-campana',lee=()=>{try{return JSON.parse(localStorage.getItem(KS))||{};}catch(e){return {};}};
-function escribe(o){try{localStorage.setItem(KS,JSON.stringify(o));}catch(e){}}
+let ens=null;                                 // escena mirada desde «Escenas»: no se guarda nada
+function escribe(o){if(ens)return;try{localStorage.setItem(KS,JSON.stringify(o));}catch(e){}}
 function guarda(borra){if(!G)return;const o=lee();if(borra)delete o.bat;else if(!B.suelta)o.bat={k:B.k,g:{...G,u:G.u.map(u=>({id:u.id,t:u.t,l:u.l,i:u.i,j:u.j,hp:u.hp,d:u.d,mv:u.mv,at:u.at,xp:u.xp}))},mas:B.mas,bon:B.bon,ley:B.ley};escribe(o);}
 
 // ---- dibujo ----
@@ -245,7 +255,7 @@ async function empieza(k,op,gu){op=op||{};B={...BAT[k],k,...op};B.a_=B.a_.concat
   try{mapa=await fetch(V+B.mapa+'.json').then(r=>{if(!r.ok)throw 0;return r.json();});}catch(e){toast('No se pudo cargar el mapa. Revisá la conexión');show('menu');return;}
   cierraEsc();anim=[];flo=[];ocupado=false;fase='yo';mancha=null;
   if(gu){G=gu;nid=Math.max(0,...G.u.map(u=>u.id))+1;}
-  else{G={t:1,pl:[B.pla,B.pe],u:[],p:mapa.p.map((q,n)=>({i:q[0],j:q[1],n:NOM[B.mapa][n],l:DUE[B.mapa][n],ob:OBJ[B.mapa][n]})),alerta:0};B.a_.forEach(q=>pone(q[0],0,q[1],q[2]));B.b_.forEach(q=>pone(q[0],1,q[1],q[2]));}
+  else{G={t:1,pl:[B.pla,B.pe],u:[],p:mapa.p.map((q,n)=>({i:q[0],j:q[1],n:NOM[B.mapa][n],l:DUE[B.mapa][n],ob:(B.ob||OBJ[B.mapa])[n]})),alerta:0};B.a_.forEach(q=>pone(q[0],0,q[1],q[2]));B.b_.forEach(q=>pone(q[0],1,q[1],q[2]));}
   new Set(G.u.map(u=>HOJA[T[u.t].h].s)).forEach(im);on=true;const j=vivas(0).find(u=>tipo(u).gen)||vivas(0)[0];sel=null;alc=null;mira=null;if(j){const p=pos(j.i,j.j);cam={x:p[0]-300,y:p[1]-215,m:null};}
   pinta();pide();if(!gu){guarda();toast(B.obj);}}
 function cierra(){on=false;G=null;anim=[];cancelAnimationFrame(raf);raf=0;LAM={};mancha=null;cierraEsc();}
@@ -256,15 +266,17 @@ function hoja(o){hist=1;E.style.display='block';E.style.background=o.fondo?'#1c1
   E.onclick=e=>{const b=e.target.closest('[data-q]');if(b)o.op[+b.dataset.q][2]();};}
 function retrato(t,d){const q=T[t],H=HOJA[q.h],k=H.w>50?2.05:2.5;return '<span style="display:block;flex:none;margin-right:'+-H.w*k*.34+'px;width:'+H.w*k+'px;height:'+H.h*k+'px;background:url('+V+H.s+') '+-(d*4)*H.w*k+'px '+-q.f*H.h*k+'px/'+16*H.w*k+'px '+H.f*H.h*k+'px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))"></span>';}
 function cierre(g){$('kPue').style.display='none';const v=vivas(0).length,f=alFin,b=B;hoja({f:b.a,t:g?'Victoria':'Derrota',p:[g?(b.def?'Aguantaron hasta el final. '+b.t+' sigue en pie.':'El campo es tuyo en '+Math.min(G.t,b.lim)+' turnos, con '+v+' tropas en pie.'):(v?'Se acabó el tiempo o se perdió el lugar que había que cuidar.':'No quedó ninguna tropa en pie.')],
-  op:g?[['Seguir','',()=>{cierraEsc();f?f(true,v):menuBat();}]]:[['Volver a intentar','Con las mismas tropas',()=>empieza(b.k,b.ley||{suelta:b.suelta})],[f&&!f.hist?'Aceptar la derrota':'Volver','',()=>{cierraEsc();f&&!f.hist?f(false,v):(cierra(),show('menu'));}]]});}
+  op:g?[['Seguir','',()=>{cierraEsc();f?f(true,v):menuBat();}]]:[['Volver a intentar','Con las mismas tropas',()=>empieza(b.k,b.ley||{suelta:b.suelta})],[f&&!f.hist?'Aceptar la derrota':'Volver','',()=>{cierraEsc();f&&!f.hist?f(false,v):alMenu();}]]});}
 
 // ---- batalla suelta ----
 const tarj=(k,x)=>'<button class="car" data-b="'+k+'"><i style="background-image:url('+V+BAT[k].mapa+'.webp)"></i><span><small>'+BAT[k].a+(BAT[k].nota?' · '+BAT[k].nota.toLowerCase():'')+'</small><b>'+BAT[k].t+'</b>'+BAT[k].txt+'</span></button>';
 const cab=(t,s)=>'<div style="display:flex;align-items:center;gap:12px"><button class="cuad panel" style="position:static;flex:none" data-x="1" aria-label="Volver al menú">'+flecha+'</button><div><h2>'+t+'</h2><div class="f">'+s+'</div></div></div>';
-function menuBat(){cierra();show('camp');hist=1;alFin=null;E.style.display='block';E.style.background='#1c120b';E.innerHTML='<div class="lista scroll">'+cab('Batallas','Elegí un combate')+'<div style="display:flex;gap:14px">'+tarj('costa')+tarj('mborore')+'</div></div>';
+function menuBat(){ens=null;cierra();show('camp');hist=1;alFin=null;E.style.display='block';E.style.background='#1c120b';E.innerHTML='<div class="lista scroll">'+cab('Batallas','Elegí un combate')+'<div style="display:flex;gap:14px">'+tarj('costa')+tarj('mborore')+'</div></div>';
   E.onclick=e=>{if(e.target.closest('[data-x]')){cierra();show('menu');return;}const b=e.target.closest('[data-b]');if(b){alFin=null;empieza(b.dataset.b,{suelta:1,ley:{suelta:1}});}};}
 // desde el mapa de territorios: se pelea por esa tierra
-function porTierra(o){cierra();show('camp');const k=o.el==='p'?'mborore':'costa',op={suelta:1,t:o.n,a:o.a,nota:''};op.ley={...op};alFin=(g)=>{cierra();o.fin(g);};empieza(k,op);}
+// la batalla final de la campaña
+function final(op,f){ens=null;cierra();show('camp');const o={suelta:1,...op};o.ley={...o};alFin=(g,v)=>{cierra();f(g,v);};empieza('carabelas',o);}
+function porTierra(o){ens=null;cierra();show('camp');const k=o.el==='p'?'mborore':'costa',op={suelta:1,t:o.n,a:o.a,nota:''};op.ley={...op};alFin=(g)=>{cierra();o.fin(g);};empieza(k,op);}
 
 // ===================== PARTE II · LOS PUEBLOS LIBRES =====================
 let C=null;const F=n=>V+n+'.webp',guardaC=()=>{const o=lee();o.art=C;escribe(o);};
@@ -296,11 +308,15 @@ const CAP={
   else if(buena){t='Una Comunidad con una silla vacía';p=['España, Portugal, Brasil y los pueblos de habla hispana firman como iguales, cada uno con su gobierno, y comparten comercio, defensa y asamblea.','Pero en la mesa falta gente. Los charrúas y los guaraníes que pelearon por ella miran la firma desde afuera. Esa deuda va a volver.'];}
   else if(n>=6){t='La Liga de los Pueblos';p=['Las coronas reconocen al Plata, pero la mesa común queda en un tratado de comercio. Lo que sí nace es otra cosa: una liga de provincias donde los pueblos nativos gobiernan su tierra y mandan sus propios diputados.','La puerta con España, Portugal y Brasil queda entornada.'];}
   else{t='Un tratado frágil';p=['Se firma un acuerdo entre España, Portugal, Brasil y el Plata, pero cada parte lo lee a su manera. No hay guerra, y tampoco hay confianza.','Los pueblos nativos siguen esperando la respuesta que pidieron en 1811.'];}
-  return {f:'Diciembre de 1820',t,fondo:F('purificacion'),fig:[['o_cha',0],['o_art',0],['o_mis',0]],p:p.concat(['Autonomía <b>'+a+'</b> · Unión <b>'+u+'</b> · Pueblos nativos <b>'+n+'</b>']),op:[['Jugar de nuevo','Hay cuatro finales',()=>{C=nueva();guardaC();capitulo();}],['Volver al menú','',()=>{cierra();show('menu');}]]};}};
+  return {f:'Diciembre de 1820',t,fondo:F('purificacion'),fig:[['o_cha',0],['o_art',0],['o_mis',0]],p:p.concat(['Autonomía <b>'+a+'</b> · Unión <b>'+u+'</b> · Pueblos nativos <b>'+n+'</b>']),op:ens?[['Volver a las escenas','',()=>alMenu()]]:[['Jugar de nuevo','Hay cuatro finales',()=>{C=nueva();guardaC();capitulo();}],['Volver al menú','',()=>alMenu()]]};}};
 const nueva=()=>({c:'ini',aut:3,uni:0,nat:2});
-function capitulo(){cierra();show('camp');const o=CAP[C.c]();hoja(o);const x=document.createElement('button');x.className='cuad panel';x.setAttribute('aria-label','Volver al menú');x.style.cssText='position:absolute;left:6px;top:6px';x.innerHTML=flecha;x.onclick=()=>{cierra();show('menu');};E.appendChild(x);}
-function artigas(otra){const o=lee();C=otra||!o.art||o.art.c==='fin'?nueva():o.art;if(!otra&&o.bat&&o.bat.k&&C.c!=='ini'&&SIG[o.bat.k]===C.c){show('camp');alFin=(g,v)=>{C.v=(C.v||0)+v;pasa(SIG2[o.bat.k])();};alFin.hist=1;empieza(o.bat.k,{mas:o.bat.mas,ley:o.bat.ley},o.bat.g);return;}if(otra){delete o.bat;escribe(o);}guardaC();capitulo();}
+const ORD=['ini','car','pie','cle','ins','tie','bor','rio','jun','mes'];
+function anota(){if(ens||!window.vistaEscena)return;if(C.c!=='fin'){ORD.slice(0,ORD.indexOf(C.c)+1).forEach(k=>window.vistaEscena('p_'+k));return;}ORD.forEach(k=>window.vistaEscena('p_'+k));window.vistaEscena('p_fin'+(10+((C.uni||0)>=6?0:2)+((C.nat||0)>=6?0:1)));}
+function ensayo(k,v,f){cierra();ens=f;C={...nueva(),cha:1,...v,c:k};capitulo();}
+const alMenu=()=>{const f=ens;ens=null;cierra();f?f():show('menu');};
+function capitulo(){cierra();show('camp');anota();const o=CAP[C.c]();hoja(o);const x=document.createElement('button');x.className='cuad panel';x.setAttribute('aria-label','Volver al menú');x.style.cssText='position:absolute;left:6px;top:6px';x.innerHTML=flecha;x.onclick=alMenu;E.appendChild(x);}
+function artigas(otra){ens=null;const o=lee();C=otra||!o.art||o.art.c==='fin'?nueva():o.art;if(!otra&&o.bat&&o.bat.k&&C.c!=='ini'&&SIG[o.bat.k]===C.c){show('camp');alFin=(g,v)=>{C.v=(C.v||0)+v;pasa(SIG2[o.bat.k])();};alFin.hist=1;empieza(o.bat.k,{mas:o.bat.mas,ley:o.bat.ley},o.bat.g);return;}if(otra){delete o.bat;escribe(o);}guardaC();capitulo();}
 const SIG={piedras:'pie',borja:'bor',mesa:'mes'},SIG2={piedras:'cle',borja:'rio',mesa:'fin'};
-window.campana={batallas:menuBat,artigas,porTierra,hay:()=>{const o=lee();return !!(o.art&&o.art.c!=='ini'&&o.art.c!=='fin');},
+window.campana={batallas:menuBat,artigas,porTierra,final,ensayo,hay:()=>{const o=lee();return !!(o.art&&o.art.c!=='ini'&&o.art.c!=='fin');},
  _t:{get G(){return G;},get B(){return B;},get C(){return C;},set C(v){C=v;},get fase(){return fase;},get ocupado(){return ocupado;},T,te,alcance,cuenta,lejos,vivas:l=>vivas(l),capitulo,empieza,elige,toca,terminar,pos,en,CAP,ataca,anda,tipo,key,libreEn}};
 })();
