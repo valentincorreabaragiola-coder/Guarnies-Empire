@@ -8,18 +8,24 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<style>html,body{margin:0;height:100%;background:#120c08;color:#f3e6c8;font:18px sans-serif}p{padding:24px;text-align:center}a{color:#f6cf7e}</style>
+<style>html,body{margin:0;height:100%;background:#120c08;color:#f3e6c8;font:18px sans-serif}p{padding:24px;text-align:center}a{color:#f6cf7e}#b{text-align:center}.bt{display:inline-block;margin:6px;padding:14px 24px;border-radius:9px;background:#a8321e;color:#fbf1dc;font-weight:700;text-decoration:none}</style>
 </head>
 <body>
 <p id="m">Abriendo Imperio Guaraní…</p>
+<div id="b" hidden><a class="bt" href="">Probar de nuevo</a><a class="bt" href="v020/reparar.html">Reparar el juego</a></div>
 <script>
 // Este ícono abre siempre la última versión del juego. Para cambiarla, cambiá solo esta carpeta (y la de sw.js):
 const ULTIMA='v020/';
 const aca=new URL('./',location.href).href,juego=new URL(ULTIMA,aca).href;
-fetch(juego+'index.html').then(r=>{if(!r.ok)throw 0;return r.text();}).then(h=>{
-  h=h.replace('<head>','<head><base href="'+juego+'">').replace('href="manifest.json"','href="'+aca+'manifest.json"').replace("register('sw.js')","register('"+aca+"sw.js',{scope:'"+aca+"'})");
-  document.open();document.write(h);document.close();
-}).catch(()=>{document.getElementById('m').innerHTML='No se pudo abrir el juego. Revisá la conexión y <a href="">probá de nuevo</a>.';});
+const m=document.getElementById('m'),bot=document.getElementById('b');let listo=false;
+const espera=setTimeout(()=>{if(!listo){m.textContent='La conexión está lenta. Sigo bajando el juego…';bot.hidden=false;}},6000);
+// si la conexión se traba, se corta y se prueba de nuevo: nunca queda esperando para siempre
+async function baja(n){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000+n*10000);
+  try{const r=await fetch(juego+'index.html',{signal:c.signal,cache:n?'reload':'default'});if(!r.ok)throw 0;return await r.text();}finally{clearTimeout(t);}}
+(async()=>{for(let n=0;n<3;n++){try{let h=await baja(n);if(!h.includes('id="menu"'))throw 0;listo=true;clearTimeout(espera);
+    h=h.replace('<head>','<head><base href="'+juego+'">').replace('href="manifest.json"','href="'+aca+'manifest.json"').replace("register('sw.js')","register('"+aca+"sw.js',{scope:'"+aca+"'})");
+    document.open();document.write(h);document.close();return;}catch(e){m.textContent='Se cortó la conexión. Pruebo otra vez…';bot.hidden=false;}}
+  m.textContent='No se pudo bajar el juego. Revisá la conexión.';})();
 </script>
 </body>
 </html>
