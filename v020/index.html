@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#20140c">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Imperio Guaraní · 0.27.2</title>
+<title>Imperio Guaraní · 0.27.3</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -105,7 +105,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.27.2 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.27.3 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1760,13 +1760,13 @@ const pronto=t=>()=>toast(t+': próximamente');
 // bandera de los Pueblos Libres: azul, blanco y azul con una franja roja cruzada
 DIB.bandera='<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M6 3v27" stroke="#c9955a" stroke-width="2.6" stroke-linecap="round"/><g stroke="#2a170b" stroke-width="1.3" stroke-linejoin="round"><path d="M7 5h20v5.300H7zM7 15.700h20V21H7z" fill="#4f8fcf"/><path d="M7 10.300h20v5.400H7z" fill="#f6f1e2"/><path d="M7 5h4.500L27 17.500V21h-4.500L7 8.500z" fill="#c8402c"/></g></svg>';
 const MENU=[
- {c:'barco',n:'Desembarco',i:'play',d:'Versión alfa, juego libre: llegá al Río de la Plata, armá tu campamento, amurallalo y defendelo.',sub:[['Jugar Desembarco','play',()=>window.abreDesembarco(),1]]},
- {c:'choza',n:'Campaña',i:'play',sub:[['Nueva campaña','play',()=>$('bNueva').click(),1],['Continuar','cont',()=>$('bCont').click()]]},
- {c:'persona',n:'One Life',i:'life',d:'Elegí un personaje y viví su vida entera: caminá por la aldea, salí al campo y viajá a otros pueblos.',sub:[['Jugar One Life','life',()=>$('bLife').click(),1]]},
- {c:'lanzas',n:'Batallas',i:'war',d:'Combate por turnos fuera de la aldea: cada tropa se mueve según su peso y el terreno.',sub:[['Elegir una batalla','war',()=>campana(c=>c.batallas()),1]]},
- {c:'bandera',n:'Parte II: Los Pueblos Libres',i:'play',d:'1811. Artigas, los charrúas y los guaraníes en la Banda Oriental. Una historia imaginada con tres batallas y cuatro finales.',sub:[['Seguir o empezar','play',()=>campana(c=>c.artigas()),1],['Empezar de nuevo','cont',()=>campana(c=>c.artigas(1))]]},
- {c:'libro',n:'Crónicas y extras',i:'book',sub:[['Crónicas','book',pronto('Crónicas')],['Galería','img',()=>location.href='../galeria.html'],['Demo anterior','old',()=>location.href='../dos-eras.html']]},
- {c:'engranaje',n:'Ajustes',i:'gear',vol:1,sub:[['Pantalla completa','full',()=>$('bFull').click()],['Cuenta de jugador','user',pronto('Cuentas de jugador')]]}];
+ {c:'barco',n:'Desembarco',i:'play',q:'Juego libre|Campamento|Murallas|Defensa',d:'Versión alfa, juego libre: llegá al Río de la Plata, armá tu campamento, amurallalo y defendelo.',sub:[['Jugar Desembarco','play',()=>window.abreDesembarco(),1]]},
+ {c:'choza',n:'Campaña',i:'play',q:'La historia|principal|Desde 1516',sub:[['Nueva campaña','play',()=>$('bNueva').click(),1],['Continuar','cont',()=>$('bCont').click()]]},
+ {c:'persona',n:'One Life',i:'life',q:'Una vida|entera|Un personaje',d:'Elegí un personaje y viví su vida entera: caminá por la aldea, salí al campo y viajá a otros pueblos.',sub:[['Jugar One Life','life',()=>$('bLife').click(),1]]},
+ {c:'lanzas',n:'Batallas',i:'war',q:'Por turnos|Fuera de|la aldea',d:'Combate por turnos fuera de la aldea: cada tropa se mueve según su peso y el terreno.',sub:[['Elegir una batalla','war',()=>campana(c=>c.batallas()),1]]},
+ {c:'bandera',n:'Parte II: Los Pueblos Libres',i:'play',q:'1811|Artigas|Banda Oriental',d:'1811. Artigas, los charrúas y los guaraníes en la Banda Oriental. Una historia imaginada con tres batallas y cuatro finales.',sub:[['Seguir o empezar','play',()=>campana(c=>c.artigas()),1],['Empezar de nuevo','cont',()=>campana(c=>c.artigas(1))]]},
+ {c:'libro',n:'Crónicas y extras',i:'book',q:'Crónicas|Galería|Demo anterior',sub:[['Crónicas','book',pronto('Crónicas')],['Galería','img',()=>location.href='../galeria.html'],['Demo anterior','old',()=>location.href='../dos-eras.html']]},
+ {c:'engranaje',n:'Ajustes',i:'gear',q:'Música|Pantalla|Cuenta',vol:1,sub:[['Pantalla completa','full',()=>$('bFull').click()],['Cuenta de jugador','user',pronto('Cuentas de jugador')]]}];
 const css=document.createElement('style');css.textContent=
  '#mpBar{position:absolute;right:16px;top:14px;z-index:7;display:flex;gap:6px}'+
  '.mpSq,.cuad{width:46px;height:46px;padding:0;border-radius:9px;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s}'+
@@ -1777,12 +1777,16 @@ const css=document.createElement('style');css.textContent=
  '.mItem{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:8px;font:800 14px "Alegreya Sans",sans-serif;text-align:left}'+
  '.mVol{background:#3b2616;border:1px solid #7a5530;border-radius:8px;padding:8px 12px 4px}.mVol div{display:flex;justify-content:space-between;align-items:center;font:800 14px "Alegreya Sans",sans-serif;color:#f3e6c8}.mVol output{color:#f6cf7e}'+
  '.mVol input{display:block;width:100%;height:40px;margin:0;accent-color:#e8c77a;touch-action:none}'+
- '@media (prefers-reduced-motion:reduce){#mpDrop,#mpDrop.on,.mpSq{transition:none}}';
+ '#mpBar{touch-action:none;-webkit-touch-callout:none}.mpSq svg{pointer-events:none}.mpSq.mira{border-color:#f6cf7e;background:#4a3019}'+
+ '#mpTip{position:absolute;top:64px;z-index:8;width:124px;pointer-events:none;text-align:center;clip-path:inset(0 0 100% 0);transform:translateY(-14px);opacity:0;visibility:hidden;text-shadow:0 0 3px #120c08,0 1px 3px #120c08,0 0 8px rgba(18,12,8,.85);transition:transform .32s cubic-bezier(.2,.8,.2,1),clip-path .32s ease-out,opacity .2s,visibility 0s .32s}'+
+ '#mpTip.on{clip-path:inset(-8px -8px -8px -8px);transform:none;opacity:.9;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),clip-path .32s ease-out,opacity .2s}'+
+ '#mpTip b{display:block;font:400 18px/1.15 "Marcellus SC",serif;color:#ffe3a0;margin-bottom:4px}#mpTip span{display:block;font-size:14px;font-weight:700;line-height:1.4;color:#fbf1dc}'+
+ '@media (prefers-reduced-motion:reduce){#mpDrop,#mpDrop.on,.mpSq,#mpTip,#mpTip.on{transition:none}}';
 document.head.appendChild(css);
 const bar=document.createElement('div');bar.id='mpBar';
 bar.innerHTML=MENU.map((m,k)=>'<button class="mpSq panel" data-m="'+k+'" aria-expanded="false" aria-controls="mpDrop" aria-label="'+m.n+'">'+DIB[m.c]+'</button>').join('');
 const dr=document.createElement('div');dr.id='mpDrop';dr.className='panel';
-const ver=document.createElement('div');ver.textContent='Versión 0.27.2 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:11px;color:#e6d3ac;text-shadow:0 1px 4px #000';
+const ver=document.createElement('div');ver.textContent='Versión 0.27.3 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:11px;color:#e6d3ac;text-shadow:0 1px 4px #000';
 menu.append(ver,bar,dr);
 let cur=-1;
 const mark=()=>[...bar.children].forEach((b,k)=>b.setAttribute('aria-expanded',k===cur));
@@ -1794,11 +1798,26 @@ function open(k){cur=k;const m=MENU[k],M=window.musica;
   if(m.vol){volTxt();$('mVolR').addEventListener('input',e=>{M.set(+e.target.value);volTxt();});}
   const q=bar.children[k];dr.style.setProperty('--ox',(q.offsetLeft+q.offsetWidth/2)+'px');dr.classList.add('on');mark();}
 function close(){cur=-1;dr.classList.remove('on');mark();}
-bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.m;k===cur?close():open(k);});
+// Dedo apretado sobre un cuadrito: baja un cartelito que dice qué es. Sin soltar, se puede deslizar a los otros. Un toque corto abre el menú como siempre.
+const tip=document.createElement('div');tip.id='mpTip';tip.setAttribute('role','tooltip');menu.append(tip);
+let tEsp=0,tFin=0,mira=-1,dedo=null,x0=0,y0=0,tragar=false;
+function tipVer(k){if(k===mira)return;mira=k;clearTimeout(tFin);const m=MENU[k],q=bar.children[k];tip.innerHTML='<b>'+m.n+'</b>'+m.q.split('|').map(t=>'<span>'+t+'</span>').join('');
+  const c=bar.offsetLeft+q.offsetLeft+q.offsetWidth/2,x=c-62;tip.style.left=x+'px';tip.classList.add('on');
+  [...bar.children].forEach((b,j)=>b.classList.toggle('mira',j===k));if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}}
+function tipFuera(){clearTimeout(tEsp);clearTimeout(tFin);dedo=null;mira=-1;tip.classList.remove('on');[...bar.children].forEach(b=>b.classList.remove('mira'));}
+bar.addEventListener('pointerdown',e=>{const b=e.target.closest('.mpSq');if(!b||dedo!==null||e.button>0)return;tipFuera();tragar=false;dedo=e.pointerId;x0=e.clientX;y0=e.clientY;
+  tEsp=setTimeout(()=>{tragar=true;close();tipVer(+b.dataset.m);},380);});
+addEventListener('pointermove',e=>{if(e.pointerId!==dedo)return;
+  if(mira<0){if(Math.hypot(e.clientX-x0,e.clientY-y0)>14)clearTimeout(tEsp);return;}
+  const o=document.elementFromPoint(e.clientX,e.clientY),b=o&&o.closest('#mpBar .mpSq');if(b)tipVer(+b.dataset.m);});
+addEventListener('pointerup',e=>{if(e.pointerId!==dedo)return;clearTimeout(tEsp);dedo=null;if(mira>=0)tFin=setTimeout(tipFuera,1200);});
+addEventListener('pointercancel',e=>{if(e.pointerId===dedo)tipFuera();});
+bar.addEventListener('contextmenu',e=>e.preventDefault());
+bar.addEventListener('click',e=>{if(tragar&&e.detail){tragar=false;return;}tipFuera();const b=e.target.closest('button');if(!b)return;const k=+b.dataset.m;k===cur?close():open(k);});
 dr.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const f=MENU[cur].sub[+b.dataset.s][2];
   if(b.textContent!=='Nueva campaña')close();f();});   // "Nueva campaña" puede pedir un segundo toque: el menú queda abierto
 menu.addEventListener('pointerdown',e=>{if(cur>=0&&!dr.contains(e.target)&&!bar.contains(e.target))close();});
-const _sh=show;show=function(id){close();_sh(id);};
+const _sh=show;show=function(id){close();tipFuera();_sh(id);};
 })();
 
 // ===== Versión 0.20 · Proyección isométrica 2:1 =====
