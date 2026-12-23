@@ -1,6 +1,6 @@
 {
-  "name": "Imperio Guaraní 0.20 · isométrico",
-  "short_name": "Guaraní iso",
+  "name": "Imperio Guaraní",
+  "short_name": "Imperio Guaraní",
   "description": "Estrategia por turnos: los guaraníes y la llegada de Solís, 1516.",
   "start_url": "./index.html",
   "scope": "./",
