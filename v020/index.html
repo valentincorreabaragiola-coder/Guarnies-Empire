@@ -1843,9 +1843,9 @@ const lee=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return nu
 const hj=document.createElement('div');hj.id='mpHoja';hj.setAttribute('role','dialog');hj.style.cssText='position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(18,12,8,.72)';menu.append(hj);
 function hoja(t,h){hj.innerHTML='<div class="panel" style="width:600px;max-height:350px;padding:14px 18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center"><h2 style="margin:0;flex:1;font:400 24px Marcellus SC,serif;color:#fbf1dc">'+t+'</h2><button class="cuad panel" style="position:static" data-hx="1" aria-label="Cerrar">✕</button></div><div class="scroll" style="display:flex;flex-direction:column;gap:7px;min-height:0">'+h+'</div></div>';hj.style.display='flex';}
 const ficha=(t,d,x)=>'<div style="background:#3b2616;border:1px solid #5a3c20;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:10px"><div style="flex:1"><b style="font-size:15px;color:#fbf1dc">'+t+'</b><div style="font-size:13px;line-height:1.35;color:#d9c39a">'+d+'</div></div>'+(x||'')+'</div>';
-function resumen(){const c=lee(KEY),d=lee('imperio-desembarco'),v=lee('imperio-onelife'),R=[];
+function resumen(){const c=lee(KEY),v=lee('imperio-onelife'),R=[];
   if(c&&c.stock&&(c.turn>1||c.hist)){const y=1516+(c.salto||0)+Math.floor((c.turn-1)/4),h=c.hist;R.push(['camp','Campaña · año '+y,'Turno '+c.turn+', tensión '+Math.round(c.tension)+'%.'+(h&&h.arbol&&h.arbol.length?' El fuego pasó por '+limpio(h.arbol.join(', '))+'.':''),KEY]);}
-  if(d&&d.niv)R.push(['des','Desembarco · '+(d.l==='e'?'españoles':'guaraníes'),(d.niv.centro?'Campamento de nivel '+d.niv.centro:'Recién llegados a la costa')+', '+(d.ol===1?'un asalto':d.ol+' asaltos')+' hasta ahora, '+Math.max(1,Math.round(d.t/60))+' min de juego.','imperio-desembarco']);
+  [['des','Desembarco',''],['desr','Desembarco realista','-real']].forEach(m=>{const d=lee('imperio-desembarco'+m[2]);if(d&&d.niv)R.push([m[0],m[1]+' · '+(d.l==='e'?'españoles':'guaraníes'),(d.niv.centro?'Campamento de nivel '+d.niv.centro:'Recién llegados a la costa')+', '+(d.ol===1?'un asalto':d.ol+' asaltos')+' hasta ahora, '+Math.max(1,Math.round(d.t/60))+' min de juego.','imperio-desembarco'+m[2]]);});
   if(v&&v.n)R.push(['vida','One Life · '+limpio(v.n),(16+Math.floor(v.play/60))+' años, prestigio '+v.pr+'. La vida sigue en pausa.','imperio-onelife']);return R;}
 function hojaCronicas(){const V=lee('imperio-onelife-cronicas')||[],R=resumen();
   hoja('Crónicas',R.map(q=>ficha(q[1],q[2])).join('')+V.map(e=>ficha(limpio(e.n)+', '+limpio(e.c).toLowerCase(),'Vivió '+limpio(e.age)+' años. '+limpio(e.ti)+' con prestigio '+limpio(e.pr)+(e.kids?', '+limpio(e.kids)+(e.kids>1?' hijos':' hijo'):'')+'.')).join('')||'<p style="margin:0;font-size:14px;color:#d9c39a">Todavía no hay nada escrito. Jugá la Campaña, el Desembarco o una vida, y se cuenta acá.</p>');}
@@ -1853,24 +1853,27 @@ function hojaPartidas(){const R=resumen();
   hoja('Partidas guardadas','<p style="margin:0;font-size:13px;color:#d9c39a">Se guardan solas en este celular.</p>'+(R.map(q=>ficha(q[1],q[2],'<button class="btn-wood" data-bo="'+q[0]+'" style="min-width:104px;height:44px;border-radius:7px;font:800 13px Alegreya Sans,sans-serif">Borrar</button>')).join('')||'<p style="margin:0;font-size:14px;color:#d9c39a">No hay ninguna partida todavía.</p>'));}
 let borra='';hj.addEventListener('click',e=>{if(e.target===hj||e.target.closest('[data-hx]')){hj.style.display='none';borra='';return;}const b=e.target.closest('[data-bo]');if(!b)return;const k=b.dataset.bo;
   if(borra!==k){borra=k;hj.querySelectorAll('[data-bo]').forEach(x=>x.textContent=x===b?'¿Seguro?':'Borrar');return;}
-  borra='';try{if(k==='vida')window.olvidaVida();if(k==='des')localStorage.removeItem('imperio-desembarco');if(k==='camp'){localStorage.removeItem(KEY);S=fresh();}}catch(_){}hojaPartidas();toast('Partida borrada');});
+  borra='';try{if(k==='vida')window.olvidaVida();if(k==='des'||k==='desr')localStorage.removeItem('imperio-desembarco'+(k==='desr'?'-real':''));if(k==='camp'){localStorage.removeItem(KEY);S=fresh();}}catch(_){}hojaPartidas();toast('Partida borrada');});
 // bandera de los Pueblos Libres: azul, blanco y azul con una franja roja cruzada
 DIB.bandera='<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M6 3v27" stroke="#c9955a" stroke-width="2.6" stroke-linecap="round"/><g stroke="#2a170b" stroke-width="1.3" stroke-linejoin="round"><path d="M7 5h20v5.300H7zM7 15.700h20V21H7z" fill="#4f8fcf"/><path d="M7 10.320h20v5.400H7z" fill="#f6f1e2"/><path d="M7 5h4.500L27 17.500V21h-4.500L7 8.500z" fill="#c8402c"/></g></svg>';
+DIB.mapa='<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke-linejoin="round"><path d="M3 7.500l8-3.500 10 3.500 8-3.500v21l-8 3.500-10-3.500-8 3.500z" fill="#7f8f4a" stroke="#2a170b" stroke-width="1.400"/><path d="M3 19c5-1 7 3 12 1s6-6 14-6v11l-8 3.500-10-3.500-8 3.500z" fill="#a8875c" stroke="#e6d3a0" stroke-width="1.200"/><path d="M11 4v21M21 7.500v21" stroke="#2a170b" stroke-opacity=".45" stroke-width="1.200"/><path d="M16 17.500c-4-5-5-6.500-5-8.700a5 5 0 0110 0c0 2.200-1 3.700-5 8.700z" fill="#d8452e" stroke="#2a170b" stroke-width="1.300"/><circle cx="16" cy="8.800" r="1.900" fill="#fff3c4"/></svg>';
 const MENU=[
- {c:'barco',n:'Desembarco',i:'play',q:'Juego libre|Campamento|Murallas|Defensa',d:'Versión alfa, juego libre: llegá al Río de la Plata, armá tu campamento, amurallalo y defendelo.',sub:[['Jugar Desembarco','play',()=>window.abreDesembarco(),1]]},
+ {c:'barco',n:'Desembarco',i:'play',q:'Juego libre|Campamento|Murallas|Defensa',d:'Versión alfa, juego libre: llegá al Río de la Plata, armá tu campamento, amurallalo y defendelo.',sub:[['Jugar Desembarco','play',()=>window.abreDesembarco(0),1]]},
+ {c:'mapa',n:'Desembarco realista',d:'El mismo desembarco, con el terreno pintado como una foto aérea del río San Juan. Tiene su propia partida.',sub:[['Jugar en el mapa realista','play',()=>window.abreDesembarco(1),1]]},
  {c:'choza',n:'Campaña',i:'play',q:'La historia|principal|Desde 1516',sub:[['Nueva campaña','play',()=>$('bNueva').click(),1],['Continuar','cont',()=>$('bCont').click()]]},
  {c:'persona',n:'One Life',i:'life',q:'Una vida|entera|Un personaje',d:'Elegí un personaje y viví su vida entera: caminá por la aldea, salí al campo y viajá a otros pueblos.',sub:[['Jugar One Life','life',()=>$('bLife').click(),1]]},
  {c:'lanzas',n:'Batallas',i:'war',q:'Por turnos|Fuera de|la aldea',d:'Combate por turnos fuera de la aldea: cada tropa se mueve según su peso y el terreno.',sub:[['Elegir una batalla','war',()=>campana(c=>c.batallas()),1]]},
- {c:'bandera',n:'Parte II: Los Pueblos Libres',i:'play',q:'1811|Artigas|Banda Oriental',d:'1811. Artigas, los charrúas y los guaraníes en la Banda Oriental. Una historia imaginada con tres batallas y cuatro finales.',sub:[['Seguir o empezar','play',()=>campana(c=>c.artigas()),1],['Empezar de nuevo','cont',()=>campana(c=>c.artigas(1))]]},
- {c:'libro',n:'Crónicas y extras',i:'book',q:'Crónicas|Galería|Demo anterior',sub:[['Crónicas','book',()=>hojaCronicas()],['Galería','img',()=>location.href='../galeria.html'],['Demo anterior','old',()=>location.href='../dos-eras.html']]},
+ {c:'bandera',n:'Parte II: Los Pueblos Libres',k:'Los Pueblos Libres',i:'play',q:'1811|Artigas|Banda Oriental',d:'1811. Artigas, los charrúas y los guaraníes en la Banda Oriental. Una historia imaginada con tres batallas y cuatro finales.',sub:[['Seguir o empezar','play',()=>campana(c=>c.artigas()),1],['Empezar de nuevo','cont',()=>campana(c=>c.artigas(1))]]},
+ {c:'libro',n:'Crónicas y extras',k:'Crónicas',i:'book',q:'Crónicas|Galería|Demo anterior',sub:[['Crónicas','book',()=>hojaCronicas()],['Galería','img',()=>location.href='../galeria.html'],['Demo anterior','old',()=>location.href='../dos-eras.html']]},
  {c:'engranaje',n:'Ajustes',i:'gear',q:'Música|Pantalla|Partidas',vol:1,sub:[['Pantalla completa','full',()=>$('bFull').click()],['Partidas guardadas','user',()=>hojaPartidas()]]}];
 const css=document.createElement('style');css.textContent=
  '#mpBar{position:absolute;right:16px;top:14px;z-index:7;display:flex;gap:6px}'+
  '.mpSq,.cuad{width:46px;height:46px;padding:0;border-radius:9px;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s}'+
  '.mpSq:active,.cuad:active{transform:scale(.94)}.mpSq[aria-expanded=true],.cuad[aria-expanded=true]{background:#6e4a26;border-color:#f6cf7e}'+
- '#mpDrop{position:absolute;right:16px;top:68px;z-index:7;width:294px;padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px;transform-origin:var(--ox,50%) 0;transform:scale(.2);opacity:0;visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .16s,visibility 0s .24s}'+
+ '#mpDrop{position:absolute;right:16px;top:68px;z-index:7;width:294px;padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px;transform-origin:calc(100% - 23px) 0;transform:scale(.2);opacity:0;visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .16s,visibility 0s .24s}'+
  '#mpDrop.on{transform:none;opacity:1;visibility:visible;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .16s}'+
  '#mpDrop h2{margin:0 2px;font:400 19px "Marcellus SC",serif;color:#fbf1dc}#mpDrop p{margin:0 2px;font-size:13px;line-height:1.35;color:#d9c39a}'+
+ '#mpDrop.raiz{width:356px}.mGr{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mMo{height:54px;min-width:0;padding:0 8px;border-radius:8px;display:flex;align-items:center;gap:8px;text-align:left;font:800 14px/1.1 "Alegreya Sans",sans-serif}.mMo svg{flex:none}.mCab{display:flex;align-items:center;gap:8px}.mCab h2{flex:1}.mCab .cuad{position:static;flex:none}'+
  '.mItem{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:8px;font:800 14px "Alegreya Sans",sans-serif;text-align:left}'+
  '.mVol{background:#3b2616;border:1px solid #7a5530;border-radius:8px;padding:8px 12px 4px}.mVol div{display:flex;justify-content:space-between;align-items:center;font:800 14px "Alegreya Sans",sans-serif;color:#f3e6c8}.mVol output{color:#f6cf7e}'+
  '.mVol input{display:block;width:100%;height:40px;margin:0;accent-color:#e8c77a;touch-action:none}'+
@@ -1881,39 +1884,40 @@ const css=document.createElement('style');css.textContent=
  '@media (prefers-reduced-motion:reduce){#mpDrop,#mpDrop.on,.mpSq,#mpTip,#mpTip.on{transition:none}}';
 document.head.appendChild(css);
 const bar=document.createElement('div');bar.id='mpBar';
-bar.innerHTML=MENU.map((m,k)=>'<button class="mpSq panel" data-m="'+k+'" aria-expanded="false" aria-controls="mpDrop" aria-label="'+m.n+'">'+DIB[m.c]+'</button>').join('');
+bar.innerHTML='<button class="mpSq panel" aria-expanded="false" aria-controls="mpDrop" aria-label="Menú: modos de juego">'+DIB.choza+'</button>';
 const dr=document.createElement('div');dr.id='mpDrop';dr.className='panel';
 const ver=document.createElement('div');ver.textContent='© 2026 Valentín Correa · Versión 0.33 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:12px;color:#e6d3ac;text-shadow:0 1px 4px #000';
 menu.append(ver,bar,dr);
-let cur=-1;
-const mark=()=>[...bar.children].forEach((b,k)=>b.setAttribute('aria-expanded',k===cur));
+const RAIZ=99;let cur=-1;   // -1: cerrado; RAIZ: la lista de modos; otro número: el submenú de ese modo
+const mark=()=>bar.firstChild.setAttribute('aria-expanded',cur>=0);
+function raiz(){cur=RAIZ;dr.innerHTML='<h2>Modos de juego</h2><div class="mGr">'+MENU.map((m,k)=>'<button class="mMo btn-wood" data-k="'+k+'">'+DIB[m.c]+'<span>'+(m.k||m.n)+'</span></button>').join('')+'</div>';dr.classList.add('on','raiz');mark();}
 function volTxt(){const M=window.musica;$('mVolO').textContent=M.on&&M.vol?M.vol+'%':'Apagada';}
 function open(k){cur=k;const m=MENU[k],M=window.musica;
-  dr.innerHTML='<h2>'+m.n+'</h2>'+(m.d?'<p>'+m.d+'</p>':'')+
+  dr.innerHTML='<div class="mCab"><button class="cuad panel" data-v="1" aria-label="Volver a los modos de juego"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c77a" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>'+m.n+'</h2></div>'+(m.d?'<p>'+m.d+'</p>':'')+
    (m.vol?'<div class="mVol"><div><label for="mVolR">Volumen de la música</label><output id="mVolO" for="mVolR"></output></div><input id="mVolR" type="range" min="0" max="100" step="5" value="'+(M.on?M.vol:0)+'"></div>':'')+
    m.sub.map((s,j)=>'<button class="mItem '+(s[3]?'btn-red':'btn-wood')+'" data-s="'+j+'">'+ico(s[1])+s[0]+'</button>').join('');
   if(m.vol){volTxt();$('mVolR').addEventListener('input',e=>{M.set(+e.target.value);volTxt();});}
-  const q=bar.children[k];dr.style.setProperty('--ox',(q.offsetLeft+q.offsetWidth/2)+'px');dr.classList.add('on');mark();}
+  dr.classList.remove('raiz');dr.classList.add('on');mark();}
 function close(){cur=-1;dr.classList.remove('on');mark();}
-// Dedo apretado sobre un cuadrito: baja un cartelito que dice qué es. Sin soltar, se puede deslizar a los otros. Un toque corto abre el menú como siempre.
+// Dedo apretado sobre el ícono: baja un cartelito que dice qué hay adentro. Un toque corto abre el menú como siempre.
 const tip=document.createElement('div');tip.id='mpTip';tip.setAttribute('role','tooltip');menu.append(tip);
 let tEsp=0,tFin=0,mira=-1,dedo=null,x0=0,y0=0,tragar=false;
-function tipVer(k){if(k===mira)return;mira=k;clearTimeout(tFin);const m=MENU[k],q=bar.children[k];tip.innerHTML='<b>'+m.n+'</b>'+m.q.split('|').map(t=>'<span>'+t+'</span>').join('');
-  const c=bar.offsetLeft+q.offsetLeft+q.offsetWidth/2,x=c-62;tip.style.left=x+'px';tip.classList.add('on');
-  [...bar.children].forEach((b,j)=>b.classList.toggle('mira',j===k));if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}}
+function tipVer(sola){if(mira===0)return;mira=0;clearTimeout(tFin);const q=bar.firstChild;tip.innerHTML='<b>Jugar</b><span>Modos de juego</span><span>Crónicas</span><span>Ajustes</span>';
+  tip.style.left=Math.min(844-130,bar.offsetLeft+q.offsetWidth/2-62)+'px';tip.classList.add('on');q.classList.add('mira');if(!sola&&navigator.vibrate)try{navigator.vibrate(12);}catch(e){}}
 function tipFuera(){clearTimeout(tEsp);clearTimeout(tFin);dedo=null;mira=-1;tip.classList.remove('on');[...bar.children].forEach(b=>b.classList.remove('mira'));}
 bar.addEventListener('pointerdown',e=>{const b=e.target.closest('.mpSq');if(!b||dedo!==null||e.button>0)return;tipFuera();tragar=false;dedo=e.pointerId;x0=e.clientX;y0=e.clientY;
-  tEsp=setTimeout(()=>{tragar=true;close();tipVer(+b.dataset.m);},380);});
+  tEsp=setTimeout(()=>{tragar=true;close();tipVer();},380);});
 addEventListener('pointermove',e=>{if(e.pointerId!==dedo)return;
-  if(mira<0){if(Math.hypot(e.clientX-x0,e.clientY-y0)>14)clearTimeout(tEsp);return;}
-  const o=document.elementFromPoint(e.clientX,e.clientY),b=o&&o.closest('#mpBar .mpSq');if(b)tipVer(+b.dataset.m);});
+  if(mira<0&&Math.hypot(e.clientX-x0,e.clientY-y0)>14)clearTimeout(tEsp);});
 addEventListener('pointerup',e=>{if(e.pointerId!==dedo)return;clearTimeout(tEsp);dedo=null;if(mira>=0)tFin=setTimeout(tipFuera,1200);});
 addEventListener('pointercancel',e=>{if(e.pointerId===dedo)tipFuera();});
 bar.addEventListener('contextmenu',e=>e.preventDefault());
-bar.addEventListener('click',e=>{if(tragar&&e.detail){tragar=false;return;}tipFuera();const b=e.target.closest('button');if(!b)return;const k=+b.dataset.m;k===cur?close():open(k);});
-dr.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const f=MENU[cur].sub[+b.dataset.s][2];
+bar.addEventListener('click',e=>{if(tragar&&e.detail){tragar=false;return;}tipFuera();const b=e.target.closest('button');if(!b)return;tipFuera();cur>=0?close():raiz();});
+dr.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g){open(+g.dataset.k);return;}if(e.target.closest('[data-v]')){raiz();return;}const b=e.target.closest('[data-s]');if(!b)return;const f=MENU[cur].sub[+b.dataset.s][2];
   if(b.textContent!=='Nueva campaña')close();f();});   // "Nueva campaña" puede pedir un segundo toque: el menú queda abierto
 menu.addEventListener('pointerdown',e=>{if(cur>=0&&!dr.contains(e.target)&&!bar.contains(e.target))close();});
+// al entrar, el cartelito asoma unos segundos para mostrar dónde se juega
+setTimeout(()=>{if(cur<0&&dedo===null&&menu.classList.contains('on')&&!document.getElementById('ageGate')){tipVer(1);tFin=setTimeout(tipFuera,4200);}},1200);
 const _sh=show;show=function(id){close();tipFuera();_sh(id);};
 })();
 
@@ -2355,7 +2359,8 @@ renderPanels();renderDrawer();
 // Juego libre: se llega a la costa del Río de la Plata, se juntan recursos caminando, se levanta el campamento,
 // se amuralla, se entrenan tropas en una sola barraca que mejora y se reza en el templo para juntar fe.
 (function(){
-const AK='imperio-desembarco',V='assets/vida/',CX=640,CY=430,W=1400,H=900,EDGE=6.3;
+let AK='imperio-desembarco',real=false;   // real: modo Desembarco realista, con su propia partida
+const V='assets/vida/',CX=640,CY=430,W=1400,H=900,EDGE=6.3;
 const iso=(x,y)=>[CX+(x-y)*32,CY+(x+y)*16],inv=(px,py)=>{const a=(px-CX)/32,b=(py-CY)/16;return [(a+b)/2,(b-a)/2];};
 const orilla=y=>9.6+.5*Math.sin(y*.42+.6)+.3*Math.sin(y*.95),rnd=Math.random,dist=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.5);
 const RC={mad:['Madera','#b07a42'],pie:['Piedra','#c4c0b4'],com:['Comida','#f0bf3a'],oro:['Oro','#ffd84a']};
@@ -2401,7 +2406,7 @@ css.textContent+='#aObj.aGuia{padding:7px 14px;border:1px solid #e8c77a;line-hei
 const senD=document.createElement('div');senD.className='senales';sec.insertBefore(senD,$('aPan'));senD.addEventListener('click',e=>{const b=e.target.closest('[data-se]');if(!b||!A)return;if(b.dataset.se==='emi'){if(A.emi){char=null;A.emi.ab=1;dest={x:A.emi.x+14,y:A.emi.y+8};}return;}const p=POB.find(q=>q.id===b.dataset.se);char=null;dest=pieP(p);toast('Vas caminando: '+p.n);});
 const cv=$('aCv'),cx=cv.getContext('2d');let R=1;
 const IM={};function im(n){if(!IM[n]){const i=new Image();i.src=V+n;IM[n]=i;}return IM[n];}
-const ok=i=>i.complete&&i.naturalWidth>0,suelos=()=>CF.real?'plata_real.webp':'plata.jpg';
+const ok=i=>i.complete&&i.naturalWidth>0,suelos=()=>real?'plata_real.webp':'plata.jpg';
 // Láminas: cada hoja de dibujos se achica una sola vez, con la mejor calidad, al tamaño exacto en píxeles de esta pantalla.
 // Después cada figura se copia tal cual, sin volver a escalarla en cada cuadro.
 let LAM={},lamDp=0,DP=1;const px=v=>Math.round(v*DP)/DP;
@@ -2711,7 +2716,7 @@ function dedoG(){if(!gU||!gU.dedo||joy&&joy.on)return;const k=pulso%2.2,q=Math.m
 // Administrador: el usuario y la clave los verifica Firebase, acá no hay ninguna clave escrita.
 // key: clave web del proyecto (no es secreta). uid: identificador del único usuario que es administrador.
 const FB={key:'',uid:''},CK='imperio-modos';
-const CF=(()=>{let c={};try{c=JSON.parse(localStorage.getItem(CK))||{};}catch(e){}return Object.assign({chi:0,inm:0,real:0,niv:'b',pin:'',inf:1,adm:''},c);})();
+const CF=(()=>{let c={};try{c=JSON.parse(localStorage.getItem(CK))||{};}catch(e){}return Object.assign({chi:0,inm:0,niv:'b',pin:'',inf:1,adm:''},c);})();
 const guCF=()=>{try{localStorage.setItem(CK,JSON.stringify(CF));}catch(e){}},esAdm=()=>!!FB.uid&&CF.adm===FB.uid,inf=()=>!!CF.chi||!!CF.inm||(esAdm()&&!!CF.inf);
 async function entraAdm(u,c){if(!FB.key)return 'Falta conectar el juego con Firebase.';try{const q=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:u,password:c,returnSecureToken:true})}),j=await q.json();if(!q.ok)return /TOO_MANY/.test((j.error||{}).message||'')?'Demasiados intentos. Esperá un rato.':'El usuario o la clave no coinciden.';if(j.localId!==FB.uid)return 'Esa cuenta no es de administrador.';CF.adm=j.localId;guCF();return '';}catch(e){return 'No hay conexión. Probá de nuevo.';}}
 // ---- modo Inmortal: nunca se muere, pero la energía baja y las caídas debilitan; los saqueadores son maestros de kung fu ----
@@ -2975,11 +2980,11 @@ function arranca(){mapaA=false;mp.style.display='none';yo=null;if(!CHAR)charcos(
   const p=A.llego?[A.x,A.y]:iso(8.6,2);yo={x:p[0],y:p[1],hp:A.hp||100,d:2,ph:0,mv:0,cd:0};mar=null;bote=null;est=[];avisoR=0;gU=null;if(!A.llego)zarpa();const q=mar?camMar(mar):[Math.max(0,Math.min(W-844,p[0]-422)),Math.max(0,Math.min(H-390,p[1]-205))];cam.x=q[0];cam.y=q[1];
   const im0=[...(A.l==='e'?['carabela_ancla'].concat(mar?['carabela_mar','bote']:[]):['canoa_mar']),'fogata','cosas','tropas','personajes','gente','muro_fondo','muro_frente'];im0.forEach(n=>im(n+'.webp'));im(suelos());[1,2,3].forEach(n=>{im('centro_'+A.l+n+'.webp');im('barraca_'+A.l+n+'.webp');});im('casa_'+A.l+'.webp');
   on=true;ult=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(cuadro);pinta();if(A.vid!==undefined&&A.vid<=0&&!inf())pregunta(1);}
-function abre(){pre=null;vv.style.display='none';show('alfa');const g=leer(),I=$('aIni');I.style.display='flex';
+function abre(r){if(r===0||r===1){real=!!r;AK='imperio-desembarco'+(r?'-real':'');}pre=null;vv.style.display='none';show('alfa');const g=leer(),I=$('aIni');I.style.display='flex';
   const fg=(l)=>{const f=FIG[l].lider,n={tropas:7,personajes:8}[f[0]];return '<span aria-hidden="true" style="display:block;width:84px;height:98px;background:url('+V+f[0]+'.webp) '+-4*84+'px '+-f[1]*98+'px/'+16*84+'px '+n*98+'px"></span>';};
-  I.innerHTML='<div class="panel" style="width:560px;padding:16px 20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center"><div style="font:400 24px Marcellus SC,serif;color:#fbf1dc;flex:1">Desembarco <small style="font:800 12px sans-serif;color:#f6cf7e">ALFA</small></div><button id="aX" aria-label="Volver al menú" class="fold">✕</button></div><div style="font-size:14px;color:#d9c39a">Boca del río San Juan, costa de la actual Colonia, 1516. Llegás con lo puesto: juntá recursos, armá un campamento y hacelo crecer.</div>'+
+  I.innerHTML='<div class="panel" style="width:560px;padding:16px 20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center"><div style="font:400 24px Marcellus SC,serif;color:#fbf1dc;flex:1">Desembarco '+(real?'realista ':'')+'<small style="font:800 12px sans-serif;color:#f6cf7e">ALFA</small></div><button id="aX" aria-label="Volver al menú" class="fold">✕</button></div><div style="font-size:14px;color:#d9c39a">Boca del río San Juan, costa de la actual Colonia, 1516. Llegás con lo puesto: juntá recursos, armá un campamento y hacelo crecer.'+(real?' En este modo el terreno se ve como desde el aire.':'')+'</div>'+
    (g?'<button class="btn btn-red" id="aSig" style="justify-content:center">Seguir con los '+LADO[g.l].n.toLowerCase()+'</button><div style="font-size:12px;color:#c9ab7c">O empezá de nuevo (se borra ese campamento):</div>':'')+
-   '<div style="display:flex;gap:10px">'+Object.keys(LADO).map(l=>'<button class="lchar" data-ld="'+l+'" style="flex:1;flex-direction:row;gap:8px;text-align:left;padding:6px 10px">'+fg(l)+'<span><b>'+LADO[l].n+'</b><br><small>'+LADO[l].d+'</small></span></button>').join('')+'</div><div style="display:flex;gap:8px">'+chip('modo','Modo: '+(CF.chi?'chiquitos':CF.inm?'inmortal':'aventura'),CF.chi||CF.inm)+chip('real','Mapa: '+(CF.real?'realista':'dibujado'),CF.real)+chip('mae','Maestro',0)+chip('adm','Administrador',esAdm())+'</div></div>';}
+   '<div style="display:flex;gap:10px">'+Object.keys(LADO).map(l=>'<button class="lchar" data-ld="'+l+'" style="flex:1;flex-direction:row;gap:8px;text-align:left;padding:6px 10px">'+fg(l)+'<span><b>'+LADO[l].n+'</b><br><small>'+LADO[l].d+'</small></span></button>').join('')+'</div><div style="display:flex;gap:8px">'+chip('modo','Modo: '+(CF.chi?'chiquitos':CF.inm?'inmortal':'aventura'),CF.chi||CF.inm)+chip('mae','Para el maestro',0)+chip('adm','Administrador',esAdm())+'</div></div>';}
 const chip=(k,t,on)=>'<button class="btn-wood" data-aj="'+k+'"'+' style="flex:1;min-height:44px;border-radius:8px;font:800 14px Alegreya Sans,sans-serif;'+(on?'background:#3f6a2c;border-color:#b8f0a0':'')+'">'+t+'</button>';
 const marco=(t,h)=>{$('aIni').innerHTML='<div class="panel" style="width:560px;padding:16px 20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center"><h2 style="margin:0;font:400 24px Marcellus SC,serif;color:#fbf1dc;flex:1">'+t+'</h2><button data-aj="atras" aria-label="Volver" class="fold">✕</button></div>'+h+'</div>';};
 const CAMPO='style="flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:8px;border:2px solid #7a5530;background:#20140c;color:#fbf1dc;font:700 16px Alegreya Sans,sans-serif"',P_='<p role="status" style="margin:0;font-size:14px;line-height:1.35;color:#d9c39a">';
@@ -2988,7 +2993,7 @@ function maestro(ok,m){if(CF.pin&&!ok){marco('Para el maestro',P_+(m||'Escribí 
   marco('Para el maestro',P_+(m||'Cuando un alumno se queda sin vidas, contesta sobre la historia para seguir. ¿Qué espera de él?')+'</p>'+[['b','Algo básico','Una pregunta sencilla por cada vida'],['c','Algo complejo','Tres respuestas correctas, con preguntas difíciles']].map(x=>'<button class="lact'+(CF.niv===x[0]?' own':'')+'" data-aj="n'+x[0]+'" aria-pressed="'+(CF.niv===x[0])+'" style="min-height:50px"><b>'+x[1]+(CF.niv===x[0]?' ✓':'')+'</b><small>'+x[2]+'</small></button>').join('')+'<div style="display:flex;gap:8px"><input id="mPin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Clave nueva de cuatro números" placeholder="Clave de 4 números (opcional)" '+CAMPO+'>'+chip('pinset',CF.pin?'Cambiar clave':'Poner clave',0)+(CF.pin?chip('pinno','Quitar',0):'')+'</div>');}
 function admin(m){if(esAdm())marco('Administrador',P_+(m||'Entraste como administrador.')+'</p><div style="display:flex;gap:8px">'+chip('inf','Vidas infinitas: '+(CF.inf?'sí':'no'),CF.inf)+chip('sale','Cerrar sesión',0)+'</div>');
   else marco('Administrador',P_+(m||'Entrá con tu usuario y tu clave.')+'</p><input id="aUs" type="email" autocomplete="username" aria-label="Correo" placeholder="Correo" '+CAMPO.replace('flex:1;','')+'><input id="aCl" type="password" autocomplete="current-password" aria-label="Clave" placeholder="Clave" '+CAMPO.replace('flex:1;','')+'>'+chip('entra','Entrar',0));}
-async function ajuste(k){if(k==='atras')abre();if(k==='modo')modos();if(k==='m0'||k==='m1'||k==='m2'){CF.chi=k==='m1'?1:0;CF.inm=k==='m2'?1:0;guCF();abre();}if(k==='real'){CF.real=CF.real?0:1;guCF();im(suelos());abre();}if(k==='mae')maestro();if(k==='adm')admin();
+async function ajuste(k){if(k==='atras')abre();if(k==='modo')modos();if(k==='m0'||k==='m1'||k==='m2'){CF.chi=k==='m1'?1:0;CF.inm=k==='m2'?1:0;guCF();abre();}if(k==='mae')maestro();if(k==='adm')admin();
   if(k==='nb'||k==='nc'){CF.niv=k[1];guCF();maestro(1);}const v=$('mPin')?$('mPin').value.trim():'';if(k==='pinok')v===CF.pin?maestro(1):maestro(0,'Esa no es la clave.');
   if(k==='pinset'){if(/^\d{4}$/.test(v)){CF.pin=v;guCF();maestro(1,'Listo. Ahora los ajustes piden la clave.');}else maestro(1,'La clave tiene que ser de cuatro números.');}if(k==='pinno'){CF.pin='';guCF();maestro(1,'Ya no pide clave.');}
   if(k==='inf'){CF.inf=CF.inf?0:1;guCF();admin();}if(k==='sale'){CF.adm='';guCF();admin();}if(k==='entra'){const u=$('aUs').value.trim(),c=$('aCl').value;if(!u||!c){admin('Faltan el correo o la clave.');return;}const b=$('aIni').querySelector('[data-aj=entra]');b.disabled=true;b.textContent='Verificando…';admin(await entraAdm(u,c));}}
