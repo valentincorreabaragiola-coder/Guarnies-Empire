@@ -11,7 +11,7 @@
 setTimeout(()=>{if(document.getElementById('mpBar'))return;const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:#120c08;color:#f3e6c8;font:17px/1.4 sans-serif;text-align:center';
  const t=document.createElement('div');t.textContent='El juego no terminó de abrir.'+(er?' Detalle: '+er:'');const a=document.createElement('a');a.href='reparar.html';a.textContent='Reparar el juego';a.style.cssText='padding:14px 26px;border-radius:9px;background:#a8321e;color:#fbf1dc;font-weight:700;text-decoration:none';const n=document.createElement('small');n.textContent='Tus partidas no se borran.';d.append(t,a,n);(document.body||document.documentElement).appendChild(d);},9000);})();
 </script>
-<title>Imperio Guaraní · 0.34</title>
+<title>Imperio Guaraní · 0.35</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -111,7 +111,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.34 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.35 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1849,8 +1849,41 @@ function resumen(){const c=lee(KEY),v=lee('imperio-onelife'),R=[];
   if(v&&v.n)R.push(['vida','One Life · '+limpio(v.n),(16+Math.floor(v.play/60))+' años, prestigio '+v.pr+'. La vida sigue en pausa.','imperio-onelife']);return R;}
 function hojaCronicas(){const V=lee('imperio-onelife-cronicas')||[],R=resumen();
   hoja('Crónicas',R.map(q=>ficha(q[1],q[2])).join('')+V.map(e=>ficha(limpio(e.n)+', '+limpio(e.c).toLowerCase(),'Vivió '+limpio(e.age)+' años. '+limpio(e.ti)+' con prestigio '+limpio(e.pr)+(e.kids?', '+limpio(e.kids)+(e.kids>1?' hijos':' hijo'):'')+'.')).join('')||'<p style="margin:0;font-size:14px;color:#d9c39a">Todavía no hay nada escrito. Jugá la Campaña, el Desembarco o una vida, y se cuenta acá.</p>');}
-function hojaPartidas(){const R=resumen();
-  hoja('Partidas guardadas','<p style="margin:0;font-size:13px;color:#d9c39a">Se guardan solas en este celular.</p>'+(R.map(q=>ficha(q[1],q[2],'<button class="btn-wood" data-bo="'+q[0]+'" style="min-width:104px;height:44px;border-radius:7px;font:800 13px Alegreya Sans,sans-serif">Borrar</button>')).join('')||'<p style="margin:0;font-size:14px;color:#d9c39a">No hay ninguna partida todavía.</p>'));}
+// ---- dónde se guarda: siempre en el teléfono (sin internet) y, si el jugador quiere, también una copia en su Google Drive ----
+// La copia es un archivo que se manda con el botón Compartir del celular: el juego no entra a la cuenta de nadie.
+const DK='imperio-guardado',PART=[KEY,'imperio-desembarco','imperio-desembarco-real','imperio-onelife','imperio-onelife-cronicas','imperio-campana'],dkL=()=>lee(DK)||{m:'local'},dkG=o=>{try{localStorage.setItem(DK,JSON.stringify(Object.assign(dkL(),o)));}catch(e){}};
+const btG=(d,t,r)=>'<button class="'+(r?'btn-red':'btn-wood')+'" data-gu="'+d+'" style="flex:1;min-height:46px;padding:4px 10px;border-radius:8px;font:800 14px Alegreya Sans,sans-serif">'+t+'</button>';
+let baj='',llega0=null;
+function hojaPartidas(){const R=resumen(),o=dkL(),d=o.m==='drive',P=t=>'<p role="status" style="margin:0;font-size:13.5px;line-height:1.35;color:#d9c39a">'+t+'</p>',op=(k,t,x)=>'<button class="lact'+(o.m===k?' own':'')+'" data-gu="'+k+'" aria-pressed="'+(o.m===k)+'" style="flex:1"><b>'+t+(o.m===k?' ✓':'')+'</b><small>'+x+'</small></button>';
+  hoja('Partidas guardadas','<div style="display:flex;gap:8px;flex:none">'+op('local','En este teléfono','Se guarda solo, sin internet')+op('drive','También en mi Google Drive','Una copia, cuando vos quieras')+'</div>'+
+   (d?P(o.f?'Última copia: '+limpio(o.f)+'. Para que quede al día, guardá otra cuando termines de jugar.':'Tocá Guardar una copia y elegí Drive en la lista del celular. El juego sigue guardando también en el teléfono.')+'<div style="display:flex;gap:8px;flex:none">'+btG('sube','Guardar una copia',1)+btG('trae','Traer una copia')+'</div>'
+     :P(baj||'Podés jugar sin internet. Para que no falte ningún dibujo, bajá todo el juego una vez.')+'<div style="display:flex;flex:none">'+btG('todo','Bajar todo para jugar sin internet')+'</div>')+
+   (o.pv?'<div style="display:flex;flex:none">'+btG('antes','Volver a las partidas de antes')+'</div>':'')+
+   (R.map(q=>ficha(q[1],q[2],'<button class="btn-wood" data-bo="'+q[0]+'" style="min-width:104px;height:44px;border-radius:7px;font:800 13px Alegreya Sans,sans-serif">Borrar</button>')).join('')||P('No hay ninguna partida todavía.')));}
+const junta=()=>{const o={};PART.forEach(k=>{try{const v=localStorage.getItem(k);if(v)o[k]=v;}catch(e){}});return o;};
+async function subeCopia(){const d=junta();if(!Object.keys(d).length){toast('Todavía no hay partidas para guardar');return;}
+  const h=new Date(),z=n=>String(n).padStart(2,'0'),n='Imperio Guarani partidas '+h.getFullYear()+'-'+z(h.getMonth()+1)+'-'+z(h.getDate())+' '+z(h.getHours())+z(h.getMinutes())+'.txt',F=new File([JSON.stringify({juego:'imperio-guarani',v:1,datos:d})],n,{type:'text/plain'});
+  const hecho=t=>{dkG({f:z(h.getDate())+'/'+z(h.getMonth()+1)+' a las '+z(h.getHours())+':'+z(h.getMinutes())});hojaPartidas();toast(t);};
+  if(navigator.canShare&&navigator.canShare({files:[F]})){try{await navigator.share({files:[F],title:'Partidas de Imperio Guaraní'});hecho('Copia enviada. Fijate en Drive que haya quedado');return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  const u=URL.createObjectURL(F),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);hecho('La copia quedó en Descargas. Desde ahí la podés subir a Drive');}
+// lo que viene en un archivo se revisa antes de usarlo: solo partidas conocidas, y los textos sin código adentro
+const sano=v=>typeof v==='string'?v.replace(/<(?!\/?(?:b|i|small)>|br>)/gi,'‹').replace(/"/g,'”'):Array.isArray(v)?v.map(sano):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(e=>/^[\w-]{1,40}$/.test(e[0])).map(e=>[e[0],sano(e[1])])):v;
+function revisa(t){let j;try{j=JSON.parse(t);}catch(e){return null;}if(!j||j.juego!=='imperio-guarani'||!j.datos||typeof j.datos!=='object')return null;const o={};
+  for(const k of PART){if(typeof j.datos[k]!=='string')continue;let v;try{v=JSON.parse(j.datos[k]);}catch(e){return null;}if(!v||typeof v!=='object')return null;if(k===KEY&&!v.stock)return null;if(k.startsWith('imperio-desembarco')&&!(v.r&&v.niv))return null;o[k]=JSON.stringify(sano(v));}
+  return Object.keys(o).length?o:null;}
+function pone(o){const antes=junta();try{PART.forEach(k=>{if(o[k])localStorage.setItem(k,o[k]);else localStorage.removeItem(k);});dkG({pv:Object.keys(antes).length?antes:null});return true;}catch(e){try{PART.forEach(k=>{if(antes[k])localStorage.setItem(k,antes[k]);else localStorage.removeItem(k);});}catch(_){}return false;}}
+const recarga=t=>{toast(t);setTimeout(()=>location.reload(),900);};
+const arch=document.createElement('input');arch.type='file';arch.accept='.txt,text/plain';arch.style.display='none';arch.setAttribute('aria-hidden','true');menu.append(arch);
+arch.addEventListener('change',async()=>{const F=arch.files[0];arch.value='';if(!F)return;if(F.size>3e6){toast('Ese archivo no es una copia del juego');return;}let o=null;try{o=revisa(await F.text());}catch(e){}if(!o){toast('Ese archivo no es una copia del juego, o está dañado');return;}
+  llega0=o;hoja('Traer esta copia','<p style="margin:0;font-size:15px;line-height:1.4;color:#f3e6c8">'+limpio(F.name)+'</p><p style="margin:0;font-size:14px;line-height:1.4;color:#d9c39a">Las partidas de este teléfono se reemplazan por las de la copia. Si te arrepentís, después podés volver a las de antes.</p><div style="display:flex;gap:8px">'+btG('si','Traerla',1)+btG('no','Mejor no')+'</div>');});
+async function bajaTodo(){if(baj.startsWith('Bajando'))return;const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(location.href).catch(()=>null),w=reg&&reg.active;if(!w){toast('Abrí el juego con internet, esperá un minuto y probá de nuevo');return;}
+  const c=new MessageChannel(),ve=t=>{baj=t;if(hj.style.display!=='none'&&hj.querySelector('[data-gu=todo]'))hj.querySelector('[role=status]').textContent=t;};ve('Bajando el juego…');let vivo=setTimeout(()=>ve('No contesta. Cerrá el juego, abrilo de nuevo y probá otra vez.'),25000);
+  c.port1.onmessage=e=>{clearTimeout(vivo);const d=e.data;if(d.fin)ve(d.mal?'Faltaron '+d.mal+' dibujos. Con buena conexión, tocá de nuevo.':'Listo: el juego entero está en el teléfono. Ya podés jugar sin internet.');else{ve('Bajando el juego: '+Math.round(d.n/d.t*100)+'%');vivo=setTimeout(()=>ve('Se cortó la bajada. Tocá de nuevo: sigue desde donde quedó.'),40000);}};
+  w.postMessage({tipo:'baja-todo'},[c.port2]);}
+hj.addEventListener('click',e=>{const b=e.target.closest('[data-gu]');if(!b)return;const k=b.dataset.gu;
+  if(k==='local'||k==='drive'){dkG({m:k});hojaPartidas();}if(k==='sube')subeCopia();if(k==='trae')arch.click();if(k==='todo')bajaTodo();if(k==='no'){llega0=null;hojaPartidas();}
+  if(k==='si'&&llega0){const o=llega0;llega0=null;pone(o)?recarga('Copia traída'):toast('No hay lugar en el teléfono para traerla');}
+  if(k==='antes'){const v=dkL().pv;if(v)pone(v)?recarga('Volvieron las partidas de antes'):toast('No se pudo');}});
 let borra='';hj.addEventListener('click',e=>{if(e.target===hj||e.target.closest('[data-hx]')){hj.style.display='none';borra='';return;}const b=e.target.closest('[data-bo]');if(!b)return;const k=b.dataset.bo;
   if(borra!==k){borra=k;hj.querySelectorAll('[data-bo]').forEach(x=>x.textContent=x===b?'¿Seguro?':'Borrar');return;}
   borra='';try{if(k==='vida')window.olvidaVida();if(k==='des'||k==='desr')localStorage.removeItem('imperio-desembarco'+(k==='desr'?'-real':''));if(k==='camp'){localStorage.removeItem(KEY);S=fresh();}}catch(_){}hojaPartidas();toast('Partida borrada');});
@@ -1886,7 +1919,7 @@ document.head.appendChild(css);
 const bar=document.createElement('div');bar.id='mpBar';
 bar.innerHTML='<button class="mpSq panel" aria-expanded="false" aria-controls="mpDrop" aria-label="Menú: modos de juego">'+DIB.choza+'</button>';
 const dr=document.createElement('div');dr.id='mpDrop';dr.className='panel';
-const ver=document.createElement('div');ver.textContent='© 2026 Valentín Correa · Versión 0.34 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:12px;color:#e6d3ac;text-shadow:0 1px 4px #000';
+const ver=document.createElement('div');ver.textContent='© 2026 Valentín Correa · Versión 0.35 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:12px;color:#e6d3ac;text-shadow:0 1px 4px #000';
 menu.append(ver,bar,dr);
 const RAIZ=99;let cur=-1;   // -1: cerrado; RAIZ: la lista de modos; otro número: el submenú de ese modo
 const mark=()=>bar.firstChild.setAttribute('aria-expanded',cur>=0);

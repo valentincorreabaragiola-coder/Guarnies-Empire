@@ -24,6 +24,8 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
   for(const k of await caches.keys())if(k!==VERSION&&@D@)await caches.delete(k);
   const c=await caches.open(ARTE),ok=new Set(Object.keys(A).map(llave));for(const r of await c.keys())if(!ok.has(r.url))await c.delete(r);   // arte viejo
   await self.clients.claim();})());});
+// Partidas guardadas > Bajar todo: guarda cada dibujo y cada música para jugar sin internet
+self.addEventListener('message',e=>{if(!e.data||e.data.tipo!=='baja-todo'||!e.ports[0])return;const p=e.ports[0];e.waitUntil((async()=>{const K=Object.keys(A);let n=0,mal=0;for(let i=0;i<K.length;i+=4){await Promise.all(K.slice(i,i+4).map(async k=>{try{const r=await trae(k);if(!r.ok)mal++;}catch(_){mal++;}n++;}));p.postMessage({n,t:K.length});}p.postMessage({fin:1,mal});})());});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=e.request.url.split(/[?#]/)[0],k=u.startsWith(JUEGO)?decodeURI(u.slice(JUEGO.length)):'';
   if(A[k]){e.respondWith(trae(k));return;}
   if(new URL(u).origin!==location.origin)return;
