@@ -10,7 +10,7 @@ for d,_,fs in os.walk(os.path.join(V,'assets')):
         p=os.path.join(d,f); A[os.path.relpath(p,V).replace(os.sep,'/')]=hashlib.sha1(open(p,'rb').read()).hexdigest()[:10]
 A=dict(sorted(A.items()))
 # lo que se baja de entrada para jugar sin internet; el resto se guarda la primera vez que se usa
-YA=[k for k in A if k.split('/')[1] in('aldea','historia','letras') or k in('assets/fondos/aldea.jpg','assets/fondos/aldea-mini.jpg','assets/fondos/territorios.jpg','assets/fondos/menu.jpg','assets/musica/tema.ogg','assets/musica/aldea.ogg')]
+YA=[k for k in A if k.split('/')[1] in('aldea','historia','intro','letras') or k in('assets/fondos/aldea.jpg','assets/fondos/aldea-mini.jpg','assets/fondos/territorios.jpg','assets/fondos/menu.jpg','assets/musica/tema.ogg','assets/musica/aldea.ogg')]
 cod=hashlib.sha1((json.dumps(A)+''.join(open(os.path.join(V,f),encoding='utf8').read() for f in('index.html','campana.js'))).encode()).hexdigest()[:8]
 T='''// Guarda el juego para que abra sin internet. Este archivo lo arma tools/sw.py: no se edita a mano.
 const VERSION='@P@@C@',ARTE='imperio-arte',JUEGO=new URL('@J@',self.registration.scope).href;

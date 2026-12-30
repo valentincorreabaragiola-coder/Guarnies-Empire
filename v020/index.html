@@ -111,7 +111,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.36 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.37 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1940,7 +1940,7 @@ document.head.appendChild(css);
 const bar=document.createElement('div');bar.id='mpBar';
 bar.innerHTML='<button class="mpSq panel" aria-expanded="false" aria-controls="mpDrop" aria-label="Menú: crónicas y ajustes">'+DIB.choza+'</button>';
 const dr=document.createElement('div');dr.id='mpDrop';dr.className='panel';
-const ver=document.createElement('div');ver.textContent='© 2026 Valentín Correa · Versión 0.36 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:12px;color:#e6d3ac;text-shadow:0 1px 4px #000';
+const ver=document.createElement('div');ver.textContent='© 2026 Valentín Correa · Versión 0.37 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:12px;color:#e6d3ac;text-shadow:0 1px 4px #000';
 const bj=document.createElement('button');bj.id='mpJ';bj.className='btn btn-red';bj.setAttribute('aria-expanded','false');bj.setAttribute('aria-controls','mpDrop');bj.innerHTML=ico('play',26)+'Jugar';
 menu.append(ver,bar,bj,dr);
 const RAIZ=99,JUEGO=98;let cur=-1;   // -1: cerrado; RAIZ: la lista de modos; otro número: el submenú de ese modo
@@ -3192,6 +3192,60 @@ addEventListener('load',()=>setTimeout(sync,600));
 })();
 </script>
 <script>
+// ===== Intro: cinco escenas con movimiento de cámara (no es un video). Sale sola una vez y se repite desde la portada =====
+// Las tomas de assets/intro son del juego, con el mismo tono dorado de la portada. El reloj se frena si el celular está vertical o la página queda atrás.
+(function(){
+const IK='imperio-intro',st=document.getElementById('stage'),menu=document.getElementById('menu'),I='assets/intro/';
+// ar: el texto va arriba, para no tapar a la gente · i: imagen · s: segundos · de/a: movimiento de cámara · o: desde qué punto se acerca · t: [segundo en que aparece, texto]
+const ESC=[
+ {i:'assets/fondos/menu.jpg',s:5.4,de:'scale(1.02)',a:'scale(1.2)',o:'30% 78%',f:'Río de la Plata, 1516',t:[[1.2,'Esta tierra ya tenía dueños.']]},
+ {i:'assets/historia/velas.jpg',s:4.8,ar:1,de:'scale(1.16)',a:'scale(1.03)',o:'38% 40%',t:[[.9,'Un día aparecieron las velas.']]},
+ {i:I+'fuerte.webp',s:5.2,ar:1,de:'scale(1.12) translateX(2.4%)',a:'scale(1.12) translateX(-2.4%)',o:'50% 60%',t:[[.7,'¿Aliados o enemigos?'],[2.3,'Eso lo decidís vos.']]},
+ {i:I+'barco.webp',s:2.3,de:'scale(1.12) translate(-1.5%,-1%)',a:'scale(1.12) translate(2%,1.4%)',o:'60% 55%',t:[]},
+ {i:I+'campamento.webp',s:2.5,de:'scale(1.02)',a:'scale(1.12)',o:'50% 45%',g:1,t:[[.2,'Construí.']]},
+ {i:I+'batalla.webp',s:3.8,de:'scale(1.16)',a:'scale(1.04)',o:'52% 55%',g:1,t:[[0,'Construí.'],[.2,'Defendé.'],[1.4,'Elegí tu historia.']]},
+ {i:'assets/fondos/menu.jpg',s:2.4,de:'scale(1.07)',a:'scale(1)',o:'50% 50%',fin:1,t:[]}];
+const css=document.createElement('style');css.textContent=
+ '#intro{position:absolute;inset:0;z-index:25;overflow:hidden;background:#120c08;transition:opacity .8s}#intro.sale{opacity:0;pointer-events:none}'+
+ '#intro .es{position:absolute;inset:0;opacity:0;animation:inVe .9s ease-out forwards}#intro .es img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;animation:inCa linear forwards}'+
+ '#intro .es.cor{animation-duration:.35s}#intro .so{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,6,.35) 0%,rgba(18,10,6,0) 24%,rgba(18,10,6,0) 50%,rgba(18,10,6,.86) 100%)}'+
+ '#intro .es.fin .so{background:linear-gradient(90deg,rgba(20,10,6,.55) 0%,rgba(20,10,6,.15) 38%,rgba(20,10,6,0) 55%,rgba(20,10,6,.35) 100%)}'+
+ '#intro .es.ar .so{background:linear-gradient(180deg,rgba(18,10,6,.74) 0%,rgba(18,10,6,.4) 20%,rgba(18,10,6,0) 42%,rgba(18,10,6,0) 80%,rgba(18,10,6,.4) 100%)}'+
+ '#intro .tx{position:absolute;left:40px;right:40px;bottom:34px;text-align:center;text-shadow:0 2px 0 #20100a,0 2px 14px rgba(0,0,0,.8)}#intro .tx i{display:block;font:800 15px "Alegreya Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f6cf7e;margin-bottom:6px}'+
+ '#intro .tx b{display:inline-block;margin:0 7px;font:400 34px/1.15 "Marcellus SC",serif;color:#fbf1dc}#intro .an{opacity:0;animation:inTx .7s ease-out forwards}#intro .ti{opacity:0;animation:inTx 1s .5s ease-out forwards}'+
+ '#intro .ar .tx{bottom:auto;top:17px;left:28px;right:112px}#intro .ar .tx b{font-size:31px}'+
+ '#inSa{position:absolute;right:14px;top:12px;z-index:2;height:48px;padding:0 18px;border-radius:9px;font:800 15px "Alegreya Sans",sans-serif}#intro.pau *{animation-play-state:paused!important}'+
+ '@keyframes inVe{to{opacity:1}}@keyframes inTx{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes inCa{from{transform:var(--de)}to{transform:var(--a)}}'+
+ '@media (prefers-reduced-motion:reduce){#intro .es img{animation:none}#intro .tx b,#intro .ti{animation-name:inVe}}';
+document.head.appendChild(css);
+let d=null,n=-1,t=0,rel=0,ant=0,esp=0,quietos=[],foco=null;const IMG={};
+const trae=u=>IMG[u]||(IMG[u]=new Promise(r=>{const i=new Image();i.onload=()=>{const y=()=>{IMG[u].ok=1;r(1);};i.decode?i.decode().then(y,y):y();};i.onerror=()=>{IMG[u].mal=1;r(0);};i.src=u;}));
+const frena=()=>document.hidden||innerHeight>innerWidth;
+function pon(k){n=k;t=0;esp=0;const e=ESC[k],v=document.createElement('div');v.className='es'+(e.g?' cor':'')+(e.fin?' fin':'')+(e.ar?' ar':'');
+  v.innerHTML='<img alt="" src="'+e.i+'" style="--de:'+e.de+';--a:'+e.a+';transform-origin:'+e.o+';animation-duration:'+(e.s+1.2)+'s"><div class="so"></div>'+
+   (e.t.length?'<div class="tx">'+(e.f?'<i class="an" style="animation-delay:.4s">'+e.f+'</i>':'')+e.t.map(q=>'<b class="'+(q[0]?'an':'')+'" style="animation-delay:'+q[0]+'s">'+q[1]+'</b>').join('')+'</div>':'');
+  if(e.fin){const c=menu.querySelector('h1').parentNode.cloneNode(true);c.className='ti';c.setAttribute('aria-hidden','true');v.appendChild(c);}
+  const viejas=[...d.querySelectorAll('.es')];d.insertBefore(v,document.getElementById('inSa'));setTimeout(()=>viejas.forEach(q=>q.remove()),1000);}
+function tic(){const a=performance.now(),dt=Math.min(.3,(a-ant)/1000);ant=a;if(!d)return;const f=frena();d.classList.toggle('pau',f);if(f)return;
+  t+=dt;if(n>=0&&t<ESC[n].s)return;let k=n+1;while(k<ESC.length&&trae(ESC[k].i)&&IMG[ESC[k].i].mal)k++;   // una imagen que no bajó se saltea
+  if(k>=ESC.length){fuera();return;}
+  if(IMG[ESC[k].i].ok){pon(k);return;}
+  esp+=dt;if(esp>4)IMG[ESC[k].i].mal=1;}                                                                  // con mala señal no se queda esperando
+function fuera(){if(!d)return;const x=d;d=null;clearInterval(rel);removeEventListener('keydown',tecla);quietos.forEach(e=>e.inert=false);x.classList.add('sale');setTimeout(()=>x.remove(),850);const j=foco||document.getElementById('mpJ');if(j)j.focus({preventScroll:true});}
+const tecla=e=>{if(e.key==='Escape')fuera();};
+function intro(){if(d)return;try{localStorage.setItem(IK,'1');}catch(e){}
+  d=document.createElement('div');d.id='intro';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Introducción del juego');
+  d.innerHTML='<button id="inSa" class="btn-wood">Saltar</button>';st.appendChild(d);quietos=[...st.children].filter(e=>e!==d&&!e.inert);quietos.forEach(e=>e.inert=true);
+  document.getElementById('inSa').addEventListener('click',fuera);addEventListener('keydown',tecla);ESC.forEach(e=>trae(e.i));n=-1;t=0;esp=0;ant=performance.now();rel=setInterval(tic,60);tic();document.getElementById('inSa').focus({preventScroll:true});}
+const b=document.createElement('button');b.id='bIntro';b.className='round';b.setAttribute('aria-label','Ver la intro');b.style.cssText='position:absolute;left:86px;bottom:20px;z-index:5';
+b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>';
+b.addEventListener('click',()=>{foco=b;intro();});menu.appendChild(b);
+let vista=false,edad=false;try{vista=localStorage.getItem(IK)==='1';edad=localStorage.getItem('imperio-edad-ok')==='1';}catch(e){vista=true;}
+window.introPrimera=()=>{if(!vista){vista=true;foco=null;intro();}};
+if(!vista){ESC.forEach(e=>trae(e.i));if(edad)window.introPrimera();}   // si falta confirmar la edad, la intro espera a que se confirme
+})();
+</script>
+<script>
 // ===== Aviso de contenido y edad: se confirma una vez y queda guardado en el dispositivo =====
 (function(){
 const AK='imperio-edad-ok';try{if(localStorage.getItem(AK)==='1')return;}catch(e){}
@@ -3206,7 +3260,7 @@ st.appendChild(d);
 const others=[...st.children].filter(e=>e!==d);others.forEach(e=>e.inert=true);
 const c=document.getElementById('ageC'),b=document.getElementById('ageB');
 c.addEventListener('change',()=>{b.disabled=!c.checked;});
-b.addEventListener('click',()=>{if(!c.checked)return;try{localStorage.setItem(AK,'1');}catch(e){}others.forEach(e=>e.inert=false);d.remove();});
+b.addEventListener('click',()=>{if(!c.checked)return;try{localStorage.setItem(AK,'1');}catch(e){}others.forEach(e=>e.inert=false);d.remove();if(window.introPrimera)window.introPrimera();});
 })();
 </script>
 </body>
