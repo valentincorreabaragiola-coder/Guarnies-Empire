@@ -3192,7 +3192,7 @@ addEventListener('load',()=>setTimeout(sync,600));
 })();
 </script>
 <script>
-// ===== Intro: cinco escenas con movimiento de cámara (no es un video). Sale sola una vez y se repite desde la portada =====
+// ===== Intro: cinco escenas con movimiento de cámara (no es un video). Sale al abrir el juego mientras no se haya empezado a jugar (una vez por apertura); con una partida empezada se entra directo. Siempre se puede ver desde la portada =====
 // Las tomas de assets/intro son del juego, con el mismo tono dorado de la portada. El reloj se frena si el celular está vertical o la página queda atrás.
 (function(){
 const IK='imperio-intro',st=document.getElementById('stage'),menu=document.getElementById('menu'),I='assets/intro/';
@@ -3233,14 +3233,16 @@ function tic(){const a=performance.now(),dt=Math.min(.3,(a-ant)/1000);ant=a;if(!
   esp+=dt;if(esp>4)IMG[ESC[k].i].mal=1;}                                                                  // con mala señal no se queda esperando
 function fuera(){if(!d)return;const x=d;d=null;clearInterval(rel);removeEventListener('keydown',tecla);quietos.forEach(e=>e.inert=false);x.classList.add('sale');setTimeout(()=>x.remove(),850);const j=foco||document.getElementById('mpJ');if(j)j.focus({preventScroll:true});}
 const tecla=e=>{if(e.key==='Escape')fuera();};
-function intro(){if(d)return;try{localStorage.setItem(IK,'1');}catch(e){}
+function intro(){if(d)return;try{sessionStorage.setItem(IK,'1');}catch(e){}
   d=document.createElement('div');d.id='intro';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Introducción del juego');
   d.innerHTML='<button id="inSa" class="btn-wood">Saltar</button>';st.appendChild(d);quietos=[...st.children].filter(e=>e!==d&&!e.inert);quietos.forEach(e=>e.inert=true);
   document.getElementById('inSa').addEventListener('click',fuera);addEventListener('keydown',tecla);ESC.forEach(e=>trae(e.i));n=-1;t=0;esp=0;ant=performance.now();rel=setInterval(tic,60);tic();document.getElementById('inSa').focus({preventScroll:true});}
 const b=document.createElement('button');b.id='bIntro';b.className='round';b.setAttribute('aria-label','Ver la intro');b.style.cssText='position:absolute;left:86px;bottom:20px;z-index:5';
 b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>';
 b.addEventListener('click',()=>{foco=b;intro();});menu.appendChild(b);
-let vista=false,edad=false;try{vista=localStorage.getItem(IK)==='1';edad=localStorage.getItem('imperio-edad-ok')==='1';}catch(e){vista=true;}
+let vista=false,edad=false;try{vista=sessionStorage.getItem(IK)==='1';edad=localStorage.getItem('imperio-edad-ok')==='1';
+ const c=JSON.parse(localStorage.getItem('imperio-camino')||'{}')||{};if(Object.keys(c.v||{}).length||Object.keys(c.h||{}).length)vista=true;}   // imperio-camino: modos ya jugados o completados
+catch(e){vista=true;}
 window.introPrimera=()=>{if(!vista){vista=true;foco=null;intro();}};
 if(!vista){ESC.forEach(e=>trae(e.i));if(edad)window.introPrimera();}   // si falta confirmar la edad, la intro espera a que se confirme
 })();
