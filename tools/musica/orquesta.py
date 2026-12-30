@@ -4,6 +4,7 @@ import sys,os,subprocess,random
 import warnings;warnings.filterwarnings('ignore')
 import numpy as np, mido
 from scipy.io import wavfile
+from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter,sosfilt,fftconvolve
 SF='/usr/share/sounds/sf3/MuseScore_General_Full.sf3';R=44100;S=sys.argv[1];os.makedirs(S,exist_ok=True)
 N={'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11};K=lambda s:N[s[0]]+('#' in s)+12*(int(s[-1])+1)
@@ -26,7 +27,7 @@ def nota(i,t,k,d,v,h=.007):
 def expr(i,t0,t1,a,b):
     n=max(2,int((t1-t0)/.05))
     for j in range(n+1):ST[i]['ev'].append((t0+(t1-t0)*j/n,2,11,int(a+(b-a)*j/n)))
-AC={'Em':'E2 B2 E3 G3 B3 E4','D':'D2 A2 D3 F#3 A3 D4','C':'C2 G2 C3 E3 G3 C4','G':'G2 D3 G3 B3 D4 G4','B':'B2 F#3 B3 D#4 F#4 B4','Am':'A2 E3 A3 C4 E4 A4','F':'F2 C3 F3 A3 C4 F4','Bm':'B2 F#3 B3 D4 F#4 B4'};AC={k:v.split() for k,v in AC.items()}
+AC={'Em':'E2 B2 E3 G3 B3 E4','D':'D2 A2 D3 F#3 A3 D4','C':'C2 G2 C3 E3 G3 C4','G':'G2 D3 G3 B3 D4 G4','B':'B2 F#3 B3 D#4 F#4 B4','Am':'A2 E3 A3 C4 E4 A4','F':'F2 C3 F3 A3 C4 F4','Dm':'D2 A2 D3 F3 A3 D4','A#':'A#1 F2 A#2 D3 F3 A#3','Gm':'G2 D3 G3 A#3 D4 G4','A':'A2 E3 A3 C#4 E4 A4','Bm':'B2 F#3 B3 D4 F#4 B4'};AC={k:v.split() for k,v in AC.items()}
 A1='E5 1 D5 1 B4 1 E5 1 D5 1 B4 1|G5 1 F#5 1 E5 4|F#5 1 E5 1 D5 1 A4 3|B4 1 D5 1 E5 4|G5 1 F#5 1 E5 1 C5 3|F#5 1 E5 1 D5 1 A4 3|B4 1 A4 1 G4 1 B4 3|F#4 3 B4 3'
 A2=A1.rsplit('|',2)[0]+'|G5 1 F#5 1 E5 1 D5 1 B4 1 D5 1|E5 6'
 B1='B5 4 A5 2|F#5 3 A5 3|G5 4 F#5 1 E5 1|E5 6|D5 2 G5 2 B5 2|A5 3 F#5 3|G5 2 F#5 2 E5 2|D#5 3 F#5 3'
@@ -173,38 +174,63 @@ def vida():                                                        # One Life: a
     arpegio('arpa',28,M,60,1,.016);arpegio('guit1',28,M,48,0,.012);voz('flauta',m2,28,80,0,1.03,1);voz('chelo','E3 6|G3 6|B3 6|A3 6|G3 6|E3 6|F#3 6|E3 6',28,66);cuerda('viol',28,M,(3,4),50,60,92)
     for b in range(12,36):nota('bombo',T(b),43,.5,46);nota('bombo',T(b,3),43,.4,36);nota('kit',T(b,3),70,.1,40);nota('kit',T(b,5),70,.1,30)
     arpegio('arpa',36,'G C D G'.split(),54,1,.02);voz('mimby','D5 6|E5 3 C5 3|A4 6|B4 6',36,70,0,1.03,1);cierre(40,'G',58)
-def aldea():                                                       # Campaña: la pieza calma de siempre, con arpa, mimby, chelo y cuerdas
-    seq='Em C G D Am C Em Bm C D G Em Am C Bm Em G D Em C Am D Em Em'.split();orquesta([1.82]*48,{'grave':-2,'viol':-3,'bombo':-5,'kit':-6,'guit1':-3})
-    mel={0:'B4 3 D5 3|E5 6|D5 2 B4 1 A4 3|A4 6',8:'G5 3 E5 3|F#5 2 E5 1 D5 3|B4 6|G4 3 B4 3|C5 3 E5 3|E5 2 D5 1 C5 3|D5 3 B4 3|E5 6',16:'B4 3 D5 3|A4 6|G4 2 A4 1 B4 3|E4 6|C5 3 A4 3|F#4 3 A4 3|E4 6'}
-    arpegio('arpa',0,seq,56,0,.018);cuerda('grave',0,seq,(1,2),52,40,84)
-    for b,m in mel.items():voz('mimby',m,b,80,0,1.03,1)
-    arpegio('guit1',24,seq,54,0,.014);cuerda('grave',24,seq,(1,2),56,60,90);cuerda('viol',32,seq[8:20],(3,4),50,46,88)
-    for b,m in mel.items():
-        if b:voz('flauta' if b==8 else 'mimby',m,24+b,80,0,1.03,1)
-        else:voz('chelo',m,24,86,-1)
-        if b==8:voz('arpa',m,32,72)
-    for b in range(8,48):
-        if b%2==0:nota('bombo',T(b),43,.5,46);nota('bombo',T(b,3),43,.4,36)
-        nota('kit',T(b,3),70,.1,34)
-    cierre(48,'Em',56)
-def libres():                                                      # Los Pueblos Libres: guitarra criolla, bombo y violín
-    orquesta([1.5]*44,{'guit1':2,'bombo':-3,'guit':-3,'grave':-3,'bajo':-2})
-    def base(b0,acs,v=0,ras=0):
+def cuatro(m):                                                      # melodía escrita en tiempos de 4/4 -> sextos de compás
+    return '|'.join(' '.join(x if z%2==0 else str(float(x)*1.5) for z,x in enumerate(c.split())) for c in m.split('|'))
+def aldea():                                                       # Campaña: marcha de estrategia en 4/4; la paz se oye en el puente de arpa y mimby
+    orquesta([2.42]*36,{'bombo':-2,'timb':-1,'viol':1,'kit':3,'trompa':1,'mimby':-1})
+    I('caja',0,-28,.14,.22,bank=128);I('trompeta',56,-23,.22,.42);I('tuba',58,-25,.1,.26);I('empuje',48,-22,.16,.22);I('madera',71,-25,-.24,.34)
+    X='Dm A# C A Dm Gm A Dm'.split();Y='F C Dm A# Gm Dm A A'.split();q4=lambda b,t:T(b,t*1.5)
+    M1=cuatro('D4 1.5 A3 .5 D4 1 E4 1|F4 2 D4 2|E4 1.5 F4 .5 G4 1 E4 1|C#4 3 A3 1|D4 1.5 A3 .5 D4 1 F4 1|G4 1.5 A4 .5 A#4 1 G4 1|A4 2 C#4 2|D4 4')
+    M2=cuatro('A4 2 C5 2|G4 1.5 A4 .5 G4 1 E4 1|F4 2 A4 2|D4 3 F4 1|G4 1.5 A4 .5 A#4 1 D5 1|A4 2 F4 2|E4 1 F4 1 E4 1 C#4 1|A4 4')
+    def marcha(b0,acs,v,caja=1,mot=1):
         for j,ac in enumerate(acs):
             a=AC[ac];b=b0+j
-            for q,k in((0,0),(3,1)):nota('bajo',T(b,q),a[k],.7,66+v)
-            for q,g in((0,88),(3,60),(4,74)):nota('bombo',T(b,q),43,.5,g+v)
-            for q in(1,2,5):nota('kit',T(b,q),37,.1,48+v)                                                                       # el aro del bombo
-            if ras:
-                for q,dn,g in((0,1,60),(2,0,44),(3,1,64),(4,0,46),(5,1,54)):
-                    for s,k in enumerate(a[1:] if dn else a[:2:-1]):nota('guit',T(b,q)+s*.012,k,.3,g+v-s*2,.003)
-    X='Em Em D Em C D B Em'.split()
-    arpegio('guit1',0,'Em C D Em'.split(),62,0,.01,(0,2,3,4,3,2),1.6)
-    arpegio('guit',4,X,52,0,.01,(0,2,3,4,3,2),1.4);voz('guit1',A2,4,88,-1,1.1,1);cuerda('grave',4,X,(1,2),46,44,70)
-    base(12,X,-6);arpegio('guit',12,X,52,0,.01,(0,2,3,4,3,2),1.4);voz('guit1',A2,12,92,-1,1.1,1);voz('guit1','G4 1 F#4 1 D4 1 G4 1 F#4 1 D4 1|B4 1 A4 1 G4 4|A4 1 G4 1 F#4 1 F#4 3|D4 1 F#4 1 G4 4|E4 1 D4 1 C4 1 E4 3|A4 1 G4 1 F#4 1 F#4 3|B3 1 B3 1 B3 1 F#4 3|G4 6',12,74)
-    base(20,CB,-2,1);voz('violin',B1,20,84,0,1.03);voz('chelo','G3 6|F#3 6|E3 6|E3 6|G3 6|F#3 6|E3 6|D#3 6',20,72);cuerda('grave',20,CB,(1,2),54,60,88)
-    base(28,X,2,1);voz('violin',A2,28,88,0,1.03,1);voz('guit1',A2,28,84,-1,1.1);cuerda('grave',28,X,(1,2),60,80,92);cuerda('viol',28,X,(3,4),52,60,90)
-    arpegio('guit1',36,'Em C G D Em C B Em'.split(),62,0,.012,(0,2,3,4,3,2),1.6);voz('chelo','G3 3 B3 3|C4 6|B3 3 D4 3|A3 6|G3 3 B3 3|E3 6|F#3 6|E3 6',36,74);cierre(44,'Em',62,('grave',))
+            for t,z in((0,0),(1,1),(2,0),(3,1)):nota('bajo',q4(b,t),a[z],.42,76+v)
+            nota('tuba',q4(b,0),a[0],.9,74+v);nota('tuba',q4(b,2),a[1],.7,66+v);nota('bombo',q4(b,0),41,.6,80+v);nota('bombo',q4(b,2),43,.5,64+v)
+            if mot:
+                for h,z in enumerate((2,2,4,2,3,2,4,2)):nota('empuje',q4(b,h/2),a[z],.16,(72 if h%4==0 else 56)+v,.004)
+            if caja:
+                for t,g in((0,78),(.75,38),(1,64),(1.5,46),(1.75,48),(2,74),(2.75,38),(3,64),(3.5,52))+(((3.66,46),(3.83,54)) if j%4==3 else ()):nota('caja',q4(b,t),38,.1,g+v,.004)
+    marcha(0,['Dm','Dm','A#','A'],-10);cuerda('grave',0,['Dm','Dm','A#','A'],(1,2),62,50,100)
+    for b,ks,v in((0,('A3','A3','D4'),66),(1,('A3','A3','D4'),72),(2,('A#3','A#3','D4'),78),(3,('A3','A3','E4'),86)):
+        for t,n,d in zip((0,.5,1),ks,(.22,.22,1.3)):nota('trompeta' if b%2 else 'trompa',q4(b,t+2*(b==3)),n,d,v)
+    marcha(4,X,-10);voz('trompa',M1,4,86);voz('madera',M1,4,70);cuerda('grave',4,X,(1,2),60,62,88);cuerda('viol',4,X,(3,4),48,48,76)
+    marcha(12,Y,-4);voz('viol',M2,12,92);voz('chelo',M2,12,82,-1);cuerda('grave',12,Y,(1,2),66,72,104);voz('trompa',cuatro('F4 4|E4 4|D4 4|D4 4|D4 4|D4 4|C#4 4|C#4 2 E4 2'),12,70);expr('viol',T(12),T(20),92,116)
+    nota('kit',T(20),49,2.6,86);marcha(20,X,6);voz('trompeta',M1,20,96);voz('trompa',M1,20,92,-1);voz('viol',M1,20,96,1);cuerda('grave',20,X,(1,2),80,92,112);cuerda('coro',20,X,(3,4,5),70,76,108);expr('viol',T(20),T(28),108,120)
+    for b in range(20,28):nota('timb',T(b),AC[X[b-20]][1 if X[b-20]=='A#' else 0],1,78)
+    arpegio('arpa',28,X,58,0,.012,(0,2,3,5,4,3),2);voz('mimby',M1,28,84,1,1.03,1);cuerda('grave',28,X,(1,2),52,62,80)
+    for b in range(32,36):nota('caja',q4(b,0),38,.1,30+(b-32)*8);nota('caja',q4(b,3),38,.1,28+(b-32)*8);nota('caja',q4(b,3.5),38,.1,26+(b-32)*8)
+    cierre(36,'Dm',60)
+def libres():                                                      # Los Pueblos Libres, el gran final: guitarra criolla que termina en himno triunfal
+    orquesta([1.36]*52,{'guit1':1,'bombo':-1,'guit':-1,'coro':5,'trompa':1,'viol':1})
+    I('trompeta',56,-21.5,.2,.44);I('caja',0,-29,.14,.24,bank=128)
+    X='G D Em C G C D G'.split();Y='C D G Em C G D D'.split()
+    H1='D4 3 G4 3|A4 3 F#4 3|G4 2 A4 1 B4 3|C5 2 B4 1 G4 3|B4 3 D5 3|E5 2 D5 1 C5 3|B4 2 A4 1 F#4 3|G4 6'
+    H2='E5 3 C5 3|D5 2 C5 1 A4 3|B4 3 D5 3|G5 3 E5 3|E5 2 D5 1 C5 3|D5 3 B4 3|A4 2 B4 1 C5 3|D5 6'
+    B2='B3 3 D4 3|F#4 3 D4 3|E4 3 G4 3|E4 3 E4 3|D4 3 G4 3|G4 3 E4 3|D4 3 D4 3|D4 6'                                            # segunda voz
+    def base(b0,acs,v,gran=0):
+        for j,ac in enumerate(acs):
+            a=AC[ac];b=b0+j
+            for q,z in((0,0),(3,1)):nota('bajo',T(b,q),a[z],.6,72+v)
+            for q,g in((0,92),(3,66),(4,74)):nota('bombo',T(b,q),41 if gran and q==0 else 43,.5,g+v)
+            for q,dn,g in((0,1,64),(2,0,46),(3,1,68),(4,0,48),(5,1,56)):
+                for z,k in enumerate(a[1:] if dn else a[:2:-1]):nota('guit',T(b,q)+z*.012,k,.28,g+v-z*2,.003)
+            if gran:
+                nota('timb',T(b),a[0],.9,74+v)
+                for q,g in((0,74),(1,40),(2,50),(3,70),(4,46),(5,54))+(((5.5,60),) if j%2 else ()):nota('caja',T(b,q),38,.1,g+v,.004)
+    # llamado que abre
+    for b,ks,v in((0,('D4','D4','G4'),84),(1,('D4','D4','A4'),88),(2,('E4','E4','B4'),92)):llama('trompeta',b,v,ks,0,2.6);llama('trompa',b,v-4,{0:('B3','B3','D4'),1:('A3','A3','D4'),2:('B3','B3','E4')}[b],0,2.6);nota('timb',T(b),('G2','D2','E2')[b],1,78);nota('bombo',T(b),41,.6,80)
+    voz('trompeta','D5 6',3,90);voz('trompa','F#4 6',3,84);cuerda('grave',0,['G','D','Em','D'],(1,2),72,70,108);nota('kit',T(3),49,2.4,70);nota('timb',T(3),'D2',1,84)
+    base(4,X,-14);voz('guit1',H1,4,96,0,1.1,1);voz('guit1',B2,4,76,0,1.1);cuerda('grave',4,X,(1,2),46,46,70)
+    base(12,X,-8);voz('violin',H1,12,86,0,1.03,1);voz('arpa',H1,12,74);voz('chelo',B2,12,74,-1);cuerda('grave',12,X,(1,2),56,62,90)
+    base(20,Y,-2);voz('viol',H2,20,94);voz('trompa','G4 3 E4 3|F#4 3 D4 3|G4 3 B3 3|E4 3 G4 3|G4 3 E4 3|G4 3 D4 3|F#4 6|F#4 3 A4 3',20,84);cuerda('grave',20,Y,(1,2),72,80,112);cuerda('coro',20,Y,(3,4),62,50,104);expr('viol',T(20),T(28),94,120)
+    for h in range(12):nota('timb',T(27,3)+h*.68/12,'D2',.1,50+h*4,.003)
+    for b0,m,m2,ac in((28,H1,B2,X),(36,H2,'G4 3 E4 3|F#4 3 D4 3|G4 3 B4 3|B4 3 G4 3|G4 3 E4 3|G4 3 G4 3|F#4 3 F#4 3|A4 6',Y)):
+        nota('kit',T(b0),49,2.6,94);base(b0,ac,6,1);voz('trompeta',m,b0,100);voz('trompa',m2,b0,96);voz('viol',m,b0,102,0 if m is H2 else 1);voz('viol',m,b0,90,-1);cuerda('grave',b0,ac,(1,2),86,100,120);cuerda('coro',b0,ac,(3,4,5),84,96,122);expr('viol',T(b0),T(b0+8),112,124)
+    # final: el himno frena, última respuesta y acorde abierto
+    base(44,['C','D','G','G'],8,1);nota('kit',T(44),49,2.6,92);nota('kit',T(46),49,3,100);voz('trompeta','E5 3 E5 3|D5 3 F#5 3|G5 6',44,104);voz('trompa','G4 3 G4 3|F#4 3 A4 3|B4 6',44,100);voz('viol','E5 3 G5 3|F#5 3 A5 3|B5 6',44,104);cuerda('grave',44,['C','D','G','G'],(0,1,2),92,122,70);cuerda('coro',44,['C','D','G','G'],(3,4,5),88,122,70)
+    voz('trompeta','D4 1 D4 1 G4 4',47,92);arpegio('guit1',48,['G','C','G'],64,0,.012,(0,2,3,4,3,2),1.6);voz('guit1','B4 3 D5 3|E5 3 C5 3|B4 6',48,78);cuerda('grave',48,['G','C','G'],(1,2),50,64,50)
+    cierre(51,'G',60,('grave',))
 def graba(nombre):
     # --- grabar cada pista y mezclar en una sala ---
     def filt(x,f,t):return sosfilt(butter(2,f,t,fs=R,output='sos'),x,axis=0)
@@ -220,7 +246,7 @@ def graba(nombre):
         x=wavfile.read(w)[1].astype(float);x=np.vstack([x,np.zeros((max(0,n-len(x)),2))])[:n];os.remove(m);os.remove(w)
         if s['lo']:x=filt(x,s['lo'],'high')
         if s['hi']:x=filt(x,s['hi'],'low')
-        e=np.sqrt(np.convolve((x**2).mean(1),np.ones(R//5)/(R//5),'same'));act=e[e>e.max()*.12];lv=20*np.log10(np.sqrt((act**2).mean()));g=10**((s['db']-lv)/20)
+        e=np.sqrt(np.maximum(0,uniform_filter1d((x**2).mean(1),R//5,mode='constant')));act=e[e>e.max()*.12];lv=20*np.log10(np.sqrt((act**2).mean()));g=10**((s['db']-lv)/20)
         x*=g;p=(s['pan']+1)*np.pi/4;x=x*[np.cos(p)*1.414,np.sin(p)*1.414];seco+=x;sala+=x*s['rev'];pass
     # sala de madera: primeros rebotes sueltos y cola que pierde agudos
     m=int(R*2.4);t=np.arange(m)/R;ir=np.zeros((m,2))
@@ -230,7 +256,7 @@ def graba(nombre):
     ir/=np.sqrt((ir**2).sum(0));h=filt(sala,160,'high');y=seco+np.stack([fftconvolve(h[:,c],ir[:,c])[:n] for c in(0,1)],1)*1.15
     y=filt(y,32,'high');y[-int(R*1.8):]*=np.linspace(1,0,int(R*1.8))[:,None]**1.4
     # un compresor lento y suave, como en una mezcla de banda sonora; sin aplastar los picos
-    e=np.sqrt(np.convolve((y**2).mean(1),np.ones(int(R*.3))/int(R*.3),'same'))+1e-6;db=20*np.log10(e);th=-19;y*=(10**(-np.maximum(0,db-th)*.4/20))[:,None]
+    e=np.sqrt(np.maximum(0,uniform_filter1d((y**2).mean(1),int(R*.3),mode='constant')))+1e-6;db=20*np.log10(e);th=-19;y*=(10**(-np.maximum(0,db-th)*.4/20))[:,None]
     y*=.70/np.percentile(np.abs(y),99.97);y=np.where(np.abs(y)>.8,np.sign(y)*(.8+.17*np.tanh((np.abs(y)-.8)/.17)),y)
     wavfile.write(f'{S}/{nombre}.wav',R,(y*32767).astype('<i2'))
     for a,o in((['-c:a','libmp3lame','-b:a','96k'],'mp3'),(['-ar','48000','-c:a','libopus','-b:a','64k'],'ogg')):subprocess.run(['ffmpeg','-y','-v','error','-i',f'{S}/{nombre}.wav',*a,f'{S}/{nombre}.{o}'],check=True)
