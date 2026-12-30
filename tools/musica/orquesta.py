@@ -26,7 +26,7 @@ def nota(i,t,k,d,v,h=.007):
 def expr(i,t0,t1,a,b):
     n=max(2,int((t1-t0)/.05))
     for j in range(n+1):ST[i]['ev'].append((t0+(t1-t0)*j/n,2,11,int(a+(b-a)*j/n)))
-AC={'Em':'E2 B2 E3 G3 B3 E4','D':'D2 A2 D3 F#3 A3 D4','C':'C2 G2 C3 E3 G3 C4','G':'G2 D3 G3 B3 D4 G4','B':'B2 F#3 B3 D#4 F#4 B4','Am':'A2 E3 A3 C4 E4 A4','Bm':'B2 F#3 B3 D4 F#4 B4'};AC={k:v.split() for k,v in AC.items()}
+AC={'Em':'E2 B2 E3 G3 B3 E4','D':'D2 A2 D3 F#3 A3 D4','C':'C2 G2 C3 E3 G3 C4','G':'G2 D3 G3 B3 D4 G4','B':'B2 F#3 B3 D#4 F#4 B4','Am':'A2 E3 A3 C4 E4 A4','F':'F2 C3 F3 A3 C4 F4','Bm':'B2 F#3 B3 D4 F#4 B4'};AC={k:v.split() for k,v in AC.items()}
 A1='E5 1 D5 1 B4 1 E5 1 D5 1 B4 1|G5 1 F#5 1 E5 4|F#5 1 E5 1 D5 1 A4 3|B4 1 D5 1 E5 4|G5 1 F#5 1 E5 1 C5 3|F#5 1 E5 1 D5 1 A4 3|B4 1 A4 1 G4 1 B4 3|F#4 3 B4 3'
 A2=A1.rsplit('|',2)[0]+'|G5 1 F#5 1 E5 1 D5 1 B4 1 D5 1|E5 6'
 B1='B5 4 A5 2|F#5 3 A5 3|G5 4 F#5 1 E5 1|E5 6|D5 2 G5 2 B5 2|A5 3 F#5 3|G5 2 F#5 2 E5 2|D#5 3 F#5 3'
@@ -112,18 +112,56 @@ def desembarco():                                                  # aventura: p
     b=40;ritmo(b,CA2,0);voz('flauta',A2,b,94,0,1.02,1);voz('arpa',A2,b,80);voz('viol',A2,b,82,-1);voz('trompa','E3 3 B3 3|E4 6|D4 3 A3 3|B3 6|C4 3 G3 3|D4 3 A3 3|B3 3 F#3 3|E3 6',b,72);cuerda('grave',b,CA2,(1,2),74,86,104);expr('viol',T(b),T(b+8),92,108)
     b=48;ritmo(b,CB[:4]+'C D Em Em'.split(),-10,0);voz('mimby','B4 4 A4 2|F#4 3 A4 3|G4 4 F#4 1 E4 1|E4 6|E5 3 G5 3|F#5 3 D5 3|E5 6|E5 6',b,80,0,1.02,1);cuerda('grave',b,CB[:4]+'C D Em Em'.split(),(1,2),58,84,56)
     cierre(56,'Em')
-def desembarco_real():                                             # el mismo tema, lento y oscuro: chelo, trompas lejanas y pulso de timbal
-    orquesta([2.05]*32,{'chelo':3,'timb':-2,'coro':3,'trompa':-2,'mimby':-2,'arpa':-3})
-    P='Em Em C B Em Am C B'.split();P2='Em Am C B Am C B Em'.split()
-    for b in range(32):
-        g=min(14,b*.6);nota('timb',T(b),'E2',.9,48+g);nota('timb',T(b,1),'E2',.9,38+g)                                            # latido
-        if b%4==3:nota('bombo',T(b,3),40,.6,52+g);nota('bombo',T(b,5),40,.6,46+g)
-    cuerda('grave',0,P,(0,1,2),64,44,92);llama('trompa',1,58);llama('trompa',5,62);arpegio('arpa',4,P[4:],46,0,.02,(2,3,4,5,4,3))
-    voz('chelo','E3 2 D3 1 B2 3|E3 2 F#3 1 G3 3|G3 2 F#3 1 E3 3|F#3 6|G3 2 F#3 1 E3 3|C3 3 A2 3|E3 3 G3 3|F#3 3 D#3 3',8,86);cuerda('grave',8,P,(0,1),62,70,92);cuerda('coro',8,P,(3,4),58,40,84)
-    for j in(1,3,5):voz('mimby',{1:'B4 3 E5 3',3:'B4 3 D#5 3',5:'A4 3 C5 3'}[j],8+j,60,0,1.02,1)
-    voz('viol','E4 6|C5 6|E5 3 G5 3|F#5 6|E5 3 C5 3|G5 3 E5 3|D#5 3 F#5 3|E5 6',16,84);voz('chelo','E3 6|A3 6|G3 6|F#3 6|A3 6|G3 6|F#3 6|E3 6',16,80);cuerda('grave',16,P2,(0,1,2),78,84,116);cuerda('coro',16,P2,(3,4,5),66,70,110);expr('viol',T(16),T(24),84,120)
-    for b in(18,20,22):llama('trompa',b,78,('B3','B3','E4') if b!=20 else ('C4','C4','E4'),0,2.4) if b<22 else llama('trompa',b,84,('B3','B3','F#4'),0,2.4)
-    arpegio('arpa',24,P,48,0,.02,(2,3,4,5,4,3));cuerda('grave',24,P,(0,1),60,88,40);voz('mimby','B4 2 D5 1 E5 3|D5 2 B4 1 B4 3|G4 3 E5 3|D#5 6|B4 2 D5 1 E5 3|C5 3 A4 3|G4 6|F#4 6',24,72,0,1.02,1);cierre(32,'Em',58)
+def desembarco_real():                                             # amenaza que se acerca y marcha de guerra: melodía propia, tambores, metales graves y cuerdas que empujan
+    orquesta([1.38]*44,{'bombo':4,'timb':2,'trompa':2,'grave':1,'coro':5,'kit':1})
+    I('metal',57,-20,-.12,.34);I('tuba',58,-23,.1,.26);I('empuje',48,-20,.16,.20);I('toms',117,-23,.22,.24);I('temblor',44,-24,.25,.42);I('caracol',60,-27,-.55,.95,hi=1500)   # caracol: llamado lejano, casi todo sala
+    X='Em C Am B Em C F B'.split()
+    M1='E4 3 B3 3|C4 3 E4 3|A3 2 B3 1 C4 3|B3 4 D#4 2|E4 3 G4 3|E4 2 D4 1 C4 3|A3 2 C4 1 F4 3|F#4 3 D#4 3'
+    M2='G4 4 F#4 1 E4 1|E4 3 G4 3|A4 2 G4 1 E4 3|D#4 3 F#4 3|B4 4 A4 1 G4 1|G4 3 E4 3|F4 3 A4 3|B4 6'
+    def motor(b0,acs,v,cu=1):                                       # corcheas cortas en las cuerdas graves, con acento en 1 y 4
+        for j,ac in enumerate(acs):
+            a=AC[ac]
+            for q,k in enumerate((0,0,1,0,2,1)):
+                for o in(0,12) if cu else (0,):nota('empuje',T(b0+j,q),K(a[k])+o if not(q==4 and ac in('Em','B')) else K(a[0])+o+1,.13,v+(16 if q%3==0 else 0),.004)
+            nota('tuba',T(b0+j),a[0],.5,v+6);nota('tuba',T(b0+j,3),a[0],.4,v)
+    def guerra(b0,n,v,todo=1):                                      # tambores: golpe doble, respuesta y relleno cada cuatro compases
+        for j in range(n):
+            b=b0+j
+            for q,k,g in((0,38,0),(1,38,-22),(3,41,-6),(4,41,-24),(5,43,-14)):nota('bombo',T(b,q),k,.6,v+g,.005)
+            if todo:
+                nota('timb',T(b),AC[X[(b-4)%8]][0],.7,v-14)
+                if j%4==3:[nota('toms',T(b,3+h*.5),57-h*2,.3,v-26+h*4,.004) for h in range(6)]
+    motor(0,['Em']*4,56,0);guerra(0,4,84,0)
+    for b,v in((1,80),(3,90)):llama('metal',b,v,('B2','B2','E3'),0,2.2);llama('trompa',b,v,('E3','E3','B3'),0,2.2)
+    motor(4,X,70);guerra(4,8,98);voz('trompa',M1,4,94,-1);voz('metal',M1,4,84,-1)
+    motor(12,X,76);guerra(12,8,104);voz('viol',M1,12,98);voz('trompa',M1,12,92,-1);cuerda('coro',12,X,(2,3,4),76,70,110);expr('viol',T(12),T(20),100,118)
+    for j in range(4):nota('bombo',T(20+j),38,.8,86+j*8);nota('timb',T(20+j),'E2',1,70+j*8)                                      # se corta todo: queda el tambor y sube
+    cuerda('grave',20,['Em','F','Em','B'],(0,1),70,44,112);cuerda('coro',20,['Em','F','Em','B'],(2,3,4),70,40,112)
+    for b,ks in((20,('E3','E3','B3')),(21,('E3','E3','C4'))):llama('caracol',b,96,ks,2,2)
+    llama('trompa',22,88,('E4','E4','G4'),3,1);nota('temblor',T(20),'B3',4*1.38,70);nota('temblor',T(20),'C4',4*1.38,66);expr('temblor',T(20),T(24),40,122)
+    for h in range(12):nota('toms',T(23)+h*1.38/12,45+h//3*3,.2,52+h*5,.003);nota('timb',T(23)+h*1.38/12,'B2',.1,44+h*5,.003)
+    nota('kit',T(24),49,2.5,98);motor(24,X,86);guerra(24,8,114);voz('viol',M2,24,106);voz('viol',M2,24,96,-1);voz('trompa',M2,24,102,-1);voz('metal',M1,24,92,-1);cuerda('coro',24,X,(3,4,5),86,96,122);expr('viol',T(24),T(32),112,124)
+    nota('kit',T(32),49,2.5,90);motor(32,X,82);guerra(32,8,110);voz('trompa',M1,32,100);voz('metal',M1,32,98,-1);voz('viol',M2,32,96);cuerda('grave',32,X,(1,2),84,96,116);cuerda('coro',32,X,(2,3,4),80,86,112)
+    global FIN
+    motor(40,['Em']*3,64,0);guerra(40,3,92,0);llama('metal',40,88,('B2','B2','E3'),0,2.2);llama('trompa',41,84,('E3','E3','B3'),0,2.2)
+    for q,ks in enumerate((('B2','F#3'),('B2','F#3'),('E2','B2','E3'))):
+        for k in ks:nota('metal',T(43,q),k,.2 if q<2 else 1.6,104);nota('grave',T(43,q),k,.2 if q<2 else 1.8,104)
+        nota('bombo',T(43,q),38,.8,96+q*12);nota('timb',T(43,q),'B2' if q<2 else 'E2',.9,92+q*8)
+    # el acecho: seis compases que van delante de todo lo anterior
+    P=6*1.38
+    for x in ST.values():x['ev']=[(e[0]+P,)+tuple(e[1:]) for e in x['ev']]
+    FIN=T(43)+3.4+P
+    for b in range(0,6,2):
+        for k,q,d in(('E2',0,8),('F2',8,3.6)):nota('grave',T(b,q),k,d*1.38/6,72+b*3);nota('chelo',T(b,q),K(k)+12,d*1.38/6,60+b*4)
+    expr('grave',0,P,34,112);expr('chelo',0,P,30,108)
+    for k in('B3','C4'):nota('temblor',T(2),k,4*1.38,62)                                                                        # B y C juntas: tensión que no resuelve
+    expr('temblor',T(2),P,20,118)
+    for b in range(6):
+        g=b*7;nota('timb',T(b),'E2',.9,40+g);nota('timb',T(b,1),'E2',.9,30+g)
+        if b>1:
+            for q in(3,4,5) if b>3 else (3,):nota('bombo',T(b,q),40,.5,34+g*1.3)
+    llama('caracol',1,86,('E3','E3','B3'),2,3.4);llama('caracol',4,92,('E3','E3','C4'),0,3)
+    for h in range(12):nota('toms',T(5)+h*1.38/12,43+h//4*3,.2,34+h*6,.003)
 def vida():                                                        # One Life: arpa y mimby, para caminar
     orquesta([1.72]*40,{'grave':-3,'viol':-4,'guit1':-3,'bombo':-6,'kit':-4})
     H='G D Em C G D C D'.split();M='Em C G D Em C D Em'.split()
