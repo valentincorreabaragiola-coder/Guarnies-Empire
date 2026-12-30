@@ -99,7 +99,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <!-- ===== MENÚ PRINCIPAL ===== -->
 <section id="menu" class="screen on" style="background:#1c120b">
 <img src="assets/fondos/menu.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,6,.55) 0%,rgba(20,10,6,.15) 38%,rgba(20,10,6,0) 55%,rgba(20,10,6,.35) 100%)"></div><div aria-hidden="true" class="mEmber" style="position:absolute;left:39%;top:66%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.35),rgba(255,170,60,0) 70%);mix-blend-mode:screen;animation:mGlow 1.6s ease-in-out infinite"></div>
-<div style="position:absolute;left:32px;top:28px;display:flex;flex-direction:column;gap:6px;max-width:440px">
+<div style="position:absolute;left:32px;top:28px;display:flex;flex-direction:column;gap:6px;white-space:nowrap">
 <div style="font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#f6cf7e">Natives Empire · Parte I</div>
 <h1 style="margin:0;font-family:'Marcellus SC',serif;font-weight:400;font-size:54px;line-height:1;color:#fbf1dc;text-shadow:0 2px 0 #3a1e12,0 6px 18px rgba(0,0,0,.55)">Imperio Guaraní</h1>
 <div style="display:flex;align-items:center;gap:10px;margin-top:4px"><span style="width:28px;height:2px;background:#e8c77a"></span><span style="font-size:15px;font-weight:700;color:#fbf1dc;text-shadow:0 1px 6px rgba(0,0,0,.7)">1516 · La llegada de Solís al Río de la Plata</span></div>
@@ -1914,8 +1914,8 @@ const abierto=(i,o)=>i===0||!!o.v[JU[i].id]||!!o.h[JU[i].id]||!!o.h[JU[i-1].id]|
 window.completo=id=>{const o=camL(),i=JU.findIndex(m=>m.id===id);if(i<0||o.h[id])return;const n=JU[i+1],ya=n&&abierto(i+1,o);o.h[id]=1;camG(o);
  setTimeout(()=>toast('¡Completaste '+(JU[i].k||JU[i].n)+'!'+(n&&!ya?' Se abrió '+(n.k||n.n)+' en el menú Jugar':'')),2600);};
 const css=document.createElement('style');css.textContent=
- '#mpJ{position:absolute;left:32px;top:168px;z-index:6;width:228px;height:66px;border-radius:10px;justify-content:center;gap:14px;font-size:24px;letter-spacing:.12em;box-shadow:inset 0 -4px 0 #6e1d10,0 8px 22px rgba(0,0,0,.45)}'+
- '#mpDrop.juego{left:276px;right:auto;top:8px;width:552px;height:374px;gap:5px;padding:9px 12px;z-index:8;transform-origin:0 200px}'+
+ '#mpJ{position:absolute;left:32px;top:194px;z-index:6;width:228px;height:66px;border-radius:10px;justify-content:center;gap:14px;font-size:24px;letter-spacing:.12em;box-shadow:inset 0 -4px 0 #6e1d10,0 8px 22px rgba(0,0,0,.45)}'+
+ '#mpDrop.juego{left:276px;right:auto;top:8px;width:552px;height:374px;gap:5px;padding:9px 12px;z-index:8;transform-origin:0 227px}'+
  '.jCab{display:flex;align-items:center;justify-content:space-between;height:40px;flex:none}#mpDrop .jCab h2{font-size:21px}.jCab .fold{width:44px;height:40px}'+
  '.jFi{flex:1;min-height:0;width:100%;padding:0 12px 0 10px;border-radius:8px;display:flex;align-items:center;gap:10px;text-align:left;font-family:"Alegreya Sans",sans-serif}.jFi svg{flex:none}'+
  '.jFi .t{flex:1;min-width:0}.jFi b{display:block;font-size:16px;line-height:1.15;color:#fbf1dc}.jFi small{display:block;font-size:13px;line-height:1.2;font-weight:500;color:#e6d3ac}'+
