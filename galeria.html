@@ -65,7 +65,8 @@ function render(){tabs();const q=$('q').value.trim().toLowerCase();$('q').style.
     $('main').innerHTML=`<div style="max-width:640px"><h2 style="font:400 18px Georgia,serif;color:#fbf1dc">Créditos</h2>
     <p><b>Íconos:</b> Lorc, Delapouite y otros autores de <a href="https://game-icons.net" target="_blank">game-icons.net</a>, licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC BY 3.0</a>. Se pueden usar en un juego comercial mencionando a los autores. Se quitó el fondo y se pintaron de dorado.</p>
     <p><b>Edificios, unidades y terreno:</b> paquete “Medieval RTS” de <a href="https://kenney.nl" target="_blank">Kenney</a>, dominio público (CC0).</p>
-    <p><b>Mapas:</b> datos de <a href="https://www.naturalearthdata.com" target="_blank">Natural Earth</a>, dominio público.</p></div>`;}
+    <p><b>Mapas:</b> datos de <a href="https://www.naturalearthdata.com" target="_blank">Natural Earth</a>, dominio público.</p>
+    <p><b>Música:</b> la de las batallas es <a href="https://opengameart.org/content/determined-pursuit-epic-orchestra-loop" target="_blank">Determined Pursuit</a>, de Emma_MA, dominio público (CC0). El resto es propia, tocada con el banco de instrumentos MuseScore General, de S. Christian Collins, a partir de Fluid R3, de Frank Wen (licencia MIT).</p></div>`;}
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;sub=tab=='kenney'?'structure':'edificios';$('q').value='';render();scrollTo(0,0);return;}
   const s=e.target.closest('[data-s]');if(s){sub=s.dataset.s;render();scrollTo(0,0);return;}

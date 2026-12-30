@@ -241,7 +241,7 @@ function pinta(){if(!G)return;put($('kTop'),'<span style="color:#fbf1dc">'+B.t+'
 // ---- empezar una batalla ----
 const NOM={costa:['Aldea','Real de la costa','Embarcadero'],mborore:['Mbororé','Campamento de la bandeira','Acaraguá'],piedras:['Las Piedras','Estancia','Canelón Chico'],borja:['Santo Tomé','San Borja','Paso del río'],purificacion:['Purificación','Estancia del medio','Posta del este','Rincón del sur']};
 const DUE={costa:[0,1,1],mborore:[0,1,0],piedras:[1,-1,0],borja:[0,1,-1],purificacion:[0,0,1,-1]},OBJ={costa:[0,1,1],mborore:[0,1,0],piedras:[1,0,0],borja:[0,1,0],purificacion:[1,0,0,0]};
-async function empieza(k,op,gu){op=op||{};B={...BAT[k],k,...op};B.a_=B.a_.concat(op.ex||[]);im(B.mapa+'.webp');
+async function empieza(k,op,gu){window.musica.pon('batalla');op=op||{};B={...BAT[k],k,...op};B.a_=B.a_.concat(op.ex||[]);im(B.mapa+'.webp');
   try{mapa=await fetch(V+B.mapa+'.json').then(r=>{if(!r.ok)throw 0;return r.json();});}catch(e){toast('No se pudo cargar el mapa. Revisá la conexión');show('menu');return;}
   cierraEsc();anim=[];flo=[];ocupado=false;fase='yo';mancha=null;
   if(gu){G=gu;nid=Math.max(0,...G.u.map(u=>u.id))+1;}
@@ -261,7 +261,7 @@ function cierre(g){if(g&&B.suelta)window.completo('bat');$('kPue').style.display
 // ---- batalla suelta ----
 const tarj=(k,x)=>'<button class="car" data-b="'+k+'"><i style="background-image:url('+V+BAT[k].mapa+'.webp)"></i><span><small>'+BAT[k].a+(BAT[k].nota?' · '+BAT[k].nota.toLowerCase():'')+'</small><b>'+BAT[k].t+'</b>'+BAT[k].txt+'</span></button>';
 const cab=(t,s)=>'<div style="display:flex;align-items:center;gap:12px"><button class="cuad panel" style="position:static;flex:none" data-x="1" aria-label="Volver al menú">'+flecha+'</button><div><h2>'+t+'</h2><div class="f">'+s+'</div></div></div>';
-function menuBat(){cierra();show('camp');hist=1;alFin=null;E.style.display='block';E.style.background='#1c120b';E.innerHTML='<div class="lista scroll">'+cab('Batallas','Elegí un combate')+'<div style="display:flex;gap:14px">'+tarj('costa')+tarj('mborore')+'</div></div>';
+function menuBat(){cierra();show('camp');window.musica.pon('tema');hist=1;alFin=null;E.style.display='block';E.style.background='#1c120b';E.innerHTML='<div class="lista scroll">'+cab('Batallas','Elegí un combate')+'<div style="display:flex;gap:14px">'+tarj('costa')+tarj('mborore')+'</div></div>';
   E.onclick=e=>{if(e.target.closest('[data-x]')){cierra();show('menu');return;}const b=e.target.closest('[data-b]');if(b){alFin=null;empieza(b.dataset.b,{suelta:1,ley:{suelta:1}});}};}
 // desde el mapa de territorios: se pelea por esa tierra
 function porTierra(o){cierra();show('camp');const k=o.el==='p'?'mborore':'costa',op={suelta:1,t:o.n,a:o.a,nota:''};op.ley={...op};alFin=(g)=>{cierra();o.fin(g);};empieza(k,op);}
@@ -298,7 +298,7 @@ const CAP={
   else{t='Un tratado frágil';p=['Se firma un acuerdo entre España, Portugal, Brasil y el Plata, pero cada parte lo lee a su manera. No hay guerra, y tampoco hay confianza.','Los pueblos nativos siguen esperando la respuesta que pidieron en 1811.'];}
   return {f:'Diciembre de 1820',t,fondo:F('purificacion'),fig:[['o_cha',0],['o_art',0],['o_mis',0]],p:p.concat(['Autonomía <b>'+a+'</b> · Unión <b>'+u+'</b> · Pueblos nativos <b>'+n+'</b>']),op:[['Jugar de nuevo','Hay cuatro finales',()=>{C=nueva();guardaC();capitulo();}],['Volver al menú','',()=>{cierra();show('menu');}]]};}};
 const nueva=()=>({c:'ini',aut:3,uni:0,nat:2});
-function capitulo(){cierra();show('camp');const o=CAP[C.c]();hoja(o);const x=document.createElement('button');x.className='cuad panel';x.setAttribute('aria-label','Volver al menú');x.style.cssText='position:absolute;left:6px;top:6px';x.innerHTML=flecha;x.onclick=()=>{cierra();show('menu');};E.appendChild(x);}
+function capitulo(){cierra();show('camp');window.musica.pon('libres');const o=CAP[C.c]();hoja(o);const x=document.createElement('button');x.className='cuad panel';x.setAttribute('aria-label','Volver al menú');x.style.cssText='position:absolute;left:6px;top:6px';x.innerHTML=flecha;x.onclick=()=>{cierra();show('menu');};E.appendChild(x);}
 function artigas(otra){const o=lee();C=otra||!o.art||o.art.c==='fin'?nueva():o.art;if(!otra&&o.bat&&o.bat.k&&C.c!=='ini'&&SIG[o.bat.k]===C.c){show('camp');alFin=(g,v)=>{C.v=(C.v||0)+v;pasa(SIG2[o.bat.k])();};alFin.hist=1;empieza(o.bat.k,{mas:o.bat.mas,ley:o.bat.ley},o.bat.g);return;}if(otra){delete o.bat;escribe(o);}guardaC();capitulo();}
 const SIG={piedras:'pie',borja:'bor',mesa:'mes'},SIG2={piedras:'cle',borja:'rio',mesa:'fin'};
 window.campana={batallas:menuBat,artigas,porTierra,hay:()=>{const o=lee();return !!(o.art&&o.art.c!=='ini'&&o.art.c!=='fin');},

@@ -1835,7 +1835,7 @@ const I={play:'<path d="M7 4l12 8-12 8z"/>',cont:'<path d="M4 6h16M4 12h10M4 18h
  mus:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'};
 const ico=(k,z)=>'<svg aria-hidden="true" width="'+(z||18)+'" height="'+(z||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
 // la Campaña se baja recién cuando se abre, así el juego arranca igual de rápido
-window.__juego={$,put,show,toast,get SC(){return SC;}};
+window.__juego={$,put,show:id=>show(id),toast,get SC(){return SC;}};
 let cargaC=null;function campana(f){if(!cargaC){toast('Preparando el campo de batalla…');cargaC=new Promise((y,n)=>{const e=document.createElement('script');e.src='campana.js';e.onload=y;e.onerror=()=>{cargaC=null;e.remove();n();};document.head.appendChild(e);});}cargaC.then(()=>f(window.campana)).catch(e=>{console.error(e);toast('No se pudo abrir. Revisá la conexión');});}
 window.abreCampana=campana;
 // hojas del menú: crónicas (lo que pasó en cada modo) y partidas guardadas en este celular
@@ -3102,7 +3102,7 @@ function arranca(){esc=null;est2=null;rf=null;$('aEst').style.display='none';map
   const p=A.llego?[A.x,A.y]:iso(8.6,2);yo={x:p[0],y:p[1],hp:A.hp||100,d:2,ph:0,mv:0,cd:0};mar=null;bote=null;est=[];avisoR=0;gU=null;if(!A.llego)zarpa();const q=mar?camMar(mar):[Math.max(0,Math.min(W-844,p[0]-422)),Math.max(0,Math.min(H-390,p[1]-205))];cam.x=q[0];cam.y=q[1];
   const im0=[...(A.l==='e'?['carabela_ancla'].concat(mar?['carabela_mar','bote']:[]):['canoa_mar']),'fogata','cosas','tropas','personajes','gente','muro_fondo','muro_frente'];im0.forEach(n=>im(n+'.webp'));im(suelos());[1,2,3].forEach(n=>{im('centro_'+A.l+n+'.webp');im('barraca_'+A.l+n+'.webp');});im('casa_'+A.l+'.webp');
   on=true;ult=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(cuadro);pinta();if(A.vid!==undefined&&A.vid<=0&&!inf())pregunta(1);}
-function abre(r){if(r===0||r===1){real=!!r;AK='imperio-desembarco'+(r?'-real':'');}pre=null;vv.style.display='none';show('alfa');const g=leer(),I=$('aIni');I.style.display='flex';
+function abre(r){if(r===0||r===1){real=!!r;AK='imperio-desembarco'+(r?'-real':'');}pre=null;vv.style.display='none';show('alfa');window.musica.pon(real?'desembarco-real':'desembarco');const g=leer(),I=$('aIni');I.style.display='flex';
   const fg=(l)=>{const f=FIG[l].lider,n={tropas:7,personajes:8}[f[0]];return '<span aria-hidden="true" style="display:block;width:84px;height:98px;background:url('+V+f[0]+'.webp) '+-4*84+'px '+-f[1]*98+'px/'+16*84+'px '+n*98+'px"></span>';};
   I.innerHTML='<div class="panel" style="width:560px;padding:16px 20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center"><div style="font:400 24px Marcellus SC,serif;color:#fbf1dc;flex:1">Desembarco '+(real?'realista ':'')+'<small style="font:800 12px sans-serif;color:#f6cf7e">ALFA</small></div><button id="aX" aria-label="Volver al menú" class="fold">✕</button></div><div style="font-size:14px;color:#d9c39a">Boca del río San Juan, costa de la actual Colonia, 1516. Llegás con lo puesto: juntá recursos, armá un campamento y hacelo crecer.'+(real?' En este modo el terreno se ve como desde el aire.':'')+'</div>'+
    (g?'<button class="btn btn-red" id="aSig" style="justify-content:center">Seguir con los '+LADO[g.l].n.toLowerCase()+(CF.chi?'':' · '+DIF[g.dif||0].n.toLowerCase())+'</button><div style="font-size:12px;color:#c9ab7c">O empezá de nuevo (se borra ese campamento):</div>':'')+
@@ -3163,10 +3163,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&on){A.hp=y
 window.abreDesembarco=abre;
 })();
 
-// ===== Música: tema en el menú y una pieza calma en el resto del juego =====
-// Las dos son originales (se componen en tools/musica/componer.py). El navegador deja sonar recién con el primer toque.
+// ===== Música: cada modo tiene la suya =====
+// Todas salen de la melodía del juego, con un arreglo por modo (tools/musica/orquesta.py), menos 'batalla', que es Determined Pursuit, de Emma_MA (CC0). El navegador deja sonar recién con el primer toque.
 (function(){
-const EXT=new Audio().canPlayType('audio/ogg; codecs=opus')?'.ogg':'.mp3',MK='imperio-musica',VOL={tema:.17,aldea:.08},A={};let on=true,now='',wish='tema',vol=50;
+const EXT=new Audio().canPlayType('audio/ogg; codecs=opus')?'.ogg':'.mp3',MK='imperio-musica',VOL={tema:.17,desembarco:.1,'desembarco-real':.11,vida:.1,aldea:.1,libres:.1,batalla:.13},A={};let on=true,now='',wish='tema',vol=50;
 const VK='imperio-volumen',nivel=n=>Math.min(1,VOL[n]*Math.pow(10,(vol-50)/100));   // 50% es el volumen de fábrica; 100%, diez decibeles más
 try{const v=localStorage.getItem(VK);if(v!==null&&v>=0&&v<=100)vol=+v;}catch(e){}
 try{on=localStorage.getItem(MK)!=='0';}catch(e){}
@@ -3175,7 +3175,9 @@ function face(){b.setAttribute('aria-pressed',!!(on&&vol));b.setAttribute('aria-
   b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'+(on&&vol?'':'<path d="M3 3l18 18"/>')+'</svg>';}
 face();
 function guardar(v){vol=v;try{localStorage.setItem(VK,v);}catch(e){}}
-window.musica={get on(){return on;},get vol(){return vol;},set(v){guardar(v);if(v&&!on){on=true;try{localStorage.setItem(MK,'1');}catch(e){}}face();
+const pon=n=>{if(n!==wish&&VOL[n]){wish=n;sync();}};
+// pon: la música de un modo · deCero: la del menú vuelve al principio, para que acompañe a la intro
+window.musica={pon,deCero(){if(A.tema)A.tema.then(a=>{a.currentTime=0;}).catch(()=>{});},get on(){return on;},get vol(){return vol;},set(v){guardar(v);if(v&&!on){on=true;try{localStorage.setItem(MK,'1');}catch(e){}}face();
   const a=A[wish];if(!v||!a){sync();return;}a.then(x=>{if(x.paused){sync();return;}clearInterval(x._f);x.volume=nivel(wish);}).catch(()=>{});}};
 // se baja entera una vez y queda guardada, igual que las imágenes
 function get(n){return A[n]||(A[n]=fetch('assets/musica/'+n+EXT).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(x=>{const a=new Audio(URL.createObjectURL(x));a.loop=true;a.volume=0;return a;}).catch(e=>{delete A[n];throw e;}));}
@@ -3186,7 +3188,8 @@ function sync(){const n=on&&vol&&!document.hidden?wish:'';
 b.addEventListener('click',()=>{on=!(on&&vol);if(on&&!vol)guardar(50);try{localStorage.setItem(MK,on?'1':'0');}catch(e){}face();sync();toast(on?'Música encendida':'Música apagada');});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(A).forEach(k=>A[k].then(a=>{clearInterval(a._f);a.pause();}).catch(()=>{}));else sync();});
 document.addEventListener('click',e=>{if(on&&vol&&!e.target.closest('#bMus'))get(wish).then(a=>{if(a.paused)sync();}).catch(()=>{});});
-const _s=show;show=function(id){_s(id);const w=id==='menu'?'tema':'aldea';if(w!==wish){wish=w;sync();}};
+// el Desembarco y las batallas eligen la suya al abrir (abreDesembarco y campana.js)
+const _s=show;show=function(id){_s(id);pon({menu:'tema',city:'aldea',town:'aldea',life:'vida'}[id]);};
 addEventListener('load',()=>setTimeout(sync,600));
 })();
 })();
@@ -3233,7 +3236,7 @@ function tic(){const a=performance.now(),dt=Math.min(.3,(a-ant)/1000);ant=a;if(!
   esp+=dt;if(esp>4)IMG[ESC[k].i].mal=1;}                                                                  // con mala señal no se queda esperando
 function fuera(){if(!d)return;const x=d;d=null;clearInterval(rel);removeEventListener('keydown',tecla);quietos.forEach(e=>e.inert=false);x.classList.add('sale');setTimeout(()=>x.remove(),850);const j=foco||document.getElementById('mpJ');if(j)j.focus({preventScroll:true});}
 const tecla=e=>{if(e.key==='Escape')fuera();};
-function intro(){if(d)return;try{sessionStorage.setItem(IK,'1');}catch(e){}
+function intro(){if(d)return;window.musica.deCero();try{sessionStorage.setItem(IK,'1');}catch(e){}
   d=document.createElement('div');d.id='intro';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Introducción del juego');
   d.innerHTML='<button id="inSa" class="btn-wood">Saltar</button>';st.appendChild(d);quietos=[...st.children].filter(e=>e!==d&&!e.inert);quietos.forEach(e=>e.inert=true);
   document.getElementById('inSa').addEventListener('click',fuera);addEventListener('keydown',tecla);ESC.forEach(e=>trae(e.i));n=-1;t=0;esp=0;ant=performance.now();rel=setInterval(tic,60);tic();document.getElementById('inSa').focus({preventScroll:true});}

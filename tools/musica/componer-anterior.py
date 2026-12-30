@@ -1,5 +1,5 @@
 # Música original de Imperio Guaraní. Todo el sonido se genera acá: no usa muestras ni melodías ajenas.
-#   python3 componer.py carpeta_de_salida      (necesita numpy, scipy y ffmpeg)
+#   python3 componer-anterior.py carpeta_de_salida      (necesita numpy, scipy y ffmpeg)
 # Compás de 6/8 con el bajo en 3/4, como en la polca paraguaya. El motivo "tu-ru-rún" son dos corcheas y una nota larga.
 import sys,subprocess,os
 import numpy as np
