@@ -11,7 +11,7 @@
 setTimeout(()=>{if(document.getElementById('mpBar'))return;const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:#120c08;color:#f3e6c8;font:17px/1.4 sans-serif;text-align:center';
  const t=document.createElement('div');t.textContent='El juego no terminó de abrir.'+(er?' Detalle: '+er:'');const a=document.createElement('a');a.href='reparar.html';a.textContent='Reparar el juego';a.style.cssText='padding:14px 26px;border-radius:9px;background:#a8321e;color:#fbf1dc;font-weight:700;text-decoration:none';const n=document.createElement('small');n.textContent='Tus partidas no se borran.';d.append(t,a,n);(document.body||document.documentElement).appendChild(d);},9000);})();
 </script>
-<title>Imperio Guaraní · 0.36</title>
+<title>Imperio Guaraní · 0.38</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -111,7 +111,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <button class="btn btn-wood" data-soon="Batalla rápida"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M15 5h4v4M5 5l5 5M14 14l5 5"/></svg>Batalla rápida</button>
 <button class="btn btn-wood" data-soon="Crónicas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Crónicas</button>
 <button class="btn btn-wood" data-soon="Ajustes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ajustes</button>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.37 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9ab7c"><span>Versión 0.38 · demo</span><a href="../galeria.html" style="color:#e8c77a;margin-right:10px">Galería</a><a href="../dos-eras.html" style="color:#e8c77a">Demo anterior</a></div>
 </div>
 <div style="position:absolute;left:32px;bottom:20px;display:flex;gap:10px">
 <button class="round" aria-label="Pantalla completa" id="bFull"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1836,6 +1836,7 @@ const I={play:'<path d="M7 4l12 8-12 8z"/>',cont:'<path d="M4 6h16M4 12h10M4 18h
 const ico=(k,z)=>'<svg aria-hidden="true" width="'+(z||18)+'" height="'+(z||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
 // la Campaña se baja recién cuando se abre, así el juego arranca igual de rápido
 window.__juego={$,put,show:id=>show(id),toast,get SC(){return SC;}};
+let cargaD=null;function minijuego(f){if(!cargaD){toast('Preparando el duelo…');cargaD=new Promise((y,n)=>{const e=document.createElement('script');e.src='duelo.js';e.onload=y;e.onerror=()=>{cargaD=null;e.remove();n();};document.head.appendChild(e);});}cargaD.then(()=>f(window.duelo)).catch(()=>toast('No se pudo abrir el minijuego. Probá con internet.'));}
 let cargaC=null;function campana(f){if(!cargaC){toast('Preparando el campo de batalla…');cargaC=new Promise((y,n)=>{const e=document.createElement('script');e.src='campana.js';e.onload=y;e.onerror=()=>{cargaC=null;e.remove();n();};document.head.appendChild(e);});}cargaC.then(()=>f(window.campana)).catch(e=>{console.error(e);toast('No se pudo abrir. Revisá la conexión');});}
 window.abreCampana=campana;
 // hojas del menú: crónicas (lo que pasó en cada modo) y partidas guardadas en este celular
@@ -1897,6 +1898,7 @@ const MENU=[
  {id:'camp',meta:'Terminá el acto 1 de la historia',c:'choza',n:'Campaña',i:'play',q:'La historia|principal|Desde 1516',sub:[['Nueva campaña','play',()=>$('bNueva').click(),1],['Continuar','cont',()=>$('bCont').click()]]},
  {id:'bat',meta:'Ganá una batalla',c:'lanzas',n:'Batallas',i:'war',q:'Por turnos|Fuera de|la aldea',d:'Combate por turnos fuera de la aldea: cada tropa se mueve según su peso y el terreno.',sub:[['Elegir una batalla','war',()=>campana(c=>c.batallas()),1]]},
  {id:'art',meta:'Llegá a uno de los cuatro finales',c:'bandera',n:'Parte II: Los Pueblos Libres',k:'Los Pueblos Libres',i:'play',q:'1811|Artigas|Banda Oriental',d:'1811. Artigas, los charrúas y los guaraníes en la Banda Oriental. Una historia imaginada con tres batallas y cuatro finales.',sub:[['Seguir o empezar','play',()=>campana(c=>c.artigas()),1],['Empezar de nuevo','cont',()=>campana(c=>c.artigas(1))]]},
+ {mini:1,c:'lanzas',n:'Minijuegos',d:'Partidas cortas, para jugar cuando quieras.',sub:[['Duelo de jefes','war',()=>minijuego(m=>m.abrir()),1]]},
  {c:'libro',n:'Crónicas y extras',k:'Crónicas',i:'book',q:'Crónicas|Galería|Demo anterior',sub:[['Crónicas','book',()=>hojaCronicas()],['Galería','img',()=>location.href='../galeria.html'],['Demo anterior','old',()=>location.href='../dos-eras.html']]},
  {c:'engranaje',n:'Ajustes',i:'gear',q:'Música|Pantalla|Partidas',vol:1,sub:[['Pantalla completa','full',()=>$('bFull').click()],['Partidas guardadas','user',()=>hojaPartidas()]]}];
 // ---- el camino: los modos se abren de a uno, de más fácil a más difícil ----
@@ -1940,17 +1942,18 @@ document.head.appendChild(css);
 const bar=document.createElement('div');bar.id='mpBar';
 bar.innerHTML='<button class="mpSq panel" aria-expanded="false" aria-controls="mpDrop" aria-label="Menú: crónicas y ajustes">'+DIB.choza+'</button>';
 const dr=document.createElement('div');dr.id='mpDrop';dr.className='panel';
-const ver=document.createElement('div');ver.textContent='© 2026 Valentín Correa · Versión 0.37 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:12px;color:#e6d3ac;text-shadow:0 1px 4px #000';
+const ver=document.createElement('div');ver.textContent='© 2026 Valentín Correa · Versión 0.38 · demo';ver.style.cssText='position:absolute;right:18px;bottom:10px;font-size:12px;color:#e6d3ac;text-shadow:0 1px 4px #000';
 const bj=document.createElement('button');bj.id='mpJ';bj.className='btn btn-red';bj.setAttribute('aria-expanded','false');bj.setAttribute('aria-controls','mpDrop');bj.innerHTML=ico('play',26)+'Jugar';
 menu.append(ver,bar,bj,dr);
 const RAIZ=99,JUEGO=98;let cur=-1;   // -1: cerrado; RAIZ: la lista de modos; otro número: el submenú de ese modo
-const mark=()=>{const j=cur===JUEGO||cur>=0&&cur<JUEGO&&!!MENU[cur].id;bar.firstChild.setAttribute('aria-expanded',cur>=0&&!j);bj.setAttribute('aria-expanded',j);};
+const mark=()=>{const j=cur===JUEGO||cur>=0&&cur<JUEGO&&!!(MENU[cur].id||MENU[cur].mini);bar.firstChild.setAttribute('aria-expanded',cur>=0&&!j);bj.setAttribute('aria-expanded',j);};
 const CAN='<svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M4 8V5.500a4 4 0 018 0V8" fill="none" stroke="#b39c78" stroke-width="2"/><rect x="2" y="8" width="12" height="9" rx="2" fill="#b39c78"/></svg>';
 function jugar(){cur=JUEGO;const o=camL(),sig=JU.findIndex((m,i)=>!o.h[m.id]&&abierto(i,o));
   dr.innerHTML='<div class="jCab"><h2>¿Qué querés jugar?</h2><button class="fold" data-cj="1" aria-label="Cerrar">✕</button></div>'+JU.map((m,i)=>{const a=abierto(i,o),h=o.h[m.id];
-    return '<button class="jFi btn-wood'+(a?i===sig?' reco':'':' cer')+'" data-j="'+i+'"'+(a?'':' aria-disabled="true"')+'>'+DIB[m.c].replace('<svg','<svg class="d"')+'<span class="t"><b>'+(i+1)+'. '+(m.k||m.n)+'</b><small>'+(a?m.meta:'Se abre al completar '+(JU[i-1].k||JU[i-1].n))+'</small></span>'+(a?'<em>'+(h?'Completado ✓':i===sig?'Recomendado':'')+'</em>':CAN)+'</button>';}).join('');
+    return '<button class="jFi btn-wood'+(a?i===sig?' reco':'':' cer')+'" data-j="'+i+'"'+(a?'':' aria-disabled="true"')+'>'+DIB[m.c].replace('<svg','<svg class="d"')+'<span class="t"><b>'+(i+1)+'. '+(m.k||m.n)+'</b><small>'+(a?m.meta:'Se abre al completar '+(JU[i-1].k||JU[i-1].n))+'</small></span>'+(a?'<em>'+(h?'Completado ✓':i===sig?'Recomendado':'')+'</em>':CAN)+'</button>';}).join('')+
+   '<button class="jFi btn-wood" data-k="'+MENU.findIndex(m=>m.mini)+'">'+DIB.lanzas.replace('<svg','<svg class="d"')+'<span class="t"><b>Minijuegos</b><small>Duelo de jefes: partidas cortas, siempre abierto</small></span><em>Nuevo</em></button>';
   dr.classList.remove('raiz');dr.classList.add('on','juego');mark();}
-function raiz(){cur=RAIZ;dr.classList.remove('juego');dr.innerHTML='<h2>Menú</h2><div class="mGr">'+MENU.map((m,k)=>m.id?'':'<button class="mMo btn-wood" data-k="'+k+'">'+DIB[m.c]+'<span>'+(m.k||m.n)+'</span></button>').join('')+'</div>';dr.classList.add('on','raiz');mark();}
+function raiz(){cur=RAIZ;dr.classList.remove('juego');dr.innerHTML='<h2>Menú</h2><div class="mGr">'+MENU.map((m,k)=>m.id||m.mini?'':'<button class="mMo btn-wood" data-k="'+k+'">'+DIB[m.c]+'<span>'+(m.k||m.n)+'</span></button>').join('')+'</div>';dr.classList.add('on','raiz');mark();}
 function volTxt(){const M=window.musica;$('mVolO').textContent=M.on&&M.vol?M.vol+'%':'Apagada';}
 function open(k){cur=k;const m=MENU[k],M=window.musica;
   dr.innerHTML='<div class="mCab"><button class="cuad panel" data-v="1" aria-label="Volver"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c77a" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>'+m.n+'</h2></div>'+(m.d?'<p>'+m.d+'</p>':'')+
@@ -1973,7 +1976,7 @@ addEventListener('pointerup',e=>{if(e.pointerId!==dedo)return;clearTimeout(tEsp)
 addEventListener('pointercancel',e=>{if(e.pointerId===dedo)tipFuera();});
 bar.addEventListener('contextmenu',e=>e.preventDefault());
 bar.addEventListener('click',e=>{if(tragar&&e.detail){tragar=false;return;}tipFuera();const b=e.target.closest('button');if(!b)return;tipFuera();cur>=0?close():raiz();});
-dr.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g){open(+g.dataset.k);return;}if(e.target.closest('[data-v]')){MENU[cur].id?jugar():raiz();return;}if(e.target.closest('[data-cj]')){close();return;}
+dr.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g){open(+g.dataset.k);return;}if(e.target.closest('[data-v]')){MENU[cur].id||MENU[cur].mini?jugar():raiz();return;}if(e.target.closest('[data-cj]')){close();return;}
   const q=e.target.closest('[data-j]');if(q){const i=+q.dataset.j,m=JU[i],o=camL();if(!abierto(i,o)){const a=JU[i-1];toast('Primero completá '+(a.k||a.n)+': '+a.meta.toLowerCase());return;}
     o.v[m.id]=1;camG(o);if(m.sub.length>1)open(MENU.indexOf(m));else{close();m.sub[0][2]();}return;}const b=e.target.closest('[data-s]');if(!b)return;const f=MENU[cur].sub[+b.dataset.s][2];
   if(b.textContent!=='Nueva campaña')close();f();});   // "Nueva campaña" puede pedir un segundo toque: el menú queda abierto

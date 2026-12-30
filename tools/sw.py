@@ -11,7 +11,7 @@ for d,_,fs in os.walk(os.path.join(V,'assets')):
 A=dict(sorted(A.items()))
 # lo que se baja de entrada para jugar sin internet; el resto se guarda la primera vez que se usa
 YA=[k for k in A if k.split('/')[1] in('aldea','historia','intro','letras') or k in('assets/fondos/aldea.jpg','assets/fondos/aldea-mini.jpg','assets/fondos/territorios.jpg','assets/fondos/menu.jpg','assets/musica/tema.ogg','assets/musica/aldea.ogg')]
-cod=hashlib.sha1((json.dumps(A)+''.join(open(os.path.join(V,f),encoding='utf8').read() for f in('index.html','campana.js'))).encode()).hexdigest()[:8]
+cod=hashlib.sha1((json.dumps(A)+''.join(open(os.path.join(V,f),encoding='utf8').read() for f in('index.html','campana.js','duelo.js'))).encode()).hexdigest()[:8]
 T='''// Guarda el juego para que abra sin internet. Este archivo lo arma tools/sw.py: no se edita a mano.
 const VERSION='@P@@C@',ARTE='imperio-arte',JUEGO=new URL('@J@',self.registration.scope).href;
 const BASE=@B@;
@@ -38,9 +38,9 @@ async function primero(e){const v=await caches.match(e.request,{ignoreSearch:tru
   e.waitUntil(red.catch(()=>{}));
   return Promise.race([red.then(r=>r.ok?r:v).catch(()=>v),new Promise(y=>setTimeout(()=>{flojo=Date.now();y(v);},Date.now()-flojo<20000?0:2500))]);}
 '''
-for dest,pre,j,base,d in((os.path.join(R,'sw.js'),'imperio-raiz-','v020/',['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','v020/index.html','v020/campana.js'],"(k.startsWith('imperio-raiz-')||k.startsWith('imperio-v0.'))"),
-                      (os.path.join(V,'sw.js'),'imperio-v020-','./',['./','./index.html','./campana.js','./manifest.json','./icon-192.png','./icon-512.png'],"k.startsWith('imperio-v020')"),
-                      (os.path.join(R,'v019','sw.js'),'imperio-v019-','../v020/',['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','../v020/index.html','../v020/campana.js'],"k.startsWith('imperio-v019')")):
+for dest,pre,j,base,d in((os.path.join(R,'sw.js'),'imperio-raiz-','v020/',['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','v020/index.html','v020/campana.js','v020/duelo.js'],"(k.startsWith('imperio-raiz-')||k.startsWith('imperio-v0.'))"),
+                      (os.path.join(V,'sw.js'),'imperio-v020-','./',['./','./index.html','./campana.js','./duelo.js','./manifest.json','./icon-192.png','./icon-512.png'],"k.startsWith('imperio-v020')"),
+                      (os.path.join(R,'v019','sw.js'),'imperio-v019-','../v020/',['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','../v020/index.html','../v020/campana.js','../v020/duelo.js'],"k.startsWith('imperio-v019')")):
     s=T
     for a,b in(('@P@',pre),('@C@',cod),('@J@',j),('@B@',json.dumps(base)),('@A@',json.dumps(A,separators=(',',':'))),('@Y@',json.dumps(YA,separators=(',',':'))),('@D@',d)): s=s.replace(a,b)
     open(dest,'w',encoding='utf8').write(s)
